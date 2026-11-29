@@ -16453,12 +16453,12 @@
     {
       "id": "inv_mx1jaeu1w60tp6",
       "idempotencyKey": "49eaee5f-27f9-4a0e-921a-f859ed90a33f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 471,
       "createdAt": "2026-11-29T07:44:51.864Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-11-29T08:14:58.936Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -16483,7 +16483,7 @@
       "discount": 0,
       "subtotal": 450,
       "total": 450,
-      "updatedAt": "2026-11-29T07:44:51.864Z",
+      "updatedAt": "2026-11-29T08:14:58.936Z",
       "updatedBy": "11"
     },
     {
