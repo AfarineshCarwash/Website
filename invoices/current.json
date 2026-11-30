@@ -17071,6 +17071,42 @@
       "total": 800,
       "updatedAt": "2026-11-30T08:11:55.600Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mx2zpvi92s7c77",
+      "idempotencyKey": "0c706b36-dee8-4596-8086-05a4e29c1593",
+      "status": "submitted",
+      "number": 487,
+      "createdAt": "2026-11-30T08:12:33.344Z",
+      "createdBy": "999",
+      "submittedAt": "2026-11-30T08:12:33.344Z",
+      "submittedBy": "999",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdwqgoqtxy",
+      "carName": "کمری",
+      "workerId": "w_mwpdasvoj6qw",
+      "workerName": "اسد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 100,
+      "discount": 0,
+      "subtotal": 750,
+      "total": 850,
+      "updatedAt": "2026-11-30T08:12:33.344Z",
+      "updatedBy": "999"
     }
   ]
 }
