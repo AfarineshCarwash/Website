@@ -16999,6 +16999,42 @@
       "total": 650,
       "updatedAt": "2026-11-30T07:15:03.899Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mx2zhdt1xh5l8x",
+      "idempotencyKey": "9fe1eb6a-d505-479b-b8f9-cd87f850bdbe",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-11-30T08:05:57.156Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdohqzpwoz",
+      "carName": "ال 90",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 450,
+        "vacuum": 150,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-11-30T08:05:57.156Z",
+      "updatedBy": "11"
     }
   ]
 }
