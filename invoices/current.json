@@ -18198,14 +18198,14 @@
       "extras": [
         {
           "desc": "آب خالی و خشک کردن و دستمال داخل کابین",
-          "amount": 650
+          "amount": 450
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 850,
-      "total": 850,
-      "updatedAt": "2026-12-01T13:46:56.340Z",
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-01T13:47:15.498Z",
       "updatedBy": "11"
     }
   ]
