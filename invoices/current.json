@@ -3,12 +3,12 @@
     {
       "id": "inv_mx8rjbrv28kztc",
       "idempotencyKey": "1ff0e905-9cab-4ef9-9ed0-c3e1a40dadef",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 562,
       "createdAt": "2026-12-04T09:10:07.954Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-04T12:31:30.850Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -21,19 +21,24 @@
       "services": {
         "wash": true,
         "vacuum": true,
-        "wax": false
+        "wax": true
       },
       "prices": {
         "wash": 800,
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "بخار",
+          "amount": 1500
+        }
+      ],
+      "tip": 250,
       "discount": 0,
-      "subtotal": 1000,
-      "total": 1000,
-      "updatedAt": "2026-12-04T09:10:07.954Z",
+      "subtotal": 2950,
+      "total": 3200,
+      "updatedAt": "2026-12-04T12:31:30.850Z",
       "updatedBy": "11"
     },
     {
