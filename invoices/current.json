@@ -779,12 +779,12 @@
     {
       "id": "inv_mx94nws3atun4k",
       "idempotencyKey": "13f5aacf-0c5f-4704-aaf7-f154acab48c4",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 571,
       "createdAt": "2026-12-04T15:17:36.818Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-04T15:22:58.352Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -805,11 +805,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 400,
       "discount": 0,
       "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2026-12-04T15:17:36.818Z",
+      "total": 1200,
+      "updatedAt": "2026-12-04T15:22:58.352Z",
       "updatedBy": "999"
     }
   ]
