@@ -775,6 +775,42 @@
       "total": 400,
       "updatedAt": "2026-12-04T15:11:57.076Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mx94nws3atun4k",
+      "idempotencyKey": "13f5aacf-0c5f-4704-aaf7-f154acab48c4",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-04T15:17:36.818Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe1czku3v2",
+      "carName": "هایما",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 800,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-04T15:17:36.818Z",
+      "updatedBy": "999"
     }
   ]
 }
