@@ -1005,12 +1005,12 @@
     {
       "id": "inv_mxa212mhta6smg",
       "idempotencyKey": "f3d2bc94-638a-45d7-839d-a2d2263f587b",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 585,
       "createdAt": "2026-12-05T06:51:38.241Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-05T07:59:02.068Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -1030,12 +1030,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "آب خالی موتور",
+          "amount": 250
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 550,
-      "total": 550,
-      "updatedAt": "2026-12-05T06:51:38.241Z",
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-05T07:59:02.068Z",
       "updatedBy": "11"
     },
     {
