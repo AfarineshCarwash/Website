@@ -1412,6 +1412,42 @@
       "total": 1000,
       "updatedAt": "2026-12-05T08:17:00.912Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxa52zfloagygu",
+      "idempotencyKey": "08742649-db74-4732-9e0c-8baab0bbd040",
+      "status": "submitted",
+      "number": 588,
+      "createdAt": "2026-12-05T08:17:06.273Z",
+      "createdBy": "999",
+      "submittedAt": "2026-12-05T08:17:06.273Z",
+      "submittedBy": "999",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mxa520ygk5dl",
+      "carName": "نیسان وانت",
+      "workerId": "w_mwpd3jcgubkb",
+      "workerName": "نائب",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 700,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 700,
+      "total": 700,
+      "updatedAt": "2026-12-05T08:17:06.273Z",
+      "updatedBy": "999"
     }
   ]
 }
