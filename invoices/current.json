@@ -1036,12 +1036,12 @@
           "amount": 250
         }
       ],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
       "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2026-12-05T07:59:02.068Z",
-      "updatedBy": "11"
+      "total": 900,
+      "updatedAt": "2026-12-05T08:43:17.470Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxa21uvtb3cx1t",
