@@ -1380,12 +1380,12 @@
     {
       "id": "inv_mxa52vayhh8m4u",
       "idempotencyKey": "99b263df-d420-4d80-8df4-f449716d5bcc",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 606,
       "createdAt": "2026-12-05T08:17:00.912Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-05T12:29:02.350Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -1398,19 +1398,24 @@
       "services": {
         "wash": true,
         "vacuum": true,
-        "wax": false
+        "wax": true
       },
       "prices": {
         "wash": 800,
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "موتور شویی",
+          "amount": 1050
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 1000,
-      "total": 1000,
-      "updatedAt": "2026-12-05T08:17:00.912Z",
+      "subtotal": 2500,
+      "total": 2500,
+      "updatedAt": "2026-12-05T12:29:02.350Z",
       "updatedBy": "11"
     },
     {
