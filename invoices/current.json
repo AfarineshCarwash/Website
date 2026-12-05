@@ -1844,6 +1844,42 @@
       "total": 1000,
       "updatedAt": "2026-12-05T09:43:38.791Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxa86lizmp8bn2",
+      "idempotencyKey": "7b3059ac-85f4-4527-987e-6a268236aacb",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-05T09:43:53.723Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mwpdxi02mw8u",
+      "carName": "x33",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 700,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 900,
+      "total": 900,
+      "updatedAt": "2026-12-05T09:43:53.723Z",
+      "updatedBy": "11"
     }
   ]
 }
