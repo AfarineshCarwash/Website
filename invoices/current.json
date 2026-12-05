@@ -996,6 +996,42 @@
       "total": 700,
       "updatedAt": "2026-12-05T06:41:26.607Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxa212mhta6smg",
+      "idempotencyKey": "f3d2bc94-638a-45d7-839d-a2d2263f587b",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-05T06:51:38.241Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdvm2ujjq8",
+      "carName": "سوناتا",
+      "workerId": "w_mwpd55w0ruho",
+      "workerName": "عادل",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 550,
+      "total": 550,
+      "updatedAt": "2026-12-05T06:51:38.241Z",
+      "updatedBy": "11"
     }
   ]
 }
