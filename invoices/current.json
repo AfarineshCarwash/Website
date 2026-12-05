@@ -1082,14 +1082,14 @@
     {
       "id": "inv_mxa2285et95iwz",
       "idempotencyKey": "d921626e-476c-4fdc-b774-043f4bad3559",
-      "status": "submitted",
+      "status": "void",
       "number": 578,
       "createdAt": "2026-12-05T06:52:32.066Z",
       "createdBy": "11",
       "submittedAt": "2026-12-05T07:08:08.563Z",
       "submittedBy": "11",
-      "deletedAt": null,
-      "deletedBy": null,
+      "deletedAt": "2026-12-05T08:00:38.799Z",
+      "deletedBy": "999",
       "customer": "",
       "carTypeId": "ct_mwpcz6kwv3iu",
       "carTypeName": "تیپ 3 پلاس",
@@ -1117,8 +1117,8 @@
       "discount": 0,
       "subtotal": 800,
       "total": 800,
-      "updatedAt": "2026-12-05T07:08:08.563Z",
-      "updatedBy": "11"
+      "updatedAt": "2026-12-05T08:00:38.799Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxa22ruyw8zedm",
