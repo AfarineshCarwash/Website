@@ -2322,6 +2322,42 @@
       "total": 1000,
       "updatedAt": "2026-12-05T14:04:36.099Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxai39h6quw03h",
+      "idempotencyKey": "dc06dcd3-9cc3-44e4-bfc3-d66b1ea0c70b",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-05T14:21:14.291Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mwpdysp1vmlk",
+      "carName": "رنو کپچر",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 700,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 700,
+      "total": 700,
+      "updatedAt": "2026-12-05T14:21:14.291Z",
+      "updatedBy": "11"
     }
   ]
 }
