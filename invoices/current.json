@@ -2646,6 +2646,42 @@
       "total": 300,
       "updatedAt": "2026-12-07T09:59:04.681Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxd46kgi0ej9x2",
+      "idempotencyKey": "e8a23c46-57a6-4a58-8b6b-73d5a5c30921",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-07T10:15:12.401Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe0m1b2h3n",
+      "carName": "فیدلیتی",
+      "workerId": "w_mwpd44frbs5n",
+      "workerName": "محمد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 800,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1000,
+      "total": 1000,
+      "updatedAt": "2026-12-07T10:15:12.401Z",
+      "updatedBy": "11"
     }
   ]
 }
