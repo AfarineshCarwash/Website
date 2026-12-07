@@ -2718,6 +2718,42 @@
       "total": 600,
       "updatedAt": "2026-12-07T10:15:41.595Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxd4xmqd6kc2cx",
+      "idempotencyKey": "56cefd35-de70-4745-bc6f-4c5114ffbd04",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-07T10:36:15.060Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdrlbdhsjh",
+      "carName": "زانتیا",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 750,
+      "total": 750,
+      "updatedAt": "2026-12-07T10:36:15.060Z",
+      "updatedBy": "11"
     }
   ]
 }
