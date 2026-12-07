@@ -3349,12 +3349,12 @@
     {
       "id": "inv_mxdairmgmj754h",
       "idempotencyKey": "6f10795d-8092-49f8-9317-e36f8c20f6bf",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 638,
       "createdAt": "2026-12-07T13:12:39.256Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-07T13:52:57.681Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -3375,11 +3375,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
       "subtotal": 750,
-      "total": 750,
-      "updatedAt": "2026-12-07T13:12:39.256Z",
+      "total": 850,
+      "updatedAt": "2026-12-07T13:52:57.681Z",
       "updatedBy": "11"
     },
     {
