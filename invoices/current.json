@@ -2358,6 +2358,42 @@
       "total": 800,
       "updatedAt": "2026-12-05T14:35:00.124Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxcyex1fu98q16",
+      "idempotencyKey": "242ccfec-8f38-48a5-9b52-9a8029c7953c",
+      "status": "submitted",
+      "number": 616,
+      "createdAt": "2026-12-07T07:33:44.258Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-07T07:33:44.258Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdubouqvde",
+      "carName": "تالیسمان",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": false,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 50,
+      "discount": 0,
+      "subtotal": 200,
+      "total": 250,
+      "updatedAt": "2026-12-07T07:33:44.258Z",
+      "updatedBy": "11"
     }
   ]
 }
