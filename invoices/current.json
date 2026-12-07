@@ -2872,6 +2872,42 @@
       "total": 550,
       "updatedAt": "2026-12-07T11:00:52.985Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxd6f5oa6usrz9",
+      "idempotencyKey": "dc421c24-2f20-4585-9bdb-1bee9f3804d0",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-07T11:17:52.377Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4gbemyqr",
+      "carTypeName": "تیپ 3",
+      "carId": "car_mwq7oc3ift1y",
+      "carName": "وانت آریسان",
+      "workerId": "w_mwpd3jcgubkb",
+      "workerName": "نائب",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 500,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 700,
+      "total": 700,
+      "updatedAt": "2026-12-07T11:17:52.377Z",
+      "updatedBy": "11"
     }
   ]
 }
