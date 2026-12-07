@@ -3124,6 +3124,42 @@
       "total": 600,
       "updatedAt": "2026-12-07T11:22:45.413Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxd7o23xgdbg85",
+      "idempotencyKey": "d2c49af4-dcb9-4b5c-a4da-627a9f7ad50d",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-07T11:52:47.255Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpa7znn546j",
+      "carName": "رانا",
+      "workerId": "w_mwpdasvoj6qw",
+      "workerName": "اسد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 450,
+        "vacuum": 150,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-07T11:52:47.255Z",
+      "updatedBy": "11"
     }
   ]
 }
