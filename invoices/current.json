@@ -2840,12 +2840,12 @@
     {
       "id": "inv_mxd5tb3tppn0mp",
       "idempotencyKey": "14f9c184-2a87-4059-8220-24eb8f3ca768",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 632,
       "createdAt": "2026-12-07T11:00:52.985Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-07T12:21:38.180Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -2865,12 +2865,17 @@
         "vacuum": 120,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "موتور شویی و بخار",
+          "amount": 1500
+        }
+      ],
+      "tip": 150,
       "discount": 0,
-      "subtotal": 550,
-      "total": 550,
-      "updatedAt": "2026-12-07T11:00:52.985Z",
+      "subtotal": 2050,
+      "total": 2200,
+      "updatedAt": "2026-12-07T12:21:38.180Z",
       "updatedBy": "11"
     },
     {
