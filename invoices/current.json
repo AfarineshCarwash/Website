@@ -2740,8 +2740,8 @@
       "carTypeName": "تیپ 3 پلاس",
       "carId": "car_mwpdrlbdhsjh",
       "carName": "زانتیا",
-      "workerId": "w_mwpd1exs7fk5",
-      "workerName": "مجتبی",
+      "workerId": "w_mwpd3p7l4dge",
+      "workerName": "حسین",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -2757,7 +2757,7 @@
       "discount": 0,
       "subtotal": 750,
       "total": 750,
-      "updatedAt": "2026-12-07T10:36:15.060Z",
+      "updatedAt": "2026-12-07T11:00:36.796Z",
       "updatedBy": "11"
     },
     {
