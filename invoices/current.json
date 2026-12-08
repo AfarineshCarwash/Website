@@ -3729,12 +3729,12 @@
     {
       "id": "inv_mxeazal5ctmcop",
       "idempotencyKey": "ef775ac0-e2aa-4275-9a80-052ddd34ee1f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 652,
       "createdAt": "2026-12-08T06:13:16.504Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-08T06:16:18.367Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -3759,7 +3759,7 @@
       "discount": 0,
       "subtotal": 450,
       "total": 450,
-      "updatedAt": "2026-12-08T06:13:16.504Z",
+      "updatedAt": "2026-12-08T06:16:18.367Z",
       "updatedBy": "11"
     },
     {
