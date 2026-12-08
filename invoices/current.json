@@ -4203,6 +4203,47 @@
       "total": 700,
       "updatedAt": "2026-12-08T11:15:43.931Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxemhq5cz4ksrc",
+      "idempotencyKey": "b7fa64ed-4e8c-4ed9-b720-d246c066907b",
+      "status": "submitted",
+      "number": 665,
+      "createdAt": "2026-12-08T11:35:32.237Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-08T11:35:32.237Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mxa520ygk5dl",
+      "carName": "نیسان وانت",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 700,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "موتور شویی",
+          "amount": 1000
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1000,
+      "total": 1000,
+      "updatedAt": "2026-12-08T11:35:32.237Z",
+      "updatedBy": "11"
     }
   ]
 }
