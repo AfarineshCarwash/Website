@@ -5766,11 +5766,11 @@
       },
       "extras": [],
       "tip": 0,
-      "discount": 0,
+      "discount": 50,
       "subtotal": 550,
-      "total": 550,
-      "updatedAt": "2026-12-09T11:34:12.017Z",
-      "updatedBy": "11"
+      "total": 500,
+      "updatedAt": "2026-12-09T11:37:37.124Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxg1czjcrl8llb",
