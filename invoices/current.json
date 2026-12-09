@@ -4820,6 +4820,42 @@
       "total": 600,
       "updatedAt": "2026-12-09T06:51:02.573Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxfrs0yghqo687",
+      "idempotencyKey": "48fe2ca1-c5a8-4d5a-a261-64d4838fc779",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-09T06:51:17.080Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpa7v7ekvka",
+      "carName": "پژو 206",
+      "workerId": "w_mwpd2z6ykeq1",
+      "workerName": "علیرضا",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 450,
+        "vacuum": 150,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-09T06:51:17.080Z",
+      "updatedBy": "11"
     }
   ]
 }
