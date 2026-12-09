@@ -6352,6 +6352,42 @@
       "total": 1000,
       "updatedAt": "2026-12-09T12:52:14.913Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxg4p1y75ydziu",
+      "idempotencyKey": "8cf8a1ce-601f-4521-921b-a7e2dd51bc4c",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-09T12:52:53.407Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdsbgvsvyl",
+      "carName": "ساندرو",
+      "workerId": "w_mwpd2z6ykeq1",
+      "workerName": "علیرضا",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 750,
+      "total": 750,
+      "updatedAt": "2026-12-09T12:52:53.407Z",
+      "updatedBy": "11"
     }
   ]
 }
