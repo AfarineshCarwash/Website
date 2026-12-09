@@ -5077,6 +5077,42 @@
       "total": 600,
       "updatedAt": "2026-12-09T07:28:29.603Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxftfnsz0y7go7",
+      "idempotencyKey": "7077f571-b198-4f39-8f95-db25cae96d66",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-09T07:37:39.395Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4gbemyqr",
+      "carTypeName": "تیپ 3",
+      "carId": "car_mwpa8rt5imi0",
+      "carName": "دنا",
+      "workerId": "w_mwpdasvoj6qw",
+      "workerName": "اسد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 500,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 700,
+      "total": 700,
+      "updatedAt": "2026-12-09T07:37:39.395Z",
+      "updatedBy": "11"
     }
   ]
 }
