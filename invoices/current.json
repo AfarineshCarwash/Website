@@ -5842,12 +5842,12 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
       "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-09T11:20:27.398Z",
-      "updatedBy": "11"
+      "total": 700,
+      "updatedAt": "2026-12-09T12:32:50.750Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxg1f7gsn4r5tu",
