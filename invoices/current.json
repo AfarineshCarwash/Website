@@ -6176,12 +6176,12 @@
     {
       "id": "inv_mxg3tw35577hdp",
       "idempotencyKey": "beaf8c10-1e70-4dbf-a37d-8c902806bc44",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 718,
       "createdAt": "2026-12-09T12:28:39.472Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-09T13:11:26.595Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -6201,12 +6201,17 @@
         "vacuum": 150,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "اب خالی موتور",
+          "amount": 200
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 450,
-      "total": 450,
-      "updatedAt": "2026-12-09T12:28:39.472Z",
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-09T13:11:26.595Z",
       "updatedBy": "999"
     },
     {
