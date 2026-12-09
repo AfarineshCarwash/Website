@@ -5127,12 +5127,12 @@
     {
       "id": "inv_mxfttlbix16rkl",
       "idempotencyKey": "2f4435f4-5d7b-4144-9cf8-7e1dfccf7a9f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 696,
       "createdAt": "2026-12-09T07:48:29.356Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-09T09:40:43.504Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -5157,7 +5157,7 @@
       "discount": 0,
       "subtotal": 600,
       "total": 600,
-      "updatedAt": "2026-12-09T07:48:29.356Z",
+      "updatedAt": "2026-12-09T09:40:43.504Z",
       "updatedBy": "11"
     },
     {
