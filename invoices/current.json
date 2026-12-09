@@ -4892,6 +4892,42 @@
       "total": 450,
       "updatedAt": "2026-12-09T06:55:00.834Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxfs1lrm5cfi96",
+      "idempotencyKey": "c7c71456-d0e6-416f-a370-56de449746d0",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-09T06:58:43.954Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdrtuj578k",
+      "carName": "ماکسیما",
+      "workerId": "w_mwpd2z6ykeq1",
+      "workerName": "علیرضا",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 750,
+      "total": 750,
+      "updatedAt": "2026-12-09T06:58:43.954Z",
+      "updatedBy": "11"
     }
   ]
 }
