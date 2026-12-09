@@ -6077,29 +6077,29 @@
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
-      "carTypeId": "ct_mwpa4cpot6y6",
-      "carTypeName": "تیپ 2",
-      "carId": "car_mwpa84vn1ns4",
-      "carName": "سمند",
-      "workerId": "w_2",
-      "workerName": "علی",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwt2oq16po4i",
+      "carName": "فونیکس FX",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
-        "wash": 450,
-        "vacuum": 150,
+        "wash": 800,
+        "vacuum": 200,
         "wax": 450
       },
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-09T12:00:12.109Z",
-      "updatedBy": "11"
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-09T12:15:05.341Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxg39nc9bpxrb2",
