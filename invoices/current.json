@@ -4865,12 +4865,12 @@
     {
       "id": "inv_mxfrwtlxg8yux5",
       "idempotencyKey": "53b0ec9c-4e58-4030-bac2-1d096b058004",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 681,
       "createdAt": "2026-12-09T06:55:00.834Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-09T08:05:54.048Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -4882,7 +4882,7 @@
       "workerName": "مجتبی",
       "services": {
         "wash": true,
-        "vacuum": false,
+        "vacuum": true,
         "wax": false
       },
       "prices": {
@@ -4890,12 +4890,17 @@
         "vacuum": 150,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "صفرشویی",
+          "amount": 2100
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 450,
-      "total": 450,
-      "updatedAt": "2026-12-09T06:55:00.834Z",
+      "subtotal": 2700,
+      "total": 2700,
+      "updatedAt": "2026-12-09T08:05:54.048Z",
       "updatedBy": "11"
     },
     {
