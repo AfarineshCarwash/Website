@@ -5807,6 +5807,42 @@
       "total": 1000,
       "updatedAt": "2026-12-09T11:19:31.560Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxg1e6mfpmd43u",
+      "idempotencyKey": "6099843c-45f1-4174-80fe-31b1e8641df1",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-09T11:20:27.398Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdpn2m69rg",
+      "carName": "اطلس",
+      "workerId": "w_mwpd3p7l4dge",
+      "workerName": "حسین",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 450,
+        "vacuum": 150,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-09T11:20:27.398Z",
+      "updatedBy": "11"
     }
   ]
 }
