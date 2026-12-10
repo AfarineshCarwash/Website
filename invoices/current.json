@@ -7617,6 +7617,42 @@
       "total": 450,
       "updatedAt": "2026-12-10T08:16:57.948Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxhacej2gnekmx",
+      "idempotencyKey": "5b0abf65-c740-4dae-8465-2d838ad3f6ef",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-10T08:18:47.041Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdwkdbemxn",
+      "carName": "مزدا 3",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 750,
+      "total": 750,
+      "updatedAt": "2026-12-10T08:18:47.041Z",
+      "updatedBy": "11"
     }
   ]
 }
