@@ -7490,8 +7490,8 @@
       "carTypeName": "تیپ 3 پلاس",
       "carId": "car_mwpds2dsy163",
       "carName": "آریزو",
-      "workerId": "w_2",
-      "workerName": "علی",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -7507,7 +7507,7 @@
       "discount": 0,
       "subtotal": 750,
       "total": 750,
-      "updatedAt": "2026-12-10T08:07:26.276Z",
+      "updatedAt": "2026-12-10T08:33:43.657Z",
       "updatedBy": "11"
     },
     {
