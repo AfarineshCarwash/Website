@@ -7378,28 +7378,28 @@
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
-      "carTypeId": "ct_mwpcz6kwv3iu",
-      "carTypeName": "تیپ 3 پلاس",
-      "carId": "car_mwpds2dsy163",
-      "carName": "آریزو",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpa7v7ekvka",
+      "carName": "پژو 206",
       "workerId": "w_mwpd3jcgubkb",
       "workerName": "نائب",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
-        "wash": 550,
-        "vacuum": 200,
+        "wash": 450,
+        "vacuum": 150,
         "wax": 450
       },
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 750,
-      "total": 750,
-      "updatedAt": "2026-12-10T07:43:53.449Z",
+      "subtotal": 450,
+      "total": 450,
+      "updatedAt": "2026-12-10T07:45:41.807Z",
       "updatedBy": "11"
     }
   ]
