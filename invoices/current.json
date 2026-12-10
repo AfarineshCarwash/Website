@@ -8707,6 +8707,42 @@
       "total": 600,
       "updatedAt": "2026-12-10T10:10:49.064Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxhew8x43c8erd",
+      "idempotencyKey": "8f5e0e2c-941e-4211-9079-0996092e3cb7",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-10T10:26:11.359Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4gbemyqr",
+      "carTypeName": "تیپ 3",
+      "carId": "car_mwpdr1yj4a8q",
+      "carName": "تارا",
+      "workerId": "w_mwpd44frbs5n",
+      "workerName": "محمد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 500,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 700,
+      "total": 700,
+      "updatedAt": "2026-12-10T10:26:11.359Z",
+      "updatedBy": "11"
     }
   ]
 }
