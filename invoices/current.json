@@ -8026,28 +8026,28 @@
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
-      "carTypeId": "ct_mwpa4cpot6y6",
-      "carTypeName": "تیپ 2",
-      "carId": "car_mwpa7v7ekvka",
-      "carName": "پژو 206",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe57qbxfuq",
+      "carName": "فوتون",
       "workerId": "w_mwpd2mmq44k6",
       "workerName": "بهرام",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
-        "wash": 450,
-        "vacuum": 150,
+        "wash": 800,
+        "vacuum": 200,
         "wax": 450
       },
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-10T09:03:40.576Z",
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-10T09:12:30.416Z",
       "updatedBy": "11"
     },
     {
