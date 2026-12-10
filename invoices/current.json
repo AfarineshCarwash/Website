@@ -9821,12 +9821,12 @@
     {
       "id": "inv_mxholux1s7cp1s",
       "idempotencyKey": "b80d3830-ebdb-42c4-8c37-672501b50316",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 814,
       "createdAt": "2026-12-10T14:58:02.820Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-10T15:33:43.226Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -9851,7 +9851,7 @@
       "discount": 0,
       "subtotal": 600,
       "total": 600,
-      "updatedAt": "2026-12-10T14:58:02.820Z",
+      "updatedAt": "2026-12-10T15:33:43.226Z",
       "updatedBy": "999"
     }
   ]
