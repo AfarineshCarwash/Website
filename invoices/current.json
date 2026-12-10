@@ -8284,12 +8284,12 @@
     {
       "id": "inv_mxhd247ggtisvh",
       "idempotencyKey": "70845b4f-0e0b-46d7-8829-1096848b3f03",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 800,
       "createdAt": "2026-12-10T09:34:45.963Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-10T12:24:33.514Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -8309,12 +8309,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "بخار",
+          "amount": 600
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 700,
-      "total": 700,
-      "updatedAt": "2026-12-10T09:34:45.963Z",
+      "subtotal": 1300,
+      "total": 1300,
+      "updatedAt": "2026-12-10T12:24:33.514Z",
       "updatedBy": "11"
     },
     {
