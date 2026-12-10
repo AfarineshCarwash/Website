@@ -7793,15 +7793,15 @@
       "extras": [
         {
           "desc": "زن دایی",
-          "amount": 0
+          "amount": 1000
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 0,
-      "total": 0,
-      "updatedAt": "2026-12-10T10:38:03.084Z",
-      "updatedBy": "11"
+      "subtotal": 1000,
+      "total": 1000,
+      "updatedAt": "2026-12-10T17:05:17.457Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxhb0scqpe2g15",
