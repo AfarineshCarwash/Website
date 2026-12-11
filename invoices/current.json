@@ -12110,6 +12110,42 @@
       "total": 450,
       "updatedAt": "2026-12-11T12:34:11.314Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxiz0inpt25dht",
+      "idempotencyKey": "ee6d747b-bc91-4f4f-a6d9-ed027254124f",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-11T12:37:09.106Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdw3akm4n5",
+      "carName": "النترا",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 550,
+      "total": 550,
+      "updatedAt": "2026-12-11T12:37:09.106Z",
+      "updatedBy": "11"
     }
   ]
 }
