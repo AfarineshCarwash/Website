@@ -10871,6 +10871,42 @@
       "total": 600,
       "updatedAt": "2026-12-11T09:28:07.836Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxisc9farkwrhv",
+      "idempotencyKey": "0aaefbf2-24dd-4957-bad3-2b810c1fb7d4",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-11T09:30:19.702Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpe92u5fxt8",
+      "carTypeName": "تیپ 4",
+      "carId": "car_mwpe9lwrg8mc",
+      "carName": "BMW",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-11T09:30:19.702Z",
+      "updatedBy": "11"
     }
   ]
 }
