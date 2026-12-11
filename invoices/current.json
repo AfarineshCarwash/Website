@@ -11389,12 +11389,12 @@
     {
       "id": "inv_mxiucxvevxpeax",
       "idempotencyKey": "7d4dd7ec-ff38-435a-beb8-f6d6b086d9fb",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 859,
       "createdAt": "2026-12-11T10:26:50.618Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-11T11:16:40.485Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -11406,7 +11406,7 @@
       "workerName": "بهرام",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -11417,9 +11417,9 @@
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-11T10:26:50.618Z",
+      "subtotal": 450,
+      "total": 450,
+      "updatedAt": "2026-12-11T11:16:40.485Z",
       "updatedBy": "11"
     },
     {
