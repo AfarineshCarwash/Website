@@ -10659,12 +10659,12 @@
     {
       "id": "inv_mxirjkl1a1rurd",
       "idempotencyKey": "ae15806d-3c43-4ace-8055-9b177da298cf",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 836,
       "createdAt": "2026-12-11T09:08:01.140Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-11T09:26:30.790Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -10676,7 +10676,7 @@
       "workerName": "فرید",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -10685,11 +10685,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-11T09:08:01.140Z",
+      "subtotal": 450,
+      "total": 550,
+      "updatedAt": "2026-12-11T09:26:30.790Z",
       "updatedBy": "11"
     },
     {
