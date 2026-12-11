@@ -12803,12 +12803,12 @@
     {
       "id": "inv_mxj276bogvxira",
       "idempotencyKey": "4b5f089d-a2db-45fc-8157-8a828f990ba7",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 891,
       "createdAt": "2026-12-11T14:06:18.560Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-11T14:07:07.213Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -12830,11 +12830,11 @@
       },
       "extras": [],
       "tip": 0,
-      "discount": 0,
+      "discount": 100,
       "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-11T14:06:18.560Z",
-      "updatedBy": "11"
+      "total": 500,
+      "updatedAt": "2026-12-11T14:07:07.213Z",
+      "updatedBy": "999"
     }
   ]
 }
