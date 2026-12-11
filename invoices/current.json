@@ -11235,12 +11235,12 @@
     {
       "id": "inv_mxitr08jtfnehx",
       "idempotencyKey": "7869d4cb-d54a-47b7-9633-6a734fcb4003",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 849,
       "createdAt": "2026-12-11T10:09:47.251Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-11T10:16:34.543Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -11251,8 +11251,8 @@
       "workerId": "w_mwpd2z6ykeq1",
       "workerName": "علیرضا",
       "services": {
-        "wash": true,
-        "vacuum": true,
+        "wash": false,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -11260,12 +11260,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "عمو عباد",
+          "amount": 0
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 1000,
-      "total": 1000,
-      "updatedAt": "2026-12-11T10:09:47.251Z",
+      "subtotal": 0,
+      "total": 0,
+      "updatedAt": "2026-12-11T10:16:34.543Z",
       "updatedBy": "999"
     },
     {
