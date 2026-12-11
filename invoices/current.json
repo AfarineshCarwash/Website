@@ -10083,12 +10083,12 @@
     {
       "id": "inv_mxilme5sgp19lt",
       "idempotencyKey": "dde95fe0-2a28-4ed9-b7ce-0cd23d2dc7f1",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 823,
       "createdAt": "2026-12-11T06:22:15.088Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-11T06:33:36.233Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -10109,11 +10109,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 50,
       "discount": 0,
       "subtotal": 450,
-      "total": 450,
-      "updatedAt": "2026-12-11T06:22:15.088Z",
+      "total": 500,
+      "updatedAt": "2026-12-11T06:33:36.233Z",
       "updatedBy": "11"
     }
   ]
