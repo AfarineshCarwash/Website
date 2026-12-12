@@ -13087,6 +13087,42 @@
       "total": 750,
       "updatedAt": "2026-12-12T06:31:41.298Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxk1eyya43pimh",
+      "idempotencyKey": "df7bf0ea-7a65-413d-8811-84aa60e400fd",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-12T06:32:08.817Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpd005tq1o1",
+      "carTypeName": "فول شاسی",
+      "carId": "car_mwpe7jcmnwgz",
+      "carName": "رنجرور",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 900,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-12T06:32:08.817Z",
+      "updatedBy": "11"
     }
   ]
 }
