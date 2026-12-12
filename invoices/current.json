@@ -13051,6 +13051,42 @@
       "total": 750,
       "updatedAt": "2026-12-12T06:31:14.478Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxk1edpu8176hg",
+      "idempotencyKey": "59265bc2-5009-423f-a60c-2648d1532eeb",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-12T06:31:41.298Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwyoxygkwenu",
+      "carName": "برلیانس",
+      "workerId": "w_mwpd55w0ruho",
+      "workerName": "عادل",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 750,
+      "total": 750,
+      "updatedAt": "2026-12-12T06:31:41.298Z",
+      "updatedBy": "11"
     }
   ]
 }
