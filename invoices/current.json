@@ -13708,12 +13708,12 @@
     {
       "id": "inv_mxk6ipofk350aq",
       "idempotencyKey": "632685cf-d5a6-41a9-99bf-aa7e54ebc9bf",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 920,
       "createdAt": "2026-12-12T08:55:01.495Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-12T09:27:27.697Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -13725,7 +13725,7 @@
       "workerName": "مجتبی",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -13736,9 +13736,9 @@
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-12T08:55:01.495Z",
+      "subtotal": 450,
+      "total": 450,
+      "updatedAt": "2026-12-12T09:27:27.697Z",
       "updatedBy": "11"
     },
     {
