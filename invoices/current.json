@@ -14737,6 +14737,42 @@
       "total": 1000,
       "updatedAt": "2026-12-12T12:51:18.841Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxkf4c0l5btvj9",
+      "idempotencyKey": "c977fd13-d48e-4e4d-a42b-a3c7290ba985",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-12T12:55:47.156Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwrfdx6fh2yg",
+      "carName": "لکسوس NX",
+      "workerId": "",
+      "workerName": "",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 800,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1000,
+      "total": 1000,
+      "updatedAt": "2026-12-12T12:55:47.156Z",
+      "updatedBy": "999"
     }
   ]
 }
