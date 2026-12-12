@@ -13159,6 +13159,42 @@
       "total": 750,
       "updatedAt": "2026-12-12T06:48:13.236Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxk2nnb6fvc1oi",
+      "idempotencyKey": "f8aacab1-5ca3-45d1-bd11-affa59223974",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-12T07:06:53.241Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mwpdxxeknore",
+      "carName": "لیفان x60",
+      "workerId": "w_mwpdasvoj6qw",
+      "workerName": "اسد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 700,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 900,
+      "total": 900,
+      "updatedAt": "2026-12-12T07:06:53.241Z",
+      "updatedBy": "11"
     }
   ]
 }
