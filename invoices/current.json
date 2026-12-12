@@ -13893,12 +13893,12 @@
     {
       "id": "inv_mxk80tj600gbs5",
       "idempotencyKey": "135dd0ab-ede2-4a36-a08e-77a7549eff09",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 937,
       "createdAt": "2026-12-12T09:37:05.921Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-12T10:40:29.851Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -13923,7 +13923,7 @@
       "discount": 0,
       "subtotal": 1050,
       "total": 1050,
-      "updatedAt": "2026-12-12T10:15:53.988Z",
+      "updatedAt": "2026-12-12T10:40:29.851Z",
       "updatedBy": "11"
     },
     {
