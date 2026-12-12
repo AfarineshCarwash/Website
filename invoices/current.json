@@ -14984,7 +14984,7 @@
       "workerName": "عادل",
       "services": {
         "wash": true,
-        "vacuum": false,
+        "vacuum": true,
         "wax": false
       },
       "prices": {
@@ -14995,9 +14995,9 @@
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 450,
-      "total": 450,
-      "updatedAt": "2026-12-12T14:36:17.803Z",
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-12T14:41:56.059Z",
       "updatedBy": "999"
     }
   ]
