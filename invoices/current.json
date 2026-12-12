@@ -14754,8 +14754,8 @@
       "carTypeName": "شاسی‌بلند",
       "carId": "car_mwrfdx6fh2yg",
       "carName": "لکسوس NX",
-      "workerId": "",
-      "workerName": "",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -14771,7 +14771,7 @@
       "discount": 0,
       "subtotal": 1000,
       "total": 1000,
-      "updatedAt": "2026-12-12T12:55:47.156Z",
+      "updatedAt": "2026-12-12T12:56:01.931Z",
       "updatedBy": "999"
     }
   ]
