@@ -14307,8 +14307,8 @@
       "carTypeName": "تیپ 2",
       "carId": "car_mwpdoyi6llt3",
       "carName": "پارس",
-      "workerId": "w_1",
-      "workerName": "پیمان",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
       "services": {
         "wash": true,
         "vacuum": false,
@@ -14324,7 +14324,7 @@
       "discount": 0,
       "subtotal": 450,
       "total": 450,
-      "updatedAt": "2026-12-12T10:11:07.681Z",
+      "updatedAt": "2026-12-12T10:12:55.771Z",
       "updatedBy": "11"
     }
   ]
