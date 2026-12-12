@@ -13091,12 +13091,12 @@
     {
       "id": "inv_mxk1eyya43pimh",
       "idempotencyKey": "df7bf0ea-7a65-413d-8811-84aa60e400fd",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 904,
       "createdAt": "2026-12-12T06:32:08.817Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-12T07:36:56.514Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -13117,11 +13117,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
       "subtotal": 1100,
-      "total": 1100,
-      "updatedAt": "2026-12-12T06:32:08.817Z",
+      "total": 1200,
+      "updatedAt": "2026-12-12T07:36:56.514Z",
       "updatedBy": "11"
     },
     {
