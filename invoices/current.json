@@ -15765,6 +15765,42 @@
       "total": 600,
       "updatedAt": "2026-12-13T08:26:30.263Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxlkyb2f9wa1tt",
+      "idempotencyKey": "61a1cedd-cb84-47f9-ac42-230550f4d8a5",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-13T08:26:49.862Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe4iokyuur",
+      "carName": "جک S5",
+      "workerId": "w_mwpdasvoj6qw",
+      "workerName": "اسد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 800,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1000,
+      "total": 1000,
+      "updatedAt": "2026-12-13T08:26:49.862Z",
+      "updatedBy": "11"
     }
   ]
 }
