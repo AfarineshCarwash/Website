@@ -15874,8 +15874,8 @@
       "carTypeName": "تیپ 3",
       "carId": "car_mwpa8rt5imi0",
       "carName": "دنا",
-      "workerId": "",
-      "workerName": "",
+      "workerId": "w_2",
+      "workerName": "علی",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -15891,7 +15891,7 @@
       "discount": 0,
       "subtotal": 700,
       "total": 700,
-      "updatedAt": "2026-12-13T08:44:44.395Z",
+      "updatedAt": "2026-12-13T08:45:01.134Z",
       "updatedBy": "999"
     }
   ]
