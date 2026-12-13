@@ -15332,12 +15332,12 @@
     {
       "id": "inv_mxli5oycmdk23j",
       "idempotencyKey": "a82bfc7f-9ec4-426d-8cfe-9cb1d35380ab",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 968,
       "createdAt": "2026-12-13T07:08:35.596Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-13T08:32:23.744Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -15357,12 +15357,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "بخار",
+          "amount": 100
+        }
+      ],
+      "tip": 50,
       "discount": 0,
-      "subtotal": 700,
-      "total": 700,
-      "updatedAt": "2026-12-13T07:08:35.596Z",
+      "subtotal": 800,
+      "total": 850,
+      "updatedAt": "2026-12-13T08:32:23.744Z",
       "updatedBy": "11"
     },
     {
