@@ -17109,17 +17109,12 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [
-        {
-          "desc": "واکس stp زرد،خوس بو کننده x,دستمال",
-          "amount": 1600
-        }
-      ],
+      "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 2600,
-      "total": 2600,
-      "updatedAt": "2026-12-13T11:54:38.435Z",
+      "subtotal": 1000,
+      "total": 1000,
+      "updatedAt": "2026-12-13T12:22:08.913Z",
       "updatedBy": "11"
     },
     {
