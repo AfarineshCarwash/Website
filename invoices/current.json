@@ -17193,6 +17193,47 @@
       "total": 750,
       "updatedAt": "2026-12-13T12:02:52.646Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxlt5dau9eaj8q",
+      "idempotencyKey": "b801b905-aa90-44ad-81a4-4b75a4d09de3",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-13T12:16:16.277Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mww5q4rklips",
+      "carName": "H30 کراس",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "صفر شویی",
+          "amount": 4050
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 4800,
+      "total": 4800,
+      "updatedAt": "2026-12-13T12:16:16.277Z",
+      "updatedBy": "11"
     }
   ]
 }
