@@ -17109,12 +17109,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "واکس stp زرد",
+          "amount": 0
+        }
+      ],
       "tip": 0,
       "discount": 0,
       "subtotal": 1000,
       "total": 1000,
-      "updatedAt": "2026-12-13T11:37:47.072Z",
+      "updatedAt": "2026-12-13T11:47:35.032Z",
       "updatedBy": "11"
     }
   ]
