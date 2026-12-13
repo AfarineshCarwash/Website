@@ -15594,12 +15594,12 @@
     {
       "id": "inv_mxlji12jbpf7rc",
       "idempotencyKey": "5445746b-b109-4d63-8434-a7433ef3c05f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 969,
       "createdAt": "2026-12-13T07:46:10.794Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-13T08:43:24.786Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -15610,8 +15610,8 @@
       "workerId": "w_mwpd44frbs5n",
       "workerName": "محمد",
       "services": {
-        "wash": true,
-        "vacuum": true,
+        "wash": false,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -15619,12 +15619,17 @@
         "vacuum": 150,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "کلانتری",
+          "amount": 0
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-13T07:46:10.794Z",
+      "subtotal": 0,
+      "total": 0,
+      "updatedAt": "2026-12-13T08:43:24.786Z",
       "updatedBy": "999"
     },
     {
