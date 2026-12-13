@@ -15522,12 +15522,12 @@
     {
       "id": "inv_mxlj4bnwsei9ta",
       "idempotencyKey": "1104d478-292f-4a8a-a66f-3b78b0057117",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 970,
       "createdAt": "2026-12-13T07:35:31.340Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-13T08:43:54.575Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -15547,13 +15547,18 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "موتور",
+          "amount": 1300
+        }
+      ],
+      "tip": 500,
       "discount": 0,
-      "subtotal": 700,
-      "total": 700,
-      "updatedAt": "2026-12-13T07:35:31.340Z",
-      "updatedBy": "11"
+      "subtotal": 2000,
+      "total": 2500,
+      "updatedAt": "2026-12-13T08:43:54.575Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxlj4mufs5oyd3",
