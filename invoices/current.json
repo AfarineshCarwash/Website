@@ -17275,6 +17275,47 @@
       "total": 2400,
       "updatedAt": "2026-12-13T12:17:53.406Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxltchf05uog6f",
+      "idempotencyKey": "15bfed53-31b2-4ba9-913f-4c75689e29f6",
+      "status": "submitted",
+      "number": 1003,
+      "createdAt": "2026-12-13T12:21:48.203Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-13T12:21:48.203Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwq7h1v6abrv",
+      "carTypeName": "موتور سیکلت",
+      "carId": "car_mwq7hcai6duk",
+      "carName": "موتور سیکلت",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 250,
+        "vacuum": 0,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "افزایشی",
+          "amount": 50
+        }
+      ],
+      "tip": 50,
+      "discount": 0,
+      "subtotal": 300,
+      "total": 350,
+      "updatedAt": "2026-12-13T12:21:48.203Z",
+      "updatedBy": "11"
     }
   ]
 }
