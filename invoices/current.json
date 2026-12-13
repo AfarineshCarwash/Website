@@ -16195,12 +16195,12 @@
     {
       "id": "inv_mxlmhuig977obs",
       "idempotencyKey": "9c20850c-c695-4dc5-aa8b-d7fff18734f7",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 982,
       "createdAt": "2026-12-13T09:10:01.142Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-13T09:37:33.471Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -16225,7 +16225,7 @@
       "discount": 0,
       "subtotal": 500,
       "total": 500,
-      "updatedAt": "2026-12-13T09:10:01.142Z",
+      "updatedAt": "2026-12-13T09:37:33.471Z",
       "updatedBy": "11"
     },
     {
