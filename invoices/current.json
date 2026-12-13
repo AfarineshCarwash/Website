@@ -17210,11 +17210,11 @@
       "carTypeName": "تیپ 3 پلاس",
       "carId": "car_mww5q4rklips",
       "carName": "H30 کراس",
-      "workerId": "w_2",
-      "workerName": "علی",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
       "services": {
-        "wash": true,
-        "vacuum": true,
+        "wash": false,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -17225,14 +17225,14 @@
       "extras": [
         {
           "desc": "صفر شویی",
-          "amount": 4050
+          "amount": 2400
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 4800,
-      "total": 4800,
-      "updatedAt": "2026-12-13T12:16:16.277Z",
+      "subtotal": 2400,
+      "total": 2400,
+      "updatedAt": "2026-12-13T12:17:09.684Z",
       "updatedBy": "11"
     }
   ]
