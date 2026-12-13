@@ -16277,12 +16277,12 @@
     {
       "id": "inv_mxlmp115z56yqk",
       "idempotencyKey": "b2fb6c5b-4126-4b62-bef9-494a42dcb337",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 985,
       "createdAt": "2026-12-13T09:15:36.184Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-13T09:49:21.147Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -16305,14 +16305,14 @@
       "extras": [
         {
           "desc": "صفر شویی",
-          "amount": 0
+          "amount": 700
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 0,
-      "total": 0,
-      "updatedAt": "2026-12-13T09:15:36.184Z",
+      "subtotal": 700,
+      "total": 700,
+      "updatedAt": "2026-12-13T09:49:21.147Z",
       "updatedBy": "11"
     },
     {
