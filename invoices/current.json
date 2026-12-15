@@ -18061,6 +18061,42 @@
       "total": 450,
       "updatedAt": "2026-12-15T12:15:26.593Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxoo0e7sj1x0gp",
+      "idempotencyKey": "9935a45b-7c46-4770-b3e5-668f6d80db35",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-15T12:15:44.632Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdp87xuvj5",
+      "carName": "کوییک",
+      "workerId": "w_mwpd3p7l4dge",
+      "workerName": "حسین",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 450,
+        "vacuum": 150,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-15T12:15:44.632Z",
+      "updatedBy": "999"
     }
   ]
 }
