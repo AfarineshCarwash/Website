@@ -17715,12 +17715,17 @@
         "vacuum": 150,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "بخار",
+          "amount": 500
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-15T11:42:01.917Z",
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-15T11:57:28.482Z",
       "updatedBy": "999"
     },
     {
