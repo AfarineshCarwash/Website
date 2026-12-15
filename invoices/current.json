@@ -18566,8 +18566,8 @@
       "carTypeName": "تیپ 2",
       "carId": "car_mwpdpdzlca7l",
       "carName": "تیبا",
-      "workerId": "w_mwpd1exs7fk5",
-      "workerName": "مجتبی",
+      "workerId": "w_mwpd3jcgubkb",
+      "workerName": "نائب",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -18583,7 +18583,7 @@
       "discount": 0,
       "subtotal": 600,
       "total": 600,
-      "updatedAt": "2026-12-15T14:05:10.519Z",
+      "updatedAt": "2026-12-15T14:11:19.389Z",
       "updatedBy": "11"
     }
   ]
