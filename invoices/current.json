@@ -19566,6 +19566,42 @@
       "total": 650,
       "updatedAt": "2026-12-16T12:55:01.269Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxq5j5nxby1lkw",
+      "idempotencyKey": "7f1977c3-7391-4635-9e2c-a6971f1f0c2e",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-16T13:13:59.659Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe2m8yo5wr",
+      "carName": "تویوتا رافور",
+      "workerId": "w_mwpd3p7l4dge",
+      "workerName": "حسین",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-16T13:13:59.659Z",
+      "updatedBy": "999"
     }
   ]
 }
