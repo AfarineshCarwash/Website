@@ -17957,12 +17957,12 @@
     {
       "id": "inv_mxonf8qckewk2s",
       "idempotencyKey": "ca9bd61b-5943-4460-966a-ffd282b33b13",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1067,
       "createdAt": "2026-12-15T11:59:17.747Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-16T12:28:55.596Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -17978,21 +17978,21 @@
         "wax": false
       },
       "prices": {
-        "wash": 430,
-        "vacuum": 120,
+        "wash": 450,
+        "vacuum": 150,
         "wax": 450
       },
       "extras": [
         {
           "desc": "صفرشویی",
-          "amount": 0
+          "amount": 3800
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 550,
-      "total": 550,
-      "updatedAt": "2026-12-15T11:59:17.747Z",
+      "subtotal": 4400,
+      "total": 4400,
+      "updatedAt": "2026-12-16T12:28:55.596Z",
       "updatedBy": "999"
     },
     {
