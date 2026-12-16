@@ -18929,6 +18929,47 @@
       "total": 750,
       "updatedAt": "2026-12-16T06:22:29.441Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxps7tpvurqr76",
+      "idempotencyKey": "2a01184f-21e1-4f37-bd90-422b24d7695f",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-16T07:01:15.954Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdzzg7kqkw",
+      "carName": "لیفان",
+      "workerId": "w_mwpd2z6ykeq1",
+      "workerName": "علیرضا",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "موتورشویی",
+          "amount": 1000
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1800,
+      "total": 1800,
+      "updatedAt": "2026-12-16T07:01:15.954Z",
+      "updatedBy": "999"
     }
   ]
 }
