@@ -19092,12 +19092,12 @@
     {
       "id": "inv_mxpuhf9lw6fisx",
       "idempotencyKey": "e413a9e6-01c1-412b-85a0-ad54cb339e58",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1060,
       "createdAt": "2026-12-16T08:04:43.017Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-16T08:23:02.823Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -19109,7 +19109,7 @@
       "workerName": "علی",
       "services": {
         "wash": true,
-        "vacuum": false,
+        "vacuum": true,
         "wax": false
       },
       "prices": {
@@ -19117,13 +19117,18 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "بخار",
+          "amount": 50
+        }
+      ],
+      "tip": 50,
       "discount": 0,
-      "subtotal": 750,
-      "total": 750,
-      "updatedAt": "2026-12-16T08:04:43.017Z",
-      "updatedBy": "999"
+      "subtotal": 1000,
+      "total": 1050,
+      "updatedAt": "2026-12-16T08:23:02.823Z",
+      "updatedBy": "11"
     },
     {
       "id": "inv_mxpup3now7ep46",
