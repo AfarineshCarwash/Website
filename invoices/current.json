@@ -19237,6 +19237,42 @@
       "total": 1000,
       "updatedAt": "2026-12-16T09:48:10.968Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxpzmdsw0uvud2",
+      "idempotencyKey": "d41c3e70-4110-4442-aa30-3441b170ed89",
+      "status": "submitted",
+      "number": 1064,
+      "createdAt": "2026-12-16T10:28:32.473Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-16T10:28:32.473Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpa84vn1ns4",
+      "carName": "سمند",
+      "workerId": "w_mwpd55w0ruho",
+      "workerName": "عادل",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-16T10:28:32.473Z",
+      "updatedBy": "11"
     }
   ]
 }
