@@ -19408,7 +19408,7 @@
       "services": {
         "wash": true,
         "vacuum": true,
-        "wax": false
+        "wax": true
       },
       "prices": {
         "wash": 850,
@@ -19418,9 +19418,9 @@
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 1100,
-      "total": 1100,
-      "updatedAt": "2026-12-16T12:46:22.756Z",
+      "subtotal": 1550,
+      "total": 1550,
+      "updatedAt": "2026-12-16T13:26:56.280Z",
       "updatedBy": "999"
     },
     {
