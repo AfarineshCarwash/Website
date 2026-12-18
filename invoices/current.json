@@ -2405,6 +2405,42 @@
       "total": 650,
       "updatedAt": "2026-12-18T11:47:30.611Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxsxc1xn5bz9fu",
+      "idempotencyKey": "711fa775-e47b-4cce-b20c-ce93c4c1d51c",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-18T11:47:49.834Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwt2oq16po4i",
+      "carName": "فونیکس FX",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-18T11:47:49.834Z",
+      "updatedBy": "11"
     }
   ]
 }
