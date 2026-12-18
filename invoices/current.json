@@ -2693,6 +2693,42 @@
       "total": 800,
       "updatedAt": "2026-12-18T13:23:09.818Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxt0r3cad8jv7z",
+      "idempotencyKey": "69766963-530d-44b2-a901-f199322f35bc",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-18T13:23:30.346Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpd005tq1o1",
+      "carTypeName": "فول شاسی",
+      "carId": "car_mwpe6w8zzh7n",
+      "carName": "لکسوس",
+      "workerId": "w_mwpd44frbs5n",
+      "workerName": "محمد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 950,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1200,
+      "total": 1200,
+      "updatedAt": "2026-12-18T13:23:30.346Z",
+      "updatedBy": "11"
     }
   ]
 }
