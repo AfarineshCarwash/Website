@@ -2157,12 +2157,12 @@
     {
       "id": "inv_mxsvz92csetjam",
       "idempotencyKey": "bdf7d78e-9604-49f2-813d-e1c5a24be82d",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1152,
       "createdAt": "2026-12-18T11:09:52.928Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-18T16:04:10.170Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -2187,7 +2187,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-18T11:09:52.928Z",
+      "updatedAt": "2026-12-18T16:04:10.170Z",
       "updatedBy": "11"
     },
     {
