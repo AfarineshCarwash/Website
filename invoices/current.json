@@ -1752,6 +1752,42 @@
       "total": 700,
       "updatedAt": "2026-12-18T10:18:17.833Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxsucum6l8m7yb",
+      "idempotencyKey": "a6db3f5d-ff02-4081-9d53-b0c3110c3f8a",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-18T10:24:28.157Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpds6t1m70e",
+      "carName": "مگان",
+      "workerId": "w_mwpd3jcgubkb",
+      "workerName": "نائب",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-18T10:24:28.157Z",
+      "updatedBy": "999"
     }
   ]
 }
