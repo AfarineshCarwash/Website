@@ -1792,12 +1792,12 @@
     {
       "id": "inv_mxsuepj9ijybr1",
       "idempotencyKey": "f6dc62bc-3681-4e28-88ab-fbebb6f38a4f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1117,
       "createdAt": "2026-12-18T10:25:54.885Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-18T10:57:01.869Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -1809,7 +1809,7 @@
       "workerName": "عادل",
       "services": {
         "wash": true,
-        "vacuum": false,
+        "vacuum": true,
         "wax": false
       },
       "prices": {
@@ -1818,12 +1818,12 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
-      "subtotal": 470,
-      "total": 470,
-      "updatedAt": "2026-12-18T10:25:54.885Z",
-      "updatedBy": "999"
+      "subtotal": 650,
+      "total": 750,
+      "updatedAt": "2026-12-18T10:57:01.869Z",
+      "updatedBy": "11"
     },
     {
       "id": "inv_mxsulqspko07mk",
