@@ -2008,12 +2008,12 @@
     {
       "id": "inv_mxsv6s52oq0dzk",
       "idempotencyKey": "80d9f156-25d7-43cc-91dd-e83e35c0ff67",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1127,
       "createdAt": "2026-12-18T10:47:44.630Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-18T11:46:51.731Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -2024,7 +2024,7 @@
       "workerId": "w_2",
       "workerName": "علی",
       "services": {
-        "wash": false,
+        "wash": true,
         "vacuum": false,
         "wax": false
       },
@@ -2036,14 +2036,14 @@
       "extras": [
         {
           "desc": "موتور شویی",
-          "amount": 0
+          "amount": 950
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 0,
-      "total": 0,
-      "updatedAt": "2026-12-18T10:47:44.630Z",
+      "subtotal": 1800,
+      "total": 1800,
+      "updatedAt": "2026-12-18T11:46:51.731Z",
       "updatedBy": "11"
     },
     {
