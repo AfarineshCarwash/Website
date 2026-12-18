@@ -2004,6 +2004,47 @@
       "total": 650,
       "updatedAt": "2026-12-18T10:46:56.772Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxsv6s52oq0dzk",
+      "idempotencyKey": "80d9f156-25d7-43cc-91dd-e83e35c0ff67",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-18T10:47:44.630Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe15r1m3yb",
+      "carName": "سوزوکی",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "موتور شویی",
+          "amount": 0
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 0,
+      "total": 0,
+      "updatedAt": "2026-12-18T10:47:44.630Z",
+      "updatedBy": "11"
     }
   ]
 }
