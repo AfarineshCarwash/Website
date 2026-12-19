@@ -3346,6 +3346,42 @@
       "total": 650,
       "updatedAt": "2026-12-19T06:20:29.862Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxu13wx7ia4wgw",
+      "idempotencyKey": "6cc673b0-b412-4d03-8f69-b17e018754c2",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-19T06:21:14.731Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe3joc6901",
+      "carName": "پاترول",
+      "workerId": "w_mwpd3v9wheg9",
+      "workerName": "فرید",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-19T06:21:14.731Z",
+      "updatedBy": "999"
     }
   ]
 }
