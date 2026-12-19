@@ -3433,8 +3433,8 @@
       "customer": "",
       "carTypeId": "ct_mwpa4cpot6y6",
       "carTypeName": "تیپ 2",
-      "carId": "car_mwpdohqzpwoz",
-      "carName": "ال 90",
+      "carId": "car_mwpa7v7ekvka",
+      "carName": "پژو 206",
       "workerId": "w_mwpd1exs7fk5",
       "workerName": "مجتبی",
       "services": {
@@ -3452,7 +3452,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 750,
-      "updatedAt": "2026-12-19T06:28:40.969Z",
+      "updatedAt": "2026-12-19T06:36:52.962Z",
       "updatedBy": "999"
     }
   ]
