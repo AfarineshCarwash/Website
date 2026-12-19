@@ -4877,12 +4877,12 @@
     {
       "id": "inv_mxu92md13rms4s",
       "idempotencyKey": "76fe8b1d-2d5d-406b-b0fe-2dfb6d2fc56a",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1198,
       "createdAt": "2026-12-19T10:04:11.317Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-19T10:31:30.857Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -4904,10 +4904,10 @@
       },
       "extras": [],
       "tip": 0,
-      "discount": 0,
+      "discount": 50,
       "subtotal": 550,
-      "total": 550,
-      "updatedAt": "2026-12-19T10:04:11.317Z",
+      "total": 500,
+      "updatedAt": "2026-12-19T10:31:30.857Z",
       "updatedBy": "11"
     }
   ]
