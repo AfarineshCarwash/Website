@@ -4562,28 +4562,28 @@
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
-      "carTypeId": "ct_mwpa4cpot6y6",
-      "carTypeName": "تیپ 2",
-      "carId": "car_mwpdnmpz783o",
-      "carName": "پژو 207",
+      "carTypeId": "ct_mwpa4gbemyqr",
+      "carTypeName": "تیپ 3",
+      "carId": "car_mwpdr1yj4a8q",
+      "carName": "تارا",
       "workerId": "w_2",
       "workerName": "علی",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
-        "wash": 470,
-        "vacuum": 180,
+        "wash": 550,
+        "vacuum": 200,
         "wax": 450
       },
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-19T09:21:34.584Z",
+      "subtotal": 550,
+      "total": 550,
+      "updatedAt": "2026-12-19T10:08:07.758Z",
       "updatedBy": "11"
     },
     {
