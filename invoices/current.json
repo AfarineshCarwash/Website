@@ -3535,12 +3535,12 @@
     {
       "id": "inv_mxu21uj02iwgpt",
       "idempotencyKey": "8dc96dc9-c4a2-43b1-8519-3bf671099cf2",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1163,
       "createdAt": "2026-12-19T06:47:37.931Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-19T07:21:07.897Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -3565,7 +3565,7 @@
       "discount": 0,
       "subtotal": 1100,
       "total": 1300,
-      "updatedAt": "2026-12-19T07:20:56.808Z",
+      "updatedAt": "2026-12-19T07:21:07.897Z",
       "updatedBy": "11"
     },
     {
