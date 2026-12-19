@@ -4758,12 +4758,17 @@
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "بخار داخل",
+          "amount": 500
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-19T09:44:13.584Z",
+      "subtotal": 1150,
+      "total": 1150,
+      "updatedAt": "2026-12-19T10:40:34.294Z",
       "updatedBy": "11"
     },
     {
