@@ -3832,28 +3832,28 @@
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
-      "carTypeId": "ct_shasi",
-      "carTypeName": "شاسی‌بلند",
-      "carId": "car_mwpe52foicf9",
-      "carName": "KMC",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mwpdxi02mw8u",
+      "carName": "x33",
       "workerId": "w_mwpc2fuqi2sj",
       "workerName": "جمشید",
       "services": {
         "wash": true,
-        "vacuum": false,
+        "vacuum": true,
         "wax": false
       },
       "prices": {
-        "wash": 850,
-        "vacuum": 250,
+        "wash": 750,
+        "vacuum": 200,
         "wax": 450
       },
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 850,
-      "total": 850,
-      "updatedAt": "2026-12-19T07:30:12.521Z",
+      "subtotal": 950,
+      "total": 950,
+      "updatedAt": "2026-12-19T07:31:33.982Z",
       "updatedBy": "11"
     }
   ]
