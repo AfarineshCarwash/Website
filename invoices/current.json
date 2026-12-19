@@ -4729,6 +4729,42 @@
       "total": 750,
       "updatedAt": "2026-12-19T09:39:00.963Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxu8cy6ph7pmqq",
+      "idempotencyKey": "91547ff5-b8c4-48b9-b0a4-e77437cf996f",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-19T09:44:13.584Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdoyi6llt3",
+      "carName": "پارس",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-19T09:44:13.584Z",
+      "updatedBy": "11"
     }
   ]
 }
