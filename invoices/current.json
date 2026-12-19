@@ -4213,12 +4213,17 @@
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "سقف",
+          "amount": 1000
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-19T08:31:33.130Z",
+      "subtotal": 1650,
+      "total": 1650,
+      "updatedAt": "2026-12-19T08:52:42.612Z",
       "updatedBy": "11"
     },
     {
