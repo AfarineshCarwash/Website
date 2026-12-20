@@ -6036,8 +6036,8 @@
       "carTypeName": "تیپ 3",
       "carId": "car_mwpa8rt5imi0",
       "carName": "دنا",
-      "workerId": "w_mwpd55w0ruho",
-      "workerName": "عادل",
+      "workerId": "w_mwpd2z6ykeq1",
+      "workerName": "علیرضا",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -6053,8 +6053,8 @@
       "discount": 0,
       "subtotal": 750,
       "total": 750,
-      "updatedAt": "2026-12-20T08:40:11.278Z",
-      "updatedBy": "999"
+      "updatedAt": "2026-12-20T08:53:06.095Z",
+      "updatedBy": "11"
     },
     {
       "id": "inv_mxvljkgl7e4rjh",
