@@ -5401,12 +5401,12 @@
     {
       "id": "inv_mxvioqv3qrd95r",
       "idempotencyKey": "900daa1b-74de-461a-bf51-d00013a29d1e",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1213,
       "createdAt": "2026-12-20T07:21:06.303Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-20T07:29:01.100Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -5417,8 +5417,8 @@
       "workerId": "w_2",
       "workerName": "علی",
       "services": {
-        "wash": true,
-        "vacuum": true,
+        "wash": false,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -5429,14 +5429,14 @@
       "extras": [
         {
           "desc": "موتورشویی",
-          "amount": 0
+          "amount": 1000
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-20T07:21:06.303Z",
+      "subtotal": 1000,
+      "total": 1000,
+      "updatedAt": "2026-12-20T07:29:01.100Z",
       "updatedBy": "999"
     },
     {
