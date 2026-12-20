@@ -7145,10 +7145,10 @@
         }
       ],
       "tip": 0,
-      "discount": 0,
+      "discount": 50,
       "subtotal": 1850,
-      "total": 1850,
-      "updatedAt": "2026-12-20T12:54:12.004Z",
+      "total": 1800,
+      "updatedAt": "2026-12-20T13:15:33.630Z",
       "updatedBy": "999"
     },
     {
