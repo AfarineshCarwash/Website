@@ -5108,12 +5108,12 @@
     {
       "id": "inv_mxvgog6lpdlwq5",
       "idempotencyKey": "8244d145-4c2c-457b-b92a-a5cc6864dfa7",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1209,
       "createdAt": "2026-12-20T06:24:53.229Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-20T07:17:02.227Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -5136,15 +5136,15 @@
       "extras": [
         {
           "desc": "موتور",
-          "amount": 0
+          "amount": 900
         }
       ],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-20T06:24:53.229Z",
-      "updatedBy": "11"
+      "subtotal": 1500,
+      "total": 1600,
+      "updatedAt": "2026-12-20T07:17:02.227Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxvgotp1fjcmvj",
