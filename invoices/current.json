@@ -5022,6 +5022,47 @@
       "total": 1100,
       "updatedAt": "2026-12-19T17:21:57.484Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxvgm5cd6k1tdc",
+      "idempotencyKey": "37cf68f8-6daa-44e4-a838-4d2ba2698948",
+      "status": "submitted",
+      "number": 1207,
+      "createdAt": "2026-12-20T06:23:05.869Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-20T06:23:05.869Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mwpdyjh1ktxx",
+      "carName": "جک s3",
+      "workerId": "w_1",
+      "workerName": "پیمان",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 750,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "کارواش",
+          "amount": 1900
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1900,
+      "total": 1900,
+      "updatedAt": "2026-12-20T06:23:05.869Z",
+      "updatedBy": "11"
     }
   ]
 }
