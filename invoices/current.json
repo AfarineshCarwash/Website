@@ -5510,6 +5510,42 @@
       "total": 800,
       "updatedAt": "2026-12-20T07:22:38.755Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxvirxjdfx9r66",
+      "idempotencyKey": "76dfd258-0511-425f-8f76-865e6cb1c6d5",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-20T07:23:34.921Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdubouqvde",
+      "carName": "تالیسمان",
+      "workerId": "w_mwpd3v9wheg9",
+      "workerName": "فرید",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-20T07:23:34.921Z",
+      "updatedBy": "999"
     }
   ]
 }
