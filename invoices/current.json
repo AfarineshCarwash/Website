@@ -5659,6 +5659,42 @@
       "total": 750,
       "updatedAt": "2026-12-20T07:27:45.982Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxvjiwp0fkc39u",
+      "idempotencyKey": "251eb508-1f80-4f30-adc0-a80e13cfa35e",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-20T07:44:33.538Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdst600u6m",
+      "carName": "سراتو",
+      "workerId": "w_mwpd3jcgubkb",
+      "workerName": "نائب",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-20T07:44:33.538Z",
+      "updatedBy": "999"
     }
   ]
 }
