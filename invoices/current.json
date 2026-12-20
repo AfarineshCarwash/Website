@@ -6599,14 +6599,14 @@
     {
       "id": "inv_mxvp29uc5yopp6",
       "idempotencyKey": "1f8506f3-5e28-4165-aabc-d6ed9bd56fd2",
-      "status": "draft",
+      "status": "void",
       "number": null,
       "createdAt": "2026-12-20T10:19:35.124Z",
       "createdBy": "11",
       "submittedAt": null,
       "submittedBy": null,
-      "deletedAt": null,
-      "deletedBy": null,
+      "deletedAt": "2026-12-20T12:06:28.867Z",
+      "deletedBy": "999",
       "customer": "",
       "carTypeId": "ct_mwpa4cpot6y6",
       "carTypeName": "تیپ 2",
@@ -6634,8 +6634,8 @@
       "discount": 0,
       "subtotal": 1770,
       "total": 1770,
-      "updatedAt": "2026-12-20T10:53:25.989Z",
-      "updatedBy": "11"
+      "updatedAt": "2026-12-20T12:06:28.867Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxvp5m4woz8l1n",
