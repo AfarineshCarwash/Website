@@ -7113,12 +7113,12 @@
     {
       "id": "inv_mxvsyi432x61s1",
       "idempotencyKey": "11e79d33-58e1-408c-b0bd-ec7f9f9b2376",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1265,
       "createdAt": "2026-12-20T12:08:37.682Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-20T13:15:49.457Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -7148,7 +7148,7 @@
       "discount": 50,
       "subtotal": 1850,
       "total": 1800,
-      "updatedAt": "2026-12-20T13:15:33.630Z",
+      "updatedAt": "2026-12-20T13:15:49.457Z",
       "updatedBy": "999"
     },
     {
