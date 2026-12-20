@@ -6396,8 +6396,8 @@
       "carTypeName": "تیپ 2",
       "carId": "car_mwpdp87xuvj5",
       "carName": "کوییک",
-      "workerId": "w_mwpc2fuqi2sj",
-      "workerName": "جمشید",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -6413,7 +6413,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-20T09:45:30.509Z",
+      "updatedAt": "2026-12-20T10:03:36.144Z",
       "updatedBy": "11"
     },
     {
