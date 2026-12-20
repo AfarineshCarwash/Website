@@ -7298,12 +7298,12 @@
     {
       "id": "inv_mxvt2timszz97l",
       "idempotencyKey": "fcfbce6b-031c-4a88-8a3c-429c26270e05",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1262,
       "createdAt": "2026-12-20T12:11:59.086Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-20T12:45:12.605Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -7328,7 +7328,7 @@
       "discount": 0,
       "subtotal": 1100,
       "total": 1100,
-      "updatedAt": "2026-12-20T12:11:59.086Z",
+      "updatedAt": "2026-12-20T12:45:12.605Z",
       "updatedBy": "999"
     },
     {
