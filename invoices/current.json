@@ -6615,7 +6615,7 @@
       "workerId": "w_mwpd44frbs5n",
       "workerName": "محمد",
       "services": {
-        "wash": false,
+        "wash": true,
         "vacuum": false,
         "wax": false
       },
@@ -6632,9 +6632,9 @@
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 1300,
-      "total": 1300,
-      "updatedAt": "2026-12-20T10:19:35.124Z",
+      "subtotal": 1770,
+      "total": 1770,
+      "updatedAt": "2026-12-20T10:53:25.989Z",
       "updatedBy": "11"
     },
     {
