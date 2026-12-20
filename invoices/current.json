@@ -7141,14 +7141,14 @@
       "extras": [
         {
           "desc": "سقف",
-          "amount": 0
+          "amount": 1400
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-20T12:08:37.682Z",
+      "subtotal": 2000,
+      "total": 2000,
+      "updatedAt": "2026-12-20T12:53:58.027Z",
       "updatedBy": "999"
     },
     {
