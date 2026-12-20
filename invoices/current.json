@@ -5063,6 +5063,47 @@
       "total": 1900,
       "updatedAt": "2026-12-20T06:23:05.869Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxvgnjwdgf5j1k",
+      "idempotencyKey": "9f3c7342-85eb-4046-98a1-c6e19f62a5cc",
+      "status": "submitted",
+      "number": 1208,
+      "createdAt": "2026-12-20T06:24:11.389Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-20T06:24:11.389Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpe92u5fxt8",
+      "carTypeName": "تیپ 4",
+      "carId": "car_mwpec25y9afb",
+      "carName": "سدان لوکس",
+      "workerId": "w_mwpd44frbs5n",
+      "workerName": "محمد",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 650,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "کارواش",
+          "amount": 1100
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-20T06:24:11.389Z",
+      "updatedBy": "11"
     }
   ]
 }
