@@ -7130,7 +7130,7 @@
       "workerName": "نائب",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -7146,9 +7146,9 @@
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 2000,
-      "total": 2000,
-      "updatedAt": "2026-12-20T12:53:58.027Z",
+      "subtotal": 1850,
+      "total": 1850,
+      "updatedAt": "2026-12-20T12:54:12.004Z",
       "updatedBy": "999"
     },
     {
