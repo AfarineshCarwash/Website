@@ -8302,6 +8302,42 @@
       "total": 650,
       "updatedAt": "2026-12-21T09:18:04.496Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxx2o43sej54ak",
+      "idempotencyKey": "b80758e7-9f40-4195-9a3d-0328ec9ba4d7",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-21T09:28:15.303Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpe92u5fxt8",
+      "carTypeName": "تیپ 4",
+      "carId": "car_mwpe9vv1tl6m",
+      "carName": "BENZ",
+      "workerId": "w_mwpd3p7l4dge",
+      "workerName": "حسین",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 650,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 850,
+      "total": 850,
+      "updatedAt": "2026-12-21T09:28:15.303Z",
+      "updatedBy": "999"
     }
   ]
 }
