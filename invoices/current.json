@@ -8410,6 +8410,42 @@
       "total": 650,
       "updatedAt": "2026-12-21T09:32:24.285Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxx2ustsbblbq9",
+      "idempotencyKey": "0e257ea2-27cb-4d21-9125-f47ac029153f",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-21T09:33:27.280Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpe92u5fxt8",
+      "carTypeName": "تیپ 4",
+      "carId": "car_mwyt8b5jnw3l",
+      "carName": "ری را",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 650,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-21T09:33:27.280Z",
+      "updatedBy": "999"
     }
   ]
 }
