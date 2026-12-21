@@ -8419,12 +8419,12 @@
     {
       "id": "inv_mxx2ustsbblbq9",
       "idempotencyKey": "0e257ea2-27cb-4d21-9125-f47ac029153f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1291,
       "createdAt": "2026-12-21T09:33:27.280Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-21T09:51:06.128Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -8432,8 +8432,8 @@
       "carTypeName": "تیپ 4",
       "carId": "car_mwyt8b5jnw3l",
       "carName": "ری را",
-      "workerId": "w_mwpd1exs7fk5",
-      "workerName": "مجتبی",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
       "services": {
         "wash": true,
         "vacuum": false,
@@ -8444,12 +8444,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "بخار",
+          "amount": 150
+        }
+      ],
+      "tip": 200,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-21T09:33:27.280Z",
+      "subtotal": 800,
+      "total": 1000,
+      "updatedAt": "2026-12-21T09:51:06.128Z",
       "updatedBy": "999"
     },
     {
