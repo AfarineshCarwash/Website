@@ -8126,12 +8126,12 @@
     {
       "id": "inv_mxx2702ooemhfi",
       "idempotencyKey": "4e4f5bea-c682-4698-91ff-c37076705e9e",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1290,
       "createdAt": "2026-12-21T09:14:56.928Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-21T09:50:13.082Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -8152,11 +8152,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 50,
       "discount": 0,
       "subtotal": 750,
-      "total": 750,
-      "updatedAt": "2026-12-21T09:14:56.928Z",
+      "total": 800,
+      "updatedAt": "2026-12-21T09:50:13.082Z",
       "updatedBy": "999"
     },
     {
