@@ -9453,6 +9453,42 @@
       "total": 650,
       "updatedAt": "2026-12-21T12:06:31.262Z",
       "updatedBy": "999"
+    },
+    {
+      "id": "inv_mxx8dq0f132nc3",
+      "idempotencyKey": "64c0d3c6-2121-4a19-ae2b-4403f8f06bf7",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-21T12:08:08.174Z",
+      "createdBy": "999",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwuexbku15ij",
+      "carName": "اپتیما",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-21T12:08:08.174Z",
+      "updatedBy": "999"
     }
   ]
 }
