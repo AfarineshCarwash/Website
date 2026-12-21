@@ -7999,7 +7999,7 @@
       "workerName": "حسین",
       "services": {
         "wash": true,
-        "vacuum": true,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -8010,9 +8010,9 @@
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-21T08:52:43.664Z",
+      "subtotal": 470,
+      "total": 470,
+      "updatedAt": "2026-12-21T09:40:37.389Z",
       "updatedBy": "999"
     },
     {
