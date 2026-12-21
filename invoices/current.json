@@ -8071,7 +8071,7 @@
       "workerName": "جمشید",
       "services": {
         "wash": true,
-        "vacuum": false,
+        "vacuum": true,
         "wax": false
       },
       "prices": {
@@ -8080,11 +8080,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 70,
+      "tip": 0,
       "discount": 0,
-      "subtotal": 470,
-      "total": 540,
-      "updatedAt": "2026-12-21T09:24:13.318Z",
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-21T09:25:17.173Z",
       "updatedBy": "999"
     },
     {
