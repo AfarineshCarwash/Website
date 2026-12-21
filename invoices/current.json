@@ -8259,12 +8259,17 @@
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "موتورشویی",
+          "amount": 1300
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-21T09:17:35.902Z",
+      "subtotal": 1950,
+      "total": 1950,
+      "updatedAt": "2026-12-21T09:35:01.034Z",
       "updatedBy": "999"
     },
     {
