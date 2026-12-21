@@ -8584,8 +8584,8 @@
       "customer": "",
       "carTypeId": "ct_mwpa4cpot6y6",
       "carTypeName": "تیپ 2",
-      "carId": "car_mwpa84vn1ns4",
-      "carName": "سمند",
+      "carId": "car_mwpdnmpz783o",
+      "carName": "پژو 207",
       "workerId": "w_mwpc2fuqi2sj",
       "workerName": "جمشید",
       "services": {
@@ -8603,7 +8603,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-21T09:57:26.529Z",
+      "updatedAt": "2026-12-21T09:58:54.757Z",
       "updatedBy": "999"
     }
   ]
