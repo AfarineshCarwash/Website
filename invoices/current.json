@@ -12845,12 +12845,12 @@
     {
       "id": "inv_mxytm723g381gy",
       "idempotencyKey": "361b8fa9-e737-4ad4-8a1b-8e5367ad97bf",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1415,
       "createdAt": "2026-12-22T14:50:21.627Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-22T15:24:11.357Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -12875,7 +12875,7 @@
       "discount": 0,
       "subtotal": 1100,
       "total": 1100,
-      "updatedAt": "2026-12-22T14:50:21.627Z",
+      "updatedAt": "2026-12-22T15:24:11.357Z",
       "updatedBy": "11"
     },
     {
