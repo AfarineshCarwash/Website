@@ -12012,12 +12012,12 @@
     {
       "id": "inv_mxyppqmpkv5zv3",
       "idempotencyKey": "f95f01ec-5946-4adf-82e6-eaab319a2be8",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1407,
       "createdAt": "2026-12-22T13:01:08.497Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-22T14:08:02.841Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -12030,19 +12030,24 @@
       "services": {
         "wash": true,
         "vacuum": true,
-        "wax": false
+        "wax": true
       },
       "prices": {
         "wash": 470,
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "4 درب 1 خوشبو x بخار داخل",
+          "amount": 1800
+        }
+      ],
+      "tip": 200,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-22T13:01:08.497Z",
+      "subtotal": 2900,
+      "total": 3100,
+      "updatedAt": "2026-12-22T14:08:02.841Z",
       "updatedBy": "11"
     },
     {
