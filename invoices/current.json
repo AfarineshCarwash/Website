@@ -10912,12 +10912,12 @@
     {
       "id": "inv_mxydi3aiv3bers",
       "idempotencyKey": "0ce0a2cb-507d-4a78-a3b3-c3bc663b57f7",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1357,
       "createdAt": "2026-12-22T07:19:16.265Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-22T08:09:47.095Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -10942,7 +10942,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-22T07:19:16.265Z",
+      "updatedAt": "2026-12-22T08:09:47.095Z",
       "updatedBy": "11"
     },
     {
