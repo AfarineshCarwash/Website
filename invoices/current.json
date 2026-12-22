@@ -12111,6 +12111,42 @@
       "total": 750,
       "updatedAt": "2026-12-22T13:02:08.640Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxyprqjc3je3ag",
+      "idempotencyKey": "67d5f589-38c6-407a-abad-200b29e4d3e4",
+      "status": "submitted",
+      "number": 1387,
+      "createdAt": "2026-12-22T13:02:41.688Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-22T13:02:41.688Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdnmpz783o",
+      "carName": "پژو 207",
+      "workerId": "w_mwpd44frbs5n",
+      "workerName": "محمد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 100,
+      "discount": 0,
+      "subtotal": 650,
+      "total": 750,
+      "updatedAt": "2026-12-22T13:02:41.688Z",
+      "updatedBy": "11"
     }
   ]
 }
