@@ -11128,12 +11128,12 @@
     {
       "id": "inv_mxyf60tsh6tmv2",
       "idempotencyKey": "626c7d56-8592-4999-b28c-6f4203d06352",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1364,
       "createdAt": "2026-12-22T08:05:52.431Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-22T08:34:47.925Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -11141,8 +11141,8 @@
       "carTypeName": "تیپ 2",
       "carId": "car_mwpa7v7ekvka",
       "carName": "پژو 206",
-      "workerId": "w_2",
-      "workerName": "علی",
+      "workerId": "w_mxyajx690krf",
+      "workerName": "دانیال",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -11158,7 +11158,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-22T08:05:52.431Z",
+      "updatedAt": "2026-12-22T08:34:47.925Z",
       "updatedBy": "11"
     },
     {
