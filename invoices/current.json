@@ -9686,8 +9686,8 @@
       "carTypeName": "تیپ 2",
       "carId": "car_mwpdnmpz783o",
       "carName": "پژو 207",
-      "workerId": "w_mwpdasvoj6qw",
-      "workerName": "اسد",
+      "workerId": "w_mwpd55w0ruho",
+      "workerName": "عادل",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -9703,8 +9703,8 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-21T12:39:23.260Z",
-      "updatedBy": "999"
+      "updatedAt": "2026-12-22T05:52:32.538Z",
+      "updatedBy": "11"
     },
     {
       "id": "inv_mxxakxbqjttuuu",
