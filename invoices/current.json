@@ -11996,18 +11996,13 @@
         "vacuum": 250,
         "wax": 450
       },
-      "extras": [
-        {
-          "desc": "2 کیسه زباله1 دستمال 2 رو",
-          "amount": 1450
-        }
-      ],
+      "extras": [],
       "tip": 200,
       "discount": 0,
-      "subtotal": 2300,
-      "total": 2500,
-      "updatedAt": "2026-12-22T13:35:19.757Z",
-      "updatedBy": "11"
+      "subtotal": 850,
+      "total": 1050,
+      "updatedAt": "2026-12-22T17:36:32.373Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_mxyppqmpkv5zv3",
