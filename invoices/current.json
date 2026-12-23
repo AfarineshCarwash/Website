@@ -16348,6 +16348,42 @@
       "total": 600,
       "updatedAt": "2026-12-23T14:10:20.443Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my086eyh6ucxog",
+      "idempotencyKey": "d17d2d2e-2c2f-4850-8b98-a4430abff36d",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-23T14:25:45.777Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpd005tq1o1",
+      "carTypeName": "فول شاسی",
+      "carId": "car_mwpe663xfd6q",
+      "carName": "پرادو چهار درب",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 950,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1200,
+      "total": 1200,
+      "updatedAt": "2026-12-23T14:25:45.777Z",
+      "updatedBy": "11"
     }
   ]
 }
