@@ -13966,12 +13966,12 @@
     {
       "id": "inv_mxzuilzuzblrrg",
       "idempotencyKey": "bd8b97c5-85ee-4159-8940-6e7121fd0e6f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1445,
       "createdAt": "2026-12-23T08:03:20.154Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-23T08:59:38.803Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -13984,7 +13984,7 @@
       "services": {
         "wash": true,
         "vacuum": true,
-        "wax": false
+        "wax": true
       },
       "prices": {
         "wash": 470,
@@ -13992,11 +13992,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-23T08:03:20.154Z",
+      "subtotal": 1100,
+      "total": 1200,
+      "updatedAt": "2026-12-23T08:59:38.803Z",
       "updatedBy": "11"
     },
     {
