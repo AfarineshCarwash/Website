@@ -81,9 +81,10 @@ export class InvoiceService {
   }
 
   /* ---------------- mutations ---------------- */
-  async saveInvoice(payload, actor, { submit = false } = {}) {
+    async saveInvoice(payload, actor, { submit = false } = {}) {
     if (submit) await this._syncCounterFromCurrent();
 
+    /* ---------- resolve the target file ---------- */
     let targetPath = CURRENT_PATH, targetArchive = null, targetLocation = 'current';
     if (payload.id) {
       const found = this.findInvoice(payload.id);
@@ -95,11 +96,58 @@ export class InvoiceService {
       }
     }
 
+    /* ---------- service-level idempotency resolution ----------
+       Look across ALL loaded invoices (current + archives), the same way
+       app.js's findInvoiceByKey does. Handle the offline-retry cases here
+       instead of letting upsertInvoice's key-dedupe abort them.            */
+    const keyMatch = payload.idempotencyKey
+      ? this.allInvoices().find(i => i.idempotencyKey === payload.idempotencyKey)
+      : null;
+
+    let effPayload = payload;
+    let strippedKey = null;
+
+    if (keyMatch) {
+      if (!payload.id) {
+        /* Offline retry of a payload that had no id at queue time. */
+        if (keyMatch.status === STATUS.SUBMITTED && submit) {
+          /* True idempotent retry of a finalized submission → no-op. */
+          return { invoice: keyMatch, deduped: true };
+        }
+        /* Retarget to update that record in place (draft → draft/final). */
+        const found = this.findInvoice(keyMatch.id);
+        if (found?.location === 'archive') {
+          targetPath = `${ARCHIVE_DIR}/${found.archive}`;
+          targetArchive = found.archive;
+          targetLocation = 'archive';
+        }
+        effPayload = { ...effPayload, id: keyMatch.id };
+      }
+      /* If we're updating the same record the key belongs to, hide the key
+         from upsertInvoice so its duplicate-check doesn't fire. It is
+         re-attached below. */
+      if (effPayload.id === keyMatch.id) {
+        strippedKey = keyMatch.idempotencyKey;
+        effPayload = { ...effPayload, idempotencyKey: null };
+      }
+    }
+
+    /* ---------- persist ---------- */
     let captured = null;
     const result = await this.store.update((file) => {
       const invs = Array.isArray(file.invoices) ? file.invoices : [];
       const ctx = this._ctx(invs);
-      captured = upsertInvoice(ctx, payload, actor, { submit });
+      captured = upsertInvoice(ctx, effPayload, actor, { submit });
+      /* Re-attach the key we stripped so the invoice keeps its idempotency. */
+      if (strippedKey && captured?.invoice) {
+        if (captured.invoice.idempotencyKey !== strippedKey) {
+          captured.invoice.idempotencyKey = strippedKey;
+        }
+        const arrInv = captured.data?.invoices?.find(i => i.id === captured.invoice.id);
+        if (arrInv && arrInv !== captured.invoice && arrInv.idempotencyKey !== strippedKey) {
+          arrInv.idempotencyKey = strippedKey;
+        }
+      }
       file.invoices = captured.data.invoices || [];
       return file;
     }, submit ? 'ثبت نهایی فاکتور' : 'ذخیره فاکتور', targetPath);
