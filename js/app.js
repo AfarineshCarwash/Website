@@ -385,17 +385,23 @@ function draftFromOfflineRecord(rec) {
 async function sendOfflineRecord(rec) {
   if (!state.invoiceService) throw new Error('برای ارسال، ابتدا وارد حساب کاربری شوید.');
   const existing = findInvoiceByKey(rec.idempotencyKey);
-  if (existing) {
+
+  /* True idempotent retry: this queued *final* submission already succeeded.
+     Any other match (a draft edit, or a draft that was finalized meanwhile)
+     must reach saveInvoice so it is updated / finalized, not discarded. */
+  if (existing && rec.mode === 'final' && existing.status === STATUS.SUBMITTED) {
     syncMetaFromInvoice(existing);
     removeOfflineRecord(rec.id);
     return { ok: true, already: true, invoice: existing };
   }
+
   const submit = rec.mode === 'final';
   const payload = { ...rec.payload, idempotencyKey: rec.idempotencyKey };
   const result = await state.invoiceService.saveInvoice(payload, actor(), { submit });
   const inv = result?.invoice;
   syncMetaFromInvoice(inv);
   removeOfflineRecord(rec.id);
+  if (result?.deduped) return { ok: true, already: true, invoice: inv, result };
   return { ok: true, invoice: inv, result };
 }
 
@@ -413,10 +419,14 @@ async function retryOfflineRecord(rec) {
   try {
     const result = await sendOfflineRecord(rec);
     state.toast = result.already
-      ? 'این فاکتور قبلاً ثبت شده بود و از صف حذف شد.'
+      ? (rec.mode === 'draft'
+          ? 'این فاکتور قبلاً نهایی شده است؛ رکورد از صف حذف شد.'
+          : 'این فاکتور قبلاً ثبت شده بود و از صف حذف شد.')
       : (rec.mode === 'final' && result.invoice?.number
           ? `فاکتور نهایی #${fmt(result.invoice.number)} ارسال شد.`
-          : 'فاکتور آفلاین ارسال شد.');
+          : (rec.mode === 'final'
+              ? 'فاکتور نهایی آفلاین ارسال شد.'
+              : 'پیش‌فاکتور آفلاین ارسال شد.'));
   } catch (e) {
     const list = readOfflineQueue();
     const idx = list.findIndex(r => r.id === rec.id);
