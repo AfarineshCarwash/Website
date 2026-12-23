@@ -16172,12 +16172,12 @@
     {
       "id": "inv_my06mikc8v1k6v",
       "idempotencyKey": "526d2350-6520-4f9e-9967-2dbe5be0cd0c",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1508,
       "createdAt": "2026-12-23T13:42:17.723Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-23T14:56:07.913Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -16197,12 +16197,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "موتور شویی",
+          "amount": 1200
+        }
+      ],
+      "tip": 100,
       "discount": 0,
-      "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2026-12-23T13:42:17.723Z",
+      "subtotal": 2000,
+      "total": 2100,
+      "updatedAt": "2026-12-23T14:56:07.913Z",
       "updatedBy": "11"
     },
     {
