@@ -16276,6 +16276,42 @@
       "total": 850,
       "updatedAt": "2026-12-23T14:09:28.276Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my07m561du43e9",
+      "idempotencyKey": "63ba7053-b17c-4600-b1c3-7e3f183ad692",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-23T14:09:59.977Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpd005tq1o1",
+      "carTypeName": "فول شاسی",
+      "carId": "car_mwpe6ochybdj",
+      "carName": "تانک",
+      "workerId": "w_mwpdasvoj6qw",
+      "workerName": "اسد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 950,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1200,
+      "total": 1200,
+      "updatedAt": "2026-12-23T14:09:59.977Z",
+      "updatedBy": "11"
     }
   ]
 }
