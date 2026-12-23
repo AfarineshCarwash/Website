@@ -16466,6 +16466,42 @@
       "total": 700,
       "updatedAt": "2026-12-23T16:42:35.130Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my0d489m5w0ra5",
+      "idempotencyKey": "cbbb5334-b780-40eb-9305-8fc18e57612e",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-23T16:44:01.881Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_santafe",
+      "carName": "سانتافه",
+      "workerId": "w_mwpd2z6ykeq1",
+      "workerName": "علیرضا",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-23T16:44:01.881Z",
+      "updatedBy": "11"
     }
   ]
 }
