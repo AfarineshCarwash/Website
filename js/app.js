@@ -15,6 +15,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g,
 const TEHRAN_TZ = 'Asia/Tehran';
 const TEHRAN_OFFSET_MS = 3.5 * 60 * 60 * 1000;   // Iran has no DST since 2022
 
+/** Gregorian calendar parts of `date` as seen in Tehran. */
 function tehranGregorianParts(date = new Date()) {
   const d = date instanceof Date ? date : new Date(date);
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -24,11 +25,13 @@ function tehranGregorianParts(date = new Date()) {
   return { gy: get('year'), gm: get('month'), gd: get('day') };
 }
 
+/** Jalali (jy, jm, jd) of `date` as seen in Tehran. */
 function tehranJalali(date = new Date()) {
   const p = tehranGregorianParts(date);
   return toJalaali(p.gy, p.gm, p.gd);
 }
 
+/** Milliseconds for Tehran's [00:00:00.000, 23:59:59.999] of a Gregorian day. */
 const tehranDayStartMs = (gy, gm, gd) => Date.UTC(gy, gm - 1, gd, 0, 0, 0, 0) - TEHRAN_OFFSET_MS;
 const tehranDayEndMs   = (gy, gm, gd) => Date.UTC(gy, gm - 1, gd, 23, 59, 59, 999) - TEHRAN_OFFSET_MS;
 
@@ -37,6 +40,7 @@ const fmt = n => Number(n || 0).toLocaleString('fa-IR');
 const uid = p => `${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const uuid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : uid('key'));
 
+/** ISO date (YYYY-MM-DD) in Tehran time — used for report filtering. */
 const isoDate = v => {
   const p = tehranGregorianParts(v);
   const pad = n => String(n).padStart(2, '0');
@@ -44,137 +48,27 @@ const isoDate = v => {
 };
 const todayISO = () => isoDate(new Date());
 
+/** Jalali date + time in Tehran time — used for display only. */
 const faDate = v => new Date(v).toLocaleDateString('fa-IR', { timeZone: TEHRAN_TZ });
 const faTime = v => new Date(v).toLocaleTimeString('fa-IR', {
   timeZone: TEHRAN_TZ, hour: '2-digit', minute: '2-digit',
 });
 
+/** Display-date source: submittedAt if present, else createdAt. */
 const invDate = inv => inv.submittedAt ?? inv.createdAt;
 
+/** Sort key: actual ms timestamp of invDate — NOT the formatted string. */
 const invTs = inv => {
   const v = invDate(inv);
   return v ? new Date(v).getTime() : 0;
 };
 
-/* ================= offline storage (browser memory) ================= */
-const OFFLINE_KEY = 'afarinesh_offline_invoices_v1';
-
-function offlineList() {
-  try {
-    const raw = localStorage.getItem(OFFLINE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch { return []; }
-}
-function offlineSave(list) {
-  localStorage.setItem(OFFLINE_KEY, JSON.stringify(list));
-}
-function offlineRemove(localId) {
-  offlineSave(offlineList().filter(x => x.localId !== localId));
-}
-function offlineCount() { return offlineList().length; }
-
-function isNetworkError(e) {
-  if (e instanceof GateError) return false;
-  if (e instanceof TypeError) return true;
-  const msg = String(e?.message || '').toLowerCase();
-  return msg.includes('fetch') || msg.includes('network') || msg.includes('failed to fetch');
-}
-
-function previewTotalFromPayload(d) {
-  const type = (state.data.carTypes || []).find(t => t.id === d.carTypeId);
-  const pr = (type && type.prices) || {};
-  return computeTotal({
-    services: d.services,
-    prices: { wash: Number(pr.wash || 0), vacuum: Number(pr.vacuum || 0), wax: Number(pr.wax || 0) },
-    extras: d.extras,
-    tip: Number(d.tip || 0),
-    discount: Number(d.discount || 0),
-  });
-}
-
-function upsertOfflineItem(payload, submit, existingLocalId) {
-  const list = offlineList();
-  const type = (state.data.carTypes || []).find(t => t.id === payload.carTypeId);
-  const car = type?.cars?.find(c => c.id === payload.carId);
-  const worker = (state.data.workers || []).find(w => w.id === payload.workerId);
-  const item = {
-    localId: existingLocalId || uuid(),
-    createdAt: Date.now(),
-    username: state.user?.username || '',
-    payload: JSON.parse(JSON.stringify(payload)),
-    submit: !!submit,
-    carTypeName: type?.name || '',
-    carName: car?.name || '',
-    workerName: worker?.name || '',
-    total: previewTotalFromPayload(payload),
-  };
-  const idx = existingLocalId ? list.findIndex(x => x.localId === existingLocalId) : -1;
-  if (idx >= 0) {
-    item.createdAt = list[idx].createdAt;
-    list[idx] = item;
-  } else {
-    list.push(item);
-  }
-  offlineSave(list);
-  try {
-    const size = JSON.stringify(list).length;
-    if (size > 4 * 1024 * 1024) {
-      state.toast = ((state.toast || '') + ' هشدار: فضای ذخیره‌سازی آفلاین نزدیک به پر شدن است.').trim();
-    }
-  } catch {}
-  return item;
-}
-
-async function offlineSubmitItem(localId) {
-  const list = offlineList();
-  const item = list.find(x => x.localId === localId);
-  if (!item) return { ok: false, error: 'مورد آفلاین یافت نشد.' };
-  try {
-    const res = await state.invoiceService.saveInvoice(item.payload, actor(), { submit: !!item.submit });
-    offlineRemove(localId);
-    const inv = res?.invoice;
-    if (inv && Number.isInteger(inv.number)) {
-      const curMeta = Number(state.data.meta?.lastInvoiceNumber || 0);
-      if (inv.number > curMeta) {
-        state.data.meta = state.data.meta || {};
-        state.data.meta.lastInvoiceNumber = inv.number;
-      }
-    }
-    return { ok: true, res };
-  } catch (e) {
-    if (e instanceof GateError) return { ok: false, error: e.message };
-    if (isNetworkError(e)) return { ok: false, error: 'اتصال اینترنت برقرار نیست.', network: true };
-    return { ok: false, error: e?.message || 'خطای نامشخص' };
-  }
-}
-
-async function offlineSubmitAll() {
-  const list = offlineList();
-  if (!list.length) return;
-  state.busy = true; state.error = ''; render();
-  let okCount = 0, failCount = 0;
-  const errors = [];
-  for (const item of list) {
-    const r = await offlineSubmitItem(item.localId);
-    if (r.ok) okCount++;
-    else { failCount++; errors.push(r.error); }
-  }
-  state.busy = false;
-  state.toast = failCount
-    ? `${fmt(okCount)} مورد ارسال شد، ${fmt(failCount)} مورد ناموفق.`
-    : `${fmt(okCount)} مورد با موفقیت ارسال شد.`;
-  if (errors.length) state.error = errors[0];
-  render();
-}
-
-/* ================= app state ================= */
 const state = {
   data: null, user: null, store: null,
   invoiceService: null,
   route: { name: 'login' },
   draft: null, report: null, filter: 'all',
-  busy: false, loadingArchives: false,
-  editingOfflineId: null, editingOfflineSubmit: false,
+  busy: false, loadingArchives: false,          // ← new
   error: '', toast: '',
 };
 
@@ -241,10 +135,9 @@ async function doLogin(username, password) {
   state.store = new GitHubStore({ ...secrets.repo, token });
   state.invoiceService = new InvoiceService(state.store, () => state.data);
   await state.invoiceService.loadCurrent();
+  /* archives are lazy-loaded on first manager view that needs them */
 
   state.draft = newDraft();
-  state.editingOfflineId = null;
-  state.editingOfflineSubmit = false;
   state.route = { name: user.role === ROLES.MANAGER ? 'manager' : 'cashierhome' };
   if (user.role === ROLES.MANAGER) {
     state.workerReport = defaultWorkerReport();
@@ -259,6 +152,7 @@ async function runInvoiceOp(fn, successMessage) {
   render();
   try {
     const result = await fn();
+    // Keep data.json's counter in sync with the invoice we just wrote
     const inv = result?.invoice;
     if (inv && Number.isInteger(inv.number)) {
       const curMeta = Number(state.data.meta?.lastInvoiceNumber || 0);
@@ -283,7 +177,7 @@ async function runInvoiceOp(fn, successMessage) {
 
 /* ================= the only write path ================= */
 async function runOp(op, commitMessage, successMessage) {
-  if (state.busy) return null;
+  if (state.busy) return null;                       // feature 3: no re-entry
   state.busy = true;
   state.error = '';
   render();
@@ -310,7 +204,15 @@ async function runOp(op, commitMessage, successMessage) {
 
 /* ================= totals ================= */
 function previewTotal(d) {
-  return previewTotalFromPayload(d);
+  const type = (state.data.carTypes || []).find(t => t.id === d.carTypeId);
+  const pr = (type && type.prices) || {};
+  return computeTotal({
+    services: d.services,
+    prices: { wash: Number(pr.wash || 0), vacuum: Number(pr.vacuum || 0), wax: Number(pr.wax || 0) },
+    extras: d.extras,
+    tip: Number(d.tip || 0),
+    discount: Number(d.discount || 0),
+  });
 }
 
 function refreshTotal() {
@@ -349,20 +251,17 @@ function makeJalaliPicker(which, val, disabled = false) {
 function defaultWorkerReport() {
   const t = tehranJalali();
   return {
-    start: { jy: t.jy, jm: t.jm, jd: 1 },
-    end:   { jy: t.jy, jm: t.jm, jd: t.jd },
+    start: { jy: t.jy, jm: t.jm, jd: 1 },   // 1st of current Jalali month
+    end:   { jy: t.jy, jm: t.jm, jd: t.jd }, // today
     loading: false, error: '', result: null,
-    expanded: {},
   };
 }
 
 function defaultReport() {
   const t = tehranJalali();
   return {
-    mode: 'day',
-    day:   { jy: t.jy, jm: t.jm, jd: t.jd },
-    start: { jy: t.jy, jm: t.jm, jd: 1 },
-    end:   { jy: t.jy, jm: t.jm, jd: t.jd },
+    start: { jy: t.jy, jm: t.jm, jd: 1 },     // 1st of current Jalali month
+    end:   { jy: t.jy, jm: t.jm, jd: t.jd },  // today
     workerIds: null, result: null,
   };
 }
@@ -385,13 +284,13 @@ function dailyReport(day) {
 
 function computeReport({ start, end, workerIds }) {
   const all = state.invoiceService ? state.invoiceService.allInvoices() : [];
-  const set = new Set(workerIds || []);
+  const set = new Set(workerIds);
   const invoices = all.filter(inv => {
     if (inv.status !== STATUS.SUBMITTED) return false;
     const d = isoDate(inv.submittedAt || inv.createdAt);
     if (start && d < start) return false;
     if (end && d > end) return false;
-    if (!set.has(inv.workerId)) return false;
+    if (set.size && !set.has(inv.workerId)) return false;
     return true;
   });
   return {
@@ -400,37 +299,6 @@ function computeReport({ start, end, workerIds }) {
     total: invoices.reduce((s, i) => s + Number(i.total || 0), 0),
     tips: invoices.reduce((s, i) => s + Number(i.tip || 0), 0),
   };
-}
-
-function computeReportFromState() {
-  const r = state.report;
-  if (!r) return;
-  let start, end;
-  const pad = n => String(n).padStart(2, '0');
-  try {
-    if (r.mode === 'day') {
-      const g = toGregorian(r.day.jy, r.day.jm, r.day.jd);
-      const s = `${g.gy}-${pad(g.gm)}-${pad(g.gd)}`;
-      start = s; end = s;
-    } else {
-      const sG = toGregorian(r.start.jy, r.start.jm, r.start.jd);
-      const eG = toGregorian(r.end.jy, r.end.jm, r.end.jd);
-      start = `${sG.gy}-${pad(sG.gm)}-${pad(sG.gd)}`;
-      end   = `${eG.gy}-${pad(eG.gm)}-${pad(eG.gd)}`;
-    }
-  } catch {
-    state.error = 'تاریخ نامعتبر است.';
-    r.result = null;
-    return;
-  }
-  if (start > end) {
-    state.error = 'تاریخ شروع نمی‌تواند بعد از تاریخ پایان باشد.';
-    r.result = null;
-    return;
-  }
-  const workerIds = r.workerIds || [];
-  r.result = computeReport({ start, end, workerIds });
-  state.error = '';
 }
 
 function servicesLabel(inv) {
@@ -442,13 +310,11 @@ function servicesLabel(inv) {
 
 /* ================= layout ================= */
 function layout(title, body, back) {
-  const count = offlineCount();
   return `
   <header class="topbar">
     <span class="brand">کارواش آفرینش</span>
     <span class="spacer"></span>
     <span class="who">${esc(state.user.username)} · ${isManager() ? 'مدیر' : 'صندوق‌دار'}</span>
-    <button class="btn ghost" type="button" data-action="go" data-route="offline" ${state.busy ? 'disabled' : ''}>آفلاین${count ? ` (${fmt(count)})` : ''}</button>
     <button class="btn ghost" type="button" data-action="logout" ${state.busy ? 'disabled' : ''}>خروج</button>
   </header>
   <div class="content">
@@ -478,7 +344,6 @@ function viewLogin() {
 
 /* ================= views: manager ================= */
 function viewManagerHome() {
-  const count = offlineCount();
   return layout('منوی مدیر', `
     <div class="grid">
       <button class="tile" type="button" data-action="go" data-route="cars">مدیریت خودروها</button>
@@ -487,7 +352,6 @@ function viewManagerHome() {
       <button class="tile" type="button" data-action="go" data-route="invoices">فاکتورها</button>
       <button class="tile" type="button" data-action="go" data-route="reports">گزارش کارکرد</button>
       <button class="tile" type="button" data-action="go" data-route="worker-report">گزارش کارگران</button>
-      <button class="tile" type="button" data-action="go" data-route="offline">آفلاین${count ? ` (${fmt(count)})` : ''}</button>
       <button class="tile" type="button" data-action="new-invoice">ثبت فاکتور</button>
     </div>`);
 }
@@ -597,15 +461,9 @@ function viewReports() {
       homeRoute());
   }
   const workers = state.data.workers || [];
-  if (!state.report) state.report = defaultReport();
+  if (!state.report) state.report = defaultReport();          // ← new
   const r = state.report;
-  if (!r.workerIds) r.workerIds = workers.map(w => w.id);
-
-  /* auto-compute default single-day report on first view */
-  if (r.mode === 'day' && r.result === null) {
-    computeReportFromState();
-  }
-
+  if (!r.workerIds) r.workerIds = workers.map(w => w.id);      // ← new
   const selected = new Set(r.workerIds);
   const busy = state.busy ? 'disabled' : '';
 
@@ -614,21 +472,6 @@ function viewReports() {
       <input type="checkbox" name="worker" value="${w.id}" ${selected.has(w.id) ? 'checked' : ''} ${busy}>
       ${esc(w.name)}
     </label>`).join('') || '<p class="muted">کارگری ثبت نشده است.</p>';
-
-  const modeToggle = `
-    <div class="toolbar">
-      <button type="button" class="btn ${r.mode === 'day' ? 'active' : ''}" data-action="report-mode" data-mode="day" ${busy}>یک روز</button>
-      <button type="button" class="btn ${r.mode === 'range' ? 'active' : ''}" data-action="report-mode" data-mode="range" ${busy}>بازه تاریخی</button>
-      <span class="grow"></span>
-      ${r.mode === 'day' ? `<button type="button" class="btn" data-action="report-today" ${busy}>امروز</button>` : ''}
-    </div>`;
-
-  const dateFields = r.mode === 'day'
-    ? `<label class="field">تاریخ ${makeJalaliPicker('day', r.day, !!busy)}</label>`
-    : `<div class="grid2">
-         <label class="field">از تاریخ ${makeJalaliPicker('start', r.start, !!busy)}</label>
-         <label class="field">تا تاریخ ${makeJalaliPicker('end',   r.end,   !!busy)}</label>
-       </div>`;
 
   let resultHtml = '';
   if (r.result) {
@@ -671,21 +514,20 @@ function viewReports() {
   }
 
   return layout('گزارش کارکرد', `
-    ${modeToggle}
     <form class="card" data-form="report">
-      ${dateFields}
+      <div class="grid2">
+        <label class="field">از تاریخ ${makeJalaliPicker('start', r.start, !!busy)}</label>
+        <label class="field">تا تاریخ ${makeJalaliPicker('end',   r.end,   !!busy)}</label>
+      </div>
       <fieldset>
-        <legend>کارگران</legend>
-        <div class="inline" style="margin-bottom:.5rem">
-          <button type="button" class="btn icon" data-action="select-all-workers" ${busy}>انتخاب همه</button>
-          <button type="button" class="btn icon" data-action="deselect-all-workers" ${busy}>لغو انتخاب همه</button>
-        </div>
+        <legend>کارگران (خالی = همه)</legend>
         ${checks}
       </fieldset>
       <button class="btn primary block" type="submit" ${busy}>نمایش گزارش</button>
     </form>
     ${resultHtml}`, 'manager');
 }
+  
 
 /* ================= views: invoices (shared, role-aware) ================= */
 function invoiceRow(inv, manager) {
@@ -718,7 +560,7 @@ function invoiceRow(inv, manager) {
         <strong>${fmt(inv.total)} تومان</strong>
       </div>
       <div class="inv-line muted">
-        <span>${faDate(invDate(inv))} ${faTime(invDate(inv))}</span>
+        <span>${faDate(invDate(inv))} ${faTime(invDate(inv))}</span>   <!-- was: inv.createdAt ×2 -->
         <span>${esc(servicesLabel(inv))}</span>
         ${inv.status === STATUS.VOID ? `<span>حذف: ${faDate(inv.deletedAt)} توسط ${esc(inv.deletedBy || '—')}</span>` : ''}
       </div>
@@ -741,7 +583,7 @@ function viewInvoices() {
   const all = state.invoiceService ? state.invoiceService.allInvoices() : [];
   const visible = manager ? all : all.filter(i => i.status === STATUS.DRAFT);
 
-  const sorted = [...visible].sort((a, b) => invTs(b) - invTs(a));
+  const sorted = [...visible].sort((a, b) => invTs(b) - invTs(a));   // was: localeCompare on createdAt
 
   const filters = manager
     ? [['all', 'همه'], ['draft', 'پیش‌فاکتور'], ['submitted', 'نهایی'], ['void', 'حذف‌شده']]
@@ -764,46 +606,6 @@ function viewInvoices() {
     <ul class="list">${items}</ul>`, homeRoute());
 }
 
-/* ================= views: offline ================= */
-function viewOffline() {
-  const items = offlineList();
-  const busy = state.busy ? 'disabled' : '';
-  const rows = items.length ? items.map(item => `
-    <li class="row inv">
-      <div class="inv-main">
-        <div class="inv-line">
-          <span class="badge offline">آفلاین</span>
-          <span class="badge ${item.submit ? 'submitted' : 'draft'}">${item.submit ? 'نهایی' : 'پیش‌فاکتور'}</span>
-          <span>${esc(item.payload.customer) || 'بدون نام'}</span>
-          <span class="muted">${esc(item.carTypeName || '—')} / ${esc(item.carName || '—')}</span>
-          <span class="muted">${esc(item.workerName || '—')}</span>
-          <span class="grow"></span>
-          <strong>${fmt(item.total)} تومان</strong>
-        </div>
-        <div class="inv-line muted">
-          <span>ذخیره آفلاین: ${faDate(item.createdAt)} ${faTime(item.createdAt)}</span>
-          <span>${esc(servicesLabel(item.payload))}</span>
-        </div>
-      </div>
-      <div class="inv-actions">
-        <button class="btn primary" type="button" data-action="offline-submit" data-id="${item.localId}" ${busy}>ارسال</button>
-        <button class="btn" type="button" data-action="offline-edit" data-id="${item.localId}" ${busy}>ویرایش</button>
-        <button class="btn danger" type="button" data-action="offline-delete" data-id="${item.localId}" ${busy}>حذف</button>
-      </div>
-    </li>`).join('') : '<li class="empty">موردی برای ارسال آفلاین وجود ندارد.</li>';
-
-  const submitAllDisabled = !items.length || state.busy;
-
-  return layout('آفلاین', `
-    <div class="toolbar">
-      <span class="muted">${items.length ? `${fmt(items.length)} مورد در انتظار ارسال` : 'همه موارد ارسال شده‌اند'}</span>
-      <span class="grow"></span>
-      <button class="btn primary" type="button" data-action="offline-submit-all" ${submitAllDisabled ? 'disabled' : ''}>ارسال همه</button>
-    </div>
-    <ul class="list">${rows}</ul>`, homeRoute());
-}
-
-/* ================= views: worker report ================= */
 function viewWorkerReport() {
   if (state.loadingArchives) {
     return layout(
@@ -825,54 +627,13 @@ function viewWorkerReport() {
     if (w.result.rows.length === 0) {
       body = `<div class="card empty">در این بازه تاریخی کاری ثبت نشده است.</div>`;
     } else {
-      const expanded = w.expanded || {};
-      const rowsHtml = w.result.rows.map(r => {
-        const key = r.key || r.name;
-        const isOpen = !!expanded[key];
-        const invRows = (r.invoices || []).map(inv => `
-          <tr>
-            <td>${inv.number ? '#' + fmt(inv.number) : '—'}</td>
-            <td>${faDate(inv.date)}</td>
-            <td>${faTime(inv.date)}</td>
-            <td>${esc(inv.customer || '—')}</td>
-            <td>${esc(inv.services || '—')}</td>
-            <td>${fmt(inv.tip)}</td>
-            <td><strong>${fmt(inv.total)}</strong></td>
-          </tr>`).join('');
-
-        const expandedBlock = isOpen
-          ? `<tr class="worker-invoices-row">
-               <td colspan="4">
-                 ${r.invoices && r.invoices.length
-                   ? `<div class="table-wrap worker-invoices">
-                        <table>
-                          <thead><tr>
-                            <th>شماره</th><th>تاریخ</th><th>ساعت</th><th>مشتری</th>
-                            <th>خدمات</th><th>انعام</th><th>مبلغ کل</th>
-                          </tr></thead>
-                          <tbody>${invRows}</tbody>
-                        </table>
-                      </div>`
-                   : '<div class="empty">فاکتوری در این بازه برای این کارگر ثبت نشده است.</div>'}
-               </td>
-             </tr>`
-          : '';
-
-        return `
-          <tr>
-            <td>
-              <button type="button" class="btn icon" data-action="toggle-worker-expand"
-                      data-key="${esc(key)}" ${busy ? 'disabled' : ''}
-                      aria-expanded="${isOpen ? 'true' : 'false'}">${isOpen ? '▼' : '▶'}</button>
-              ${esc(r.name)}
-            </td>
-            <td>${fmt(r.jobs)}</td>
-            <td>${fmt(r.tips)} <span class="muted">تومان</span></td>
-            <td><strong>${fmt(r.sum)}</strong> <span class="muted">تومان</span></td>
-          </tr>
-          ${expandedBlock}`;
-      }).join('');
-
+      const rowsHtml = w.result.rows.map(r => `
+        <tr>
+          <td>${esc(r.name)}</td>
+          <td>${fmt(r.jobs)}</td>
+          <td>${fmt(r.tips)} <span class="muted">تومان</span></td>
+          <td><strong>${fmt(r.sum)}</strong> <span class="muted">تومان</span></td>
+        </tr>`).join('');
       body = `
         <div class="card">
           <div class="table-wrap">
@@ -919,12 +680,13 @@ async function runWorkerReport() {
   const w = state.workerReport;
   if (!w || w.loading || state.busy) return;
 
+  /* ---- Jalali → Gregorian conversion AT THE QUERY BOUNDARY ONLY ---- */
   let startTs, endTs;
   try {
     const sG = toGregorian(w.start.jy, w.start.jm, w.start.jd);
     const eG = toGregorian(w.end.jy, w.end.jm, w.end.jd);
-    startTs = tehranDayStartMs(sG.gy, sG.gm, sG.gd);
-    endTs   = tehranDayEndMs  (eG.gy, eG.gm, eG.gd);
+    startTs = tehranDayStartMs(sG.gy, sG.gm, sG.gd);   // ← was: new Date(sG.gy, sG.gm-1, sG.gd, 0,0,0,0).getTime()
+    endTs   = tehranDayEndMs  (eG.gy, eG.gm, eG.gd);   // ← was: new Date(eG.gy, eG.gm-1, eG.gd, 23,59,59,999).getTime()
   } catch {
     w.error = 'تاریخ نامعتبر است.';
     w.result = null; render(); return;
@@ -938,6 +700,8 @@ async function runWorkerReport() {
   w.loading = true; w.error = ''; w.result = null; render();
 
   try {
+    /* Pull fresh current-month invoices so new submissions are included.
+       Archives are already in memory from login. */
     if (state.invoiceService) await state.invoiceService.loadCurrent();
 
     const all = state.invoiceService ? state.invoiceService.allInvoices() : [];
@@ -947,31 +711,16 @@ async function runWorkerReport() {
       if (inv.status !== STATUS.SUBMITTED) continue;
       const ts = new Date(inv.submittedAt || inv.createdAt).getTime();
       if (!Number.isFinite(ts) || ts < startTs || ts > endTs) continue;
-
+    
       const key = inv.workerId || inv.workerName || '—';
-      const row = byWorker.get(key) || {
-        key,
-        name: inv.workerName || 'کارگر حذف‌شده',
-        jobs: 0, tips: 0, sum: 0, invoices: [],
-      };
+      const row = byWorker.get(key) || { name: inv.workerName || 'کارگر حذف‌شده', jobs: 0, tips: 0, sum: 0 };
       row.jobs += 1;
       row.tips += Number(inv.tip || 0);
-      row.sum  += Number(inv.total || 0);
-      row.invoices.push({
-        number: inv.number,
-        date: inv.submittedAt || inv.createdAt,
-        customer: inv.customer,
-        services: servicesLabel(inv),
-        tip: Number(inv.tip || 0),
-        total: Number(inv.total || 0),
-      });
+      row.sum  += Number(inv.total || 0);          // ← was: computeSubtotal(inv) + tip
       byWorker.set(key, row);
     }
 
-    const rows = [...byWorker.values()].sort((a, b) => b.sum - a.sum);
-    for (const r of rows) {
-      r.invoices.sort((a, b) => new Date(b.date) - new Date(a.date));
-    }
+    const rows = [...byWorker.values()].sort((a, b) => b.sum - a.sum);      // descending by sum
     const totals = rows.reduce((acc, r) => ({
       jobs: acc.jobs + r.jobs,
       tips: acc.tips + r.tips,
@@ -994,13 +743,11 @@ function viewCashierHome() {
     ? state.invoiceService.current.filter(i => i.status === STATUS.DRAFT).length
     : 0;
   const today = dailyReport(todayISO());
-  const count = offlineCount();
   return layout('منوی صندوق‌دار', `
     <div class="grid">
       <button class="tile" type="button" data-action="new-invoice">ثبت فاکتور جدید</button>
       <button class="tile" type="button" data-action="go" data-route="invoices">پیش‌فاکتورها${drafts ? ` (${fmt(drafts)})` : ''}</button>
       <button class="tile" type="button" data-action="go" data-route="daily">گزارش کار روز${today.count ? ` (${fmt(today.count)})` : ''}</button>
-      <button class="tile" type="button" data-action="go" data-route="offline">آفلاین${count ? ` (${fmt(count)})` : ''}</button>
     </div>`);
 }
 
@@ -1060,9 +807,7 @@ function viewCashier() {
 
   const banner = editingFinal
     ? `<div class="banner">ویرایش فاکتور نهایی #${fmt(d.number)} — این عملیات فقط برای مدیر مجاز است و جمع فاکتور و گزارش‌ها پس از ذخیره به‌روزرسانی می‌شوند.</div>`
-    : state.editingOfflineId
-      ? `<div class="banner">در حال ویرایش پیش‌فاکتور آفلاین — پس از ذخیره، در بخش «آفلاین» به‌روزرسانی می‌شود.</div>`
-      : (d.id ? `<div class="banner">در حال ویرایش پیش فاکتور — تا زمان «ثبت نهایی»، در گزارش‌ها محاسبه نمی‌شود.</div>` : '');
+    : (d.id ? `<div class="banner">در حال ویرایش پیش فاکتور — تا زمان «ثبت نهایی»، در گزارش‌ها محاسبه نمی‌شود.</div>` : '');
 
   const buttons = editingFinal
     ? `<button class="btn primary block" type="submit" data-submit="edit" ${busy ? 'disabled' : ''}>
@@ -1136,7 +881,6 @@ function viewForRoute() {
     if (r.name === 'invoices') return viewInvoices();
     if (r.name === 'daily') return viewDaily();
     if (r.name === 'cashier') return viewCashier();
-    if (r.name === 'offline') return viewOffline();
     return viewCashierHome();
   }
   switch (r.name) {
@@ -1149,7 +893,6 @@ function viewForRoute() {
     case 'invoices': return viewInvoices();
     case 'cashier': return viewCashier();
     case 'worker-report': return viewWorkerReport();
-    case 'offline': return viewOffline();
     default: return viewManagerHome();
   }
 }
@@ -1209,10 +952,8 @@ document.addEventListener('click', async (e) => {
   switch (action) {
     case 'logout':
       state.user = state.store = state.data = state.draft = state.report = null;
-      state.invoiceService = null;
+      state.invoiceService = null;      // ← added
       state.workerReport = null;
-      state.editingOfflineId = null;
-      state.editingOfflineSubmit = false;
       state.error = state.toast = ''; state.filter = 'all'; state.busy = false;
       state.route = { name: 'login' };
       render();
@@ -1222,8 +963,6 @@ document.addEventListener('click', async (e) => {
 
     case 'new-invoice':
       state.draft = newDraft();
-      state.editingOfflineId = null;
-      state.editingOfflineSubmit = false;
       go('cashier');
       break;
 
@@ -1241,8 +980,6 @@ document.addEventListener('click', async (e) => {
         render(); break;
       }
       state.draft = draftFromInvoice(inv);
-      state.editingOfflineId = null;
-      state.editingOfflineSubmit = false;
       go('cashier');
       break;
     }
@@ -1352,110 +1089,6 @@ document.addEventListener('click', async (e) => {
       state.draft.extras.splice(Number(el.dataset.i), 1);
       render();
       break;
-
-    /* ---------- reports: mode + worker selection ---------- */
-    case 'report-mode': {
-      const r = state.report;
-      if (!r) break;
-      const newMode = el.dataset.mode;
-      if (r.mode === newMode) break;
-      r.mode = newMode;
-      r.result = null;
-      state.error = '';
-      if (newMode === 'day') {
-        const t = tehranJalali();
-        r.day = { jy: t.jy, jm: t.jm, jd: t.jd };
-        computeReportFromState();
-      }
-      render();
-      break;
-    }
-
-    case 'report-today': {
-      const r = state.report;
-      if (!r) break;
-      const t = tehranJalali();
-      r.day = { jy: t.jy, jm: t.jm, jd: t.jd };
-      computeReportFromState();
-      render();
-      break;
-    }
-
-    case 'select-all-workers': {
-      const r = state.report;
-      if (!r) break;
-      r.workerIds = (state.data.workers || []).map(w => w.id);
-      computeReportFromState();
-      render();
-      break;
-    }
-
-    case 'deselect-all-workers': {
-      const r = state.report;
-      if (!r) break;
-      r.workerIds = [];
-      computeReportFromState();
-      render();
-      break;
-    }
-
-    /* ---------- worker report expand ---------- */
-    case 'toggle-worker-expand': {
-      const w = state.workerReport;
-      if (!w) break;
-      const key = el.dataset.key;
-      w.expanded = w.expanded || {};
-      w.expanded[key] = !w.expanded[key];
-      render();
-      break;
-    }
-
-    /* ---------- offline actions ---------- */
-    case 'offline-submit': {
-      const r = await offlineSubmitItem(id);
-      if (r.ok) state.toast = 'فاکتور آفلاین با موفقیت ارسال شد.';
-      else state.error = r.error || 'ارسال ناموفق بود.';
-      render();
-      break;
-    }
-
-    case 'offline-submit-all':
-      await offlineSubmitAll();
-      break;
-
-    case 'offline-delete':
-      if (!confirm('این مورد آفلاین حذف شود؟')) break;
-      offlineRemove(id);
-      state.toast = 'مورد آفلاین حذف شد.';
-      render();
-      break;
-
-    case 'offline-edit': {
-      const item = offlineList().find(x => x.localId === id);
-      if (!item) break;
-      state.draft = {
-        id: null,
-        idempotencyKey: item.payload.idempotencyKey || uuid(),
-        status: STATUS.DRAFT,
-        number: null,
-        customer: item.payload.customer || '',
-        carTypeId: item.payload.carTypeId || '',
-        carId: item.payload.carId || '',
-        workerId: item.payload.workerId || '',
-        services: {
-          wash: !!(item.payload.services && item.payload.services.wash),
-          vacuum: !!(item.payload.services && item.payload.services.vacuum),
-          wax: !!(item.payload.services && item.payload.services.wax),
-        },
-        extras: (item.payload.extras || []).map(x => ({ desc: x.desc || '', amount: Number(x.amount || 0) })),
-        tip: Number(item.payload.tip || 0),
-        discount: Number(item.payload.discount || 0),
-      };
-      state.editingOfflineId = item.localId;
-      state.editingOfflineSubmit = !!item.submit;
-      go('cashier');
-      break;
-    }
   }
 });
 
@@ -1477,6 +1110,7 @@ document.addEventListener('change', (e) => {
   const t = e.target;
 
   if (t.dataset.jalali) {
+    /* worker-report uses state.workerReport; reports view uses state.report */
     const target = state.route.name === 'worker-report' ? state.workerReport : state.report;
     if (!target) return;
     const which = t.dataset.jalali;
@@ -1487,13 +1121,10 @@ document.addEventListener('change', (e) => {
     if (target[which].jd > max) target[which].jd = max;
     target.result = null;
     state.error = '';
-    if (state.route.name === 'reports' && target.mode === 'day' && which === 'day') {
-      computeReportFromState();
-    }
     render();
     return;
   }
-
+  
   if (!t.dataset.draft || !state.draft) return;
   setDraft(t.dataset.draft, t.type === 'checkbox' ? t.checked : t.value);
   if (t.dataset.rerender !== undefined) {
@@ -1509,7 +1140,7 @@ document.addEventListener('submit', async (e) => {
   const form = e.target.closest('form[data-form]');
   if (!form) return;
   e.preventDefault();
-  if (state.busy) return;
+  if (state.busy) return;                             // feature 3
 
   const kind = form.dataset.form;
   const fd = new FormData(form);
@@ -1527,7 +1158,7 @@ document.addEventListener('submit', async (e) => {
       return;
     }
 
-    /* ---- cars / tariffs / workers ---- */
+    /* ---- cars / tariffs / workers (unchanged rules) ---- */
     if (kind === 'add-type') {
       const name = String(fd.get('name') || '').trim();
       if (!name) throw new GateError('name', 'نام گروه را وارد کنید.');
@@ -1592,24 +1223,43 @@ document.addEventListener('submit', async (e) => {
       return;
     }
 
-    /* ---- reports ---- */
     if (kind === 'report') {
       const r = state.report;
       if (!r) return;
+    
+      /* Jalali → Gregorian conversion ONLY here, at the query boundary */
+      let sG, eG;
+      try {
+        sG = toGregorian(r.start.jy, r.start.jm, r.start.jd);
+        eG = toGregorian(r.end.jy,   r.end.jm,   r.end.jd);
+      } catch {
+        state.error = 'تاریخ نامعتبر است.'; render(); return;
+      }
+      const pad = n => String(n).padStart(2, '0');
+      const start = `${sG.gy}-${pad(sG.gm)}-${pad(sG.gd)}`;
+      const end   = `${eG.gy}-${pad(eG.gm)}-${pad(eG.gd)}`;
+    
+      if (start > end) {
+        state.error = 'تاریخ شروع نمی‌تواند بعد از تاریخ پایان باشد.';
+        r.result = null;
+        render(); return;
+      }
+    
       const workerIds = [...form.querySelectorAll('input[name="worker"]:checked')].map(i => i.value);
       r.workerIds = workerIds;
-      computeReportFromState();
+      r.result = computeReport({ start, end, workerIds });
+      state.error = '';
       render();
       return;
     }
 
-    /* ---- invoice: draft / final / manager edit ---- */
+    /* ---- invoice: draft save / final submit / manager edit ---- */
     if (kind === 'invoice') {
       const d = state.draft;
       const editingFinal = d.status === STATUS.SUBMITTED;
       const mode = (e.submitter && e.submitter.dataset.submit)
         || (editingFinal ? 'edit' : 'draft');
-
+    
       const payload = {
         id: d.id || null,
         idempotencyKey: d.idempotencyKey,
@@ -1622,7 +1272,7 @@ document.addEventListener('submit', async (e) => {
         tip: d.tip,
         discount: d.discount,
       };
-
+    
       if (mode === 'edit') {
         const before = state.invoiceService.findInvoice(d.id)?.inv;
         const beforeTotal = before ? Number(before.total || 0) : 0;
@@ -1632,59 +1282,32 @@ document.addEventListener('submit', async (e) => {
           `مبلغ قبلی: ${fmt(beforeTotal)} تومان\nمبلغ جدید: ${fmt(afterTotal)} تومان\n\n` +
           `با تأیید، تغییرات ذخیره و گزارش‌ها و جمع‌ها به‌روزرسانی می‌شوند. ادامه می‌دهید؟`
         )) return;
-      } else if (mode === 'final') {
-        if (!confirm('پس از ثبت نهایی، فاکتور قابل ویرایش توسط صندوق‌دار نخواهد بود. ادامه می‌دهید؟'))
-          return;
+    
+        const res = await runInvoiceOp(
+          () => state.invoiceService.saveInvoice(payload, actor(), { submit: false }),
+          'تغییرات فاکتور با موفقیت ذخیره شد.'
+        );
+        if (res) { state.draft = newDraft(); go('invoices'); }
+        return;
       }
-
+    
       const submit = mode === 'final';
-      state.busy = true; state.error = ''; render();
-      try {
-        const res = await state.invoiceService.saveInvoice(payload, actor(), { submit });
-        const inv = res?.invoice;
-        if (inv && Number.isInteger(inv.number)) {
-          const curMeta = Number(state.data.meta?.lastInvoiceNumber || 0);
-          if (inv.number > curMeta) {
-            state.data.meta = state.data.meta || {};
-            state.data.meta.lastInvoiceNumber = inv.number;
-          }
+      if (submit && !confirm('پس از ثبت نهایی، فاکتور قابل ویرایش توسط صندوق‌دار نخواهد بود. ادامه می‌دهید؟'))
+        return;
+    
+      const res = await runInvoiceOp(
+        () => state.invoiceService.saveInvoice(payload, actor(), { submit }),
+        r => {
+          const inv = r && r.invoice;
+          if (!inv) return 'ذخیره شد.';
+          if (submit && inv.number) return `فاکتور نهایی #${fmt(inv.number)} با موفقیت ثبت شد.`;
+          return 'پیش فاکتور ذخیره شد.';
         }
-        if (state.editingOfflineId) {
-          offlineRemove(state.editingOfflineId);
-          state.editingOfflineId = null;
-          state.editingOfflineSubmit = false;
-        }
-        state.toast = mode === 'edit'
-          ? 'تغییرات فاکتور با موفقیت ذخیره شد.'
-          : (submit && inv?.number
-              ? `فاکتور نهایی #${fmt(inv.number)} با موفقیت ثبت شد.`
-              : 'پیش فاکتور ذخیره شد.');
+      );
+    
+      if (res) {
         state.draft = newDraft();
-        state.busy = false;
-        go(mode === 'edit' ? 'invoices' : (isManager() ? 'invoices' : 'cashierhome'));
-      } catch (err) {
-        state.busy = false;
-        if (err instanceof GateError) {
-          state.error = err.message;
-          render();
-        } else if (isNetworkError(err)) {
-          try {
-            upsertOfflineItem(payload, submit, state.editingOfflineId);
-            state.editingOfflineId = null;
-            state.editingOfflineSubmit = false;
-            state.toast = submit
-              ? 'اتصال برقرار نیست؛ فاکتور به صورت آفلاین ذخیره شد. از بخش «آفلاین» قابل ارسال است.'
-              : 'اتصال برقرار نیست؛ پیش‌فاکتور به صورت آفلاین ذخیره شد. از بخش «آفلاین» قابل ارسال است.';
-            state.draft = newDraft();
-            go('offline');
-          } catch (storeErr) {
-            state.error = 'ذخیره آفلاین ناموفق بود: ' + (storeErr?.message || 'خطای نامشخص');
-            render();
-          }
-        } else {
-          state.error = 'ذخیره‌سازی ناموفق بود: ' + (err?.message || 'خطای نامشخص');
-          render();
-        }
+        go(isManager() ? 'invoices' : 'cashierhome');
       }
       return;
     }
