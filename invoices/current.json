@@ -13448,6 +13448,42 @@
       "total": 900,
       "updatedAt": "2026-12-23T07:03:45.089Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxztq8hibjm433",
+      "idempotencyKey": "d9287546-f274-4327-ad98-76b151b1f1b2",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-23T07:41:16.277Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mxosne6zkfep",
+      "carName": "تویوتا هایلوکس",
+      "workerId": "w_mwpd44frbs5n",
+      "workerName": "محمد",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-23T07:41:16.277Z",
+      "updatedBy": "11"
     }
   ]
 }
