@@ -14106,6 +14106,42 @@
       "total": 750,
       "updatedAt": "2026-12-23T08:13:15.266Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_mxzuw0inn80e6i",
+      "idempotencyKey": "c74d4b5b-55c6-45a4-990b-79c4303b4680",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-23T08:13:45.503Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpds2dsy163",
+      "carName": "آریزو",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-23T08:13:45.503Z",
+      "updatedBy": "11"
     }
   ]
 }
