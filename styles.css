@@ -564,3 +564,19 @@ textarea {
   }
   .tile:hover { transform: none; }
 }
+
+/* =====================================================================
+   22) Offline badge + worker report expansion
+   ===================================================================== */
+.badge.offline { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+
+.worker-invoices {
+  margin-top: .5rem;
+}
+.worker-invoices table {
+  font-size: .8rem;
+}
+.worker-invoices-row > td {
+  background: var(--surface-2);
+  padding: .5rem .75rem;
+}
