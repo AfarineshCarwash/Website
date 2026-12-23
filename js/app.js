@@ -71,6 +71,7 @@ const state = {
   busy: false, loadingArchives: false,
   error: '', toast: '',
   lastOpError: null,
+  saveOffline: false,          // ← new
 };
 
 const isManager = () => state.user && state.user.role === ROLES.MANAGER;
@@ -78,6 +79,8 @@ const homeRoute = () => (isManager() ? 'manager' : 'cashierhome');
 const actor = () => ({ username: state.user.username, role: state.user.role });
 
 function newDraft() {
+  /* Feature 5: new draft defaults to offline save when there is no connection */
+  state.saveOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
   return {
     id: null, idempotencyKey: uuid(), status: STATUS.DRAFT, number: null,
     customer: '', carTypeId: '', carId: '', workerId: '',
@@ -320,6 +323,34 @@ function saveOfflineDraft(draft, mode) {
 
 function removeOfflineRecord(id) {
   writeOfflineQueue(readOfflineQueue().filter(r => r.id !== id));
+}
+
+function removeOfflineRecordByKey(key) {
+  if (!key) return;
+  const list = readOfflineQueue();
+  const next = list.filter(r => r.idempotencyKey !== key);
+  if (next.length !== list.length) writeOfflineQueue(next);
+}
+
+/* Feature 5: same reference/shape checks as the online path (gate rules) */
+function validateDraft(d) {
+  const types = state.data?.carTypes || [];
+  const type = types.find(t => t.id === d.carTypeId);
+  if (!d.carTypeId) throw new GateError('carTypeId', 'گروه خودرو را انتخاب کنید.');
+  if (!type) throw new GateError('carTypeId', 'گروه خودرو یافت نشد.');
+  if (!d.carId) throw new GateError('carId', 'خودرو را انتخاب کنید.');
+  if (!(type.cars || []).some(c => c.id === d.carId))
+    throw new GateError('carId', 'خودرو یافت نشد.');
+  if (!d.workerId) throw new GateError('workerId', 'کارگر را انتخاب کنید.');
+  if (!(state.data?.workers || []).some(w => w.id === d.workerId))
+    throw new GateError('workerId', 'کارگر یافت نشد.');
+  const anyService = !!(d.services && (d.services.wash || d.services.vacuum || d.services.wax));
+  const anyExtra = (d.extras || []).some(
+    x => String(x.desc || '').trim() || Number(x.amount || 0) > 0);
+  if (!anyService && !anyExtra)
+    throw new GateError('services', 'حداقل یک خدمت را انتخاب کنید.');
+  if (Number(d.tip || 0) < 0 || Number(d.discount || 0) < 0)
+    throw new GateError('amount', 'مبالغ نمی‌توانند منفی باشند.');
 }
 
 function updateOfflineRecord(id, patch) {
@@ -1243,9 +1274,18 @@ function viewCashier() {
       <button type="button" class="btn danger" data-action="remove-extra" data-i="${i}" ${busy ? 'disabled' : ''}>×</button>
     </div>`).join('');
 
+  const saveOfflineOn = state.saveOffline && !editingFinal;
   const banner = editingFinal
     ? `<div class="banner">ویرایش فاکتور نهایی #${fmt(d.number)} — این عملیات فقط برای مدیر مجاز است و جمع فاکتور و گزارش‌ها پس از ذخیره به‌روزرسانی می‌شوند.</div>`
-    : (d.id ? `<div class="banner">در حال ویرایش پیش فاکتور — تا زمان «ثبت نهایی»، در گزارش‌ها محاسبه نمی‌شود.</div>` : '');
+    : (saveOfflineOn
+        ? `<div class="banner">این فاکتور ارسال نمی‌شود و در بخش «آفلاین» ذخیره می‌شود؛ می‌توانید بعداً آن را از همان‌جا ارسال کنید.</div>`
+        : (d.id ? `<div class="banner">در حال ویرایش پیش فاکتور — تا زمان «ثبت نهایی»، در گزارش‌ها محاسبه نمی‌شود.</div>` : ''));
+
+  const offlineToggle = editingFinal ? '' : `
+      <label class="check">
+        <input type="checkbox" data-save-offline ${state.saveOffline ? 'checked' : ''} ${busy ? 'disabled' : ''}>
+        ذخیره به‌صورت آفلاین (بدون ارسال به سرور)
+      </label>`;
 
   const buttons = editingFinal
     ? `<button class="btn primary block" type="submit" data-submit="edit" ${busy ? 'disabled' : ''}>
@@ -1253,10 +1293,12 @@ function viewCashier() {
        </button>`
     : `<div class="grid2">
          <button class="btn" type="submit" data-submit="draft" ${busy ? 'disabled' : ''}>
-           ${busy ? '<span class="spinner"></span>در حال ارسال…' : 'ذخیره پیش فاکتور'}
+           ${busy ? '<span class="spinner"></span>در حال ارسال…'
+                   : (saveOfflineOn ? 'ذخیره آفلاین پیش‌فاکتور' : 'ذخیره پیش فاکتور')}
          </button>
          <button class="btn primary" type="submit" data-submit="final" ${busy ? 'disabled' : ''}>
-           ${busy ? '<span class="spinner"></span>در حال ارسال…' : 'ثبت نهایی فاکتور'}
+           ${busy ? '<span class="spinner"></span>در حال ارسال…'
+                   : (saveOfflineOn ? 'ثبت نهایی آفلاین' : 'ثبت نهایی فاکتور')}
          </button>
        </div>`;
 
@@ -1308,6 +1350,7 @@ function viewCashier() {
       </div>
 
       <div class="total">مبلغ کل: <strong id="invoice-total">${fmt(previewTotal(d))}</strong> تومان</div>
+      ${offlineToggle}
       ${buttons}
     </form>`, homeRoute());
 }
@@ -1364,7 +1407,7 @@ function render() {
 async function go(name, extra = {}) {
   state.route = { name, ...extra };
   state.error = '';
-  const needsArchives = ['invoices', 'reports', 'worker-report', 'offline'].includes(name)
+  const needsArchives = ['invoices', 'reports', 'worker-report'].includes(name)
     && isManager()
     && state.invoiceService
     && !state.invoiceService.archivesLoaded;
@@ -1405,6 +1448,7 @@ document.addEventListener('click', async (e) => {
       state.workerReport = null;
       state.error = state.toast = ''; state.filter = 'all'; state.busy = false;
       state.lastOpError = null;
+      state.saveOffline = false;            // ← new
       state.route = { name: 'login' };
       render();
       break;
@@ -1490,6 +1534,7 @@ document.addEventListener('click', async (e) => {
       const rec = readOfflineQueue().find(r => r.id === id);
       if (!rec) break;
       state.draft = draftFromOfflineRecord(rec);
+      state.saveOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
       go('cashier');
       break;
     }
@@ -1504,6 +1549,8 @@ document.addEventListener('click', async (e) => {
         render(); break;
       }
       state.draft = draftFromInvoice(inv);
+      state.saveOffline = (typeof navigator !== 'undefined' && navigator.onLine === false)
+        && inv.status !== STATUS.SUBMITTED;
       go('cashier');
       break;
     }
@@ -1632,6 +1679,13 @@ document.addEventListener('input', (e) => {
 
 document.addEventListener('change', (e) => {
   const t = e.target;
+
+  /* Feature 5: manual offline toggle */
+  if (t.dataset.saveOffline !== undefined) {
+    state.saveOffline = !!t.checked;
+    render();
+    return;
+  }
 
   /* select/deselect all workers in «گزارش کارکرد» */
   if (t.dataset.master === 'workers') {
@@ -1844,7 +1898,25 @@ document.addEventListener('submit', async (e) => {
         return;
       }
 
-      const submit = mode === 'final';
+        const submit = mode === 'final';
+
+      /* ---- Feature 5: manual offline save — queue locally, no network, no spinner ---- */
+      if (state.saveOffline && !editingFinal) {
+        validateDraft(d);
+        if (submit && !confirm('پس از ثبت نهایی، فاکتور قابل ویرایش توسط صندوق‌دار نخواهد بود. ادامه می‌دهید؟'))
+          return;
+
+        saveOfflineDraft(d, submit ? 'final' : 'draft');
+        state.toast = submit
+          ? 'فاکتور نهایی به‌صورت آفلاین ذخیره شد و بعداً ارسال می‌شود.'
+          : 'پیش‌فاکتور به‌صورت آفلاین ذخیره شد و بعداً ارسال می‌شود.';
+        state.error = '';
+        state.lastOpError = null;
+        state.draft = newDraft();          // also resets state.saveOffline
+        go('offline');                     // no archives/network needed
+        return;
+      }
+
       if (submit && !confirm('پس از ثبت نهایی، فاکتور قابل ویرایش توسط صندوق‌دار نخواهد بود. ادامه می‌دهید؟'))
         return;
 
@@ -1859,6 +1931,8 @@ document.addEventListener('submit', async (e) => {
       );
 
       if (res) {
+        /* if this draft came from the offline queue, the queued copy is now redundant */
+        removeOfflineRecordByKey(d.idempotencyKey);
         state.draft = newDraft();
         go(isManager() ? 'invoices' : 'cashierhome');
       } else if (isNetworkError(state.lastOpError)) {
