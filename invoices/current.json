@@ -16574,6 +16574,42 @@
       "total": 850,
       "updatedAt": "2026-12-23T18:04:55.861Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my0gof47xnj98n",
+      "idempotencyKey": "a42a4259-f6df-4dc5-9f40-3cb68683dace",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-23T18:23:42.727Z",
+      "createdBy": "user",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "تست۲",
+      "carTypeId": "ct_mwq7h1v6abrv",
+      "carTypeName": "موتور سیکلت",
+      "carId": "car_mwq7hcai6duk",
+      "carName": "موتور سیکلت",
+      "workerId": "",
+      "workerName": "",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 300,
+        "vacuum": 0,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 300,
+      "total": 300,
+      "updatedAt": "2026-12-23T18:23:42.727Z",
+      "updatedBy": "user"
     }
   ]
 }
