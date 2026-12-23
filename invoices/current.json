@@ -16578,12 +16578,12 @@
     {
       "id": "inv_my0iafqgnb0x00",
       "idempotencyKey": "de81adda-90c2-4f09-b354-2310bb85bbac",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1518,
       "createdAt": "2026-12-23T19:08:49.575Z",
       "createdBy": "999",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-23T19:12:06.265Z",
+      "submittedBy": "999",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "تست",
@@ -16591,8 +16591,8 @@
       "carTypeName": "موتور سیکلت",
       "carId": "car_mwq7hcai6duk",
       "carName": "موتور سیکلت",
-      "workerId": "",
-      "workerName": "",
+      "workerId": "w_1",
+      "workerName": "پیمان",
       "services": {
         "wash": true,
         "vacuum": false,
@@ -16604,11 +16604,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 10,
       "discount": 0,
       "subtotal": 300,
-      "total": 300,
-      "updatedAt": "2026-12-23T19:08:49.575Z",
+      "total": 310,
+      "updatedAt": "2026-12-23T19:12:06.265Z",
       "updatedBy": "999"
     }
   ]
