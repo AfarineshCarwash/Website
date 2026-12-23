@@ -1000,4 +1000,699 @@ function viewCashierHome() {
       <button class="tile" type="button" data-action="new-invoice">ثبت فاکتور جدید</button>
       <button class="tile" type="button" data-action="go" data-route="invoices">پیش‌فاکتورها${drafts ? ` (${fmt(drafts)})` : ''}</button>
       <button class="tile" type="button" data-action="go" data-route="daily">گزارش کار روز${today.count ? ` (${fmt(today.count)})` : ''}</button>
-      <button class="tile" type="button" data-action="go" data-route="offline">آفلاین${count ? ` (${fmt(count)
+      <button class="tile" type="button" data-action="go" data-route="offline">آفلاین${count ? ` (${fmt(count)})` : ''}</button>
+    </div>`);
+}
+
+function viewDaily() {
+  const day = todayISO();
+  const r = dailyReport(day);
+  const rows = r.rows.length ? r.rows.map(w => `
+    <li class="row">
+      <span>${esc(w.name)}</span>
+      <span class="grow"></span>
+      <span class="muted">${fmt(w.count)} خودرو</span>
+      <strong>${fmt(w.total)} تومان</strong>
+    </li>`).join('') : '<li class="empty">کارگری ثبت نشده است.</li>';
+  const busy = state.busy ? 'disabled' : '';
+
+  return layout('گزارش کار روز', `
+    <div class="toolbar">
+      <span class="muted">تاریخ امروز: ${faDate(day)}</span>
+      <span class="grow"></span>
+      <button class="btn" type="button" data-action="refresh" ${busy}>به‌روزرسانی</button>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><span class="num">${fmt(r.count)}</span><span>تعداد خودرو</span></div>
+        <div class="stat"><span class="num">${fmt(r.total)}</span><span>جمع مبالغ (تومان)</span></div>
+        <div class="stat"><span class="num">${fmt(r.tips)}</span><span>جمع انعام (تومان)</span></div>
+      </div>
+    </div>
+    <ul class="list">${rows}</ul>
+    <p class="muted">فقط فاکتورهای نهایی‌شده‌ی امروز محاسبه می‌شوند؛ پیش‌فاکتورها و فاکتورهای حذف‌شده در این گزارش لحاظ نمی‌شوند.</p>`,
+    homeRoute());
+}
+
+function viewCashier() {
+  const d = state.draft || (state.draft = newDraft());
+  const busy = state.busy;
+  const types = state.data.carTypes || [];
+  const type = types.find(t => t.id === d.carTypeId) || null;
+  const cars = type ? (type.cars || []) : [];
+  const workers = state.data.workers || [];
+  const prices = (type && type.prices) || { wash: 0, vacuum: 0, wax: 0 };
+  const editingFinal = d.status === STATUS.SUBMITTED;
+
+  const typeOptions = types.map(t =>
+    `<option value="${t.id}" ${t.id === d.carTypeId ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
+  const carOptions = cars.map(c =>
+    `<option value="${c.id}" ${c.id === d.carId ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  const workerOptions = workers.map(w =>
+    `<option value="${w.id}" ${w.id === d.workerId ? 'selected' : ''}>${esc(w.name)}</option>`).join('');
+
+  const extras = d.extras.map((x, i) => `
+    <div class="extra-row">
+      <input placeholder="شرح" data-extra="desc" data-i="${i}" value="${esc(x.desc)}" ${busy ? 'disabled' : ''}>
+      <input type="number" min="0" step="1" placeholder="مبلغ" data-extra="amount" data-i="${i}" value="${x.amount || ''}" ${busy ? 'disabled' : ''}>
+      <button type="button" class="btn danger" data-action="remove-extra" data-i="${i}" ${busy ? 'disabled' : ''}>×</button>
+    </div>`).join('');
+
+  const banner = editingFinal
+    ? `<div class="banner">ویرایش فاکتور نهایی #${fmt(d.number)} — این عملیات فقط برای مدیر مجاز است و جمع فاکتور و گزارش‌ها پس از ذخیره به‌روزرسانی می‌شوند.</div>`
+    : state.editingOfflineId
+      ? `<div class="banner">در حال ویرایش پیش‌فاکتور آفلاین — پس از ذخیره، در بخش «آفلاین» به‌روزرسانی می‌شود.</div>`
+      : (d.id ? `<div class="banner">در حال ویرایش پیش فاکتور — تا زمان «ثبت نهایی»، در گزارش‌ها محاسبه نمی‌شود.</div>` : '');
+
+  const buttons = editingFinal
+    ? `<button class="btn primary block" type="submit" data-submit="edit" ${busy ? 'disabled' : ''}>
+         ${busy ? '<span class="spinner"></span>در حال ذخیره…' : 'تأیید و ذخیره تغییرات'}
+       </button>`
+    : `<div class="grid2">
+         <button class="btn" type="submit" data-submit="draft" ${busy ? 'disabled' : ''}>
+           ${busy ? '<span class="spinner"></span>در حال ارسال…' : 'ذخیره پیش فاکتور'}
+         </button>
+         <button class="btn primary" type="submit" data-submit="final" ${busy ? 'disabled' : ''}>
+           ${busy ? '<span class="spinner"></span>در حال ارسال…' : 'ثبت نهایی فاکتور'}
+         </button>
+       </div>`;
+
+  return layout(editingFinal ? 'ویرایش فاکتور' : 'ثبت فاکتور', `
+    ${banner}
+    <form class="card" data-form="invoice">
+      <label class="field">مشتری
+        <input name="customer" data-draft="customer" value="${esc(d.customer)}" placeholder="نام مشتری" ${busy ? 'disabled' : ''}>
+      </label>
+      <label class="field">گروه خودرو
+        <select data-draft="carTypeId" data-rerender ${busy ? 'disabled' : ''}>
+          <option value="">— انتخاب کنید —</option>
+          ${typeOptions}
+        </select>
+      </label>
+      <label class="field">خودرو
+        <select data-draft="carId" ${cars.length && !busy ? '' : 'disabled'}>
+          <option value="">— انتخاب کنید —</option>
+          ${carOptions}
+        </select>
+      </label>
+      <label class="field">کارگر
+        <select data-draft="workerId" ${busy ? 'disabled' : ''}>
+          <option value="">— انتخاب کنید —</option>
+          ${workerOptions}
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>مبلغ</legend>
+        <label class="check"><input type="checkbox" data-draft="services.wash" ${d.services.wash ? 'checked' : ''} ${busy ? 'disabled' : ''}> روشویی <span class="price">${fmt(prices.wash)}</span></label>
+        <label class="check"><input type="checkbox" data-draft="services.vacuum" ${d.services.vacuum ? 'checked' : ''} ${busy ? 'disabled' : ''}> جارو <span class="price">${fmt(prices.vacuum)}</span></label>
+        <label class="check"><input type="checkbox" data-draft="services.wax" ${d.services.wax ? 'checked' : ''} ${busy ? 'disabled' : ''}> واکس داشبورد <span class="price">${fmt(prices.wax)}</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>خدمات متفرقه</legend>
+        ${extras}
+        <button type="button" class="btn" data-action="add-extra" ${busy ? 'disabled' : ''}>افزودن ردیف</button>
+      </fieldset>
+
+      <div class="grid2">
+        <label class="field">مبلغ انعام (تومان)
+          <input type="number" min="0" step="1" data-draft="tip" value="${d.tip || ''}" ${busy ? 'disabled' : ''}>
+        </label>
+        <label class="field">تخفیف (تومان)
+          <input type="number" min="0" step="1" data-draft="discount" value="${d.discount || ''}" ${busy ? 'disabled' : ''}>
+        </label>
+      </div>
+
+      <div class="total">مبلغ کل: <strong id="invoice-total">${fmt(previewTotal(d))}</strong> تومان</div>
+      ${buttons}
+    </form>`, homeRoute());
+}
+
+/* ================= router ================= */
+function viewForRoute() {
+  const r = state.route;
+  if (!isManager()) {
+    if (r.name === 'invoices') return viewInvoices();
+    if (r.name === 'daily') return viewDaily();
+    if (r.name === 'cashier') return viewCashier();
+    if (r.name === 'offline') return viewOffline();
+    return viewCashierHome();
+  }
+  switch (r.name) {
+    case 'cars': return viewCars();
+    case 'cartype': return viewCarType(r.typeId);
+    case 'tariffs': return viewTariffs();
+    case 'tariff': return viewTariff(r.typeId);
+    case 'workers': return viewWorkers();
+    case 'reports': return viewReports();
+    case 'invoices': return viewInvoices();
+    case 'cashier': return viewCashier();
+    case 'worker-report': return viewWorkerReport();
+    case 'offline': return viewOffline();
+    default: return viewManagerHome();
+  }
+}
+
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = state.user ? viewForRoute() : viewLogin();
+
+  const toast = document.getElementById('toast');
+  if (state.toast) {
+    toast.textContent = state.toast;
+    toast.hidden = false;
+    clearTimeout(render._t);
+    render._t = setTimeout(() => { toast.hidden = true; state.toast = ''; }, 3200);
+  } else {
+    toast.hidden = true;
+  }
+}
+
+async function go(name, extra = {}) {
+  state.route = { name, ...extra };
+  state.error = '';
+  const needsArchives = ['invoices', 'reports', 'worker-report'].includes(name)
+    && isManager()
+    && state.invoiceService
+    && !state.invoiceService.archivesLoaded;
+  if (needsArchives) {
+    state.loadingArchives = true;
+    render();
+    try { await state.invoiceService.ensureArchives(); }
+    catch (e) { console.warn('Archive load failed:', e); }
+    finally { state.loadingArchives = false; }
+  }
+  render();
+
+  if (name === 'worker-report' && state.workerReport
+      && !state.workerReport.result && !state.workerReport.loading) {
+    runWorkerReport();
+  }
+}
+
+function setDraft(path, value) {
+  if (!state.draft) return;
+  const parts = path.split('.');
+  let o = state.draft;
+  for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+  o[parts[parts.length - 1]] = value;
+}
+
+/* ================= actions ================= */
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el || state.busy) return;
+  const action = el.dataset.action;
+  const id = el.dataset.id;
+
+  switch (action) {
+    case 'logout':
+      state.user = state.store = state.data = state.draft = state.report = null;
+      state.invoiceService = null;
+      state.workerReport = null;
+      state.editingOfflineId = null;
+      state.editingOfflineSubmit = false;
+      state.error = state.toast = ''; state.filter = 'all'; state.busy = false;
+      state.route = { name: 'login' };
+      render();
+      break;
+
+    case 'go': go(el.dataset.route); break;
+
+    case 'new-invoice':
+      state.draft = newDraft();
+      state.editingOfflineId = null;
+      state.editingOfflineSubmit = false;
+      go('cashier');
+      break;
+
+    case 'run-worker-report':
+      await runWorkerReport();
+      break;
+
+    case 'open-invoice': {
+      const found = state.invoiceService?.findInvoice(id);
+      if (!found) { state.error = 'فاکتور یافت نشد.'; render(); break; }
+      const inv = found.inv;
+      if (inv.status === STATUS.VOID) { state.error = 'این فاکتور حذف شده و قابل ویرایش نیست.'; render(); break; }
+      if (inv.status === STATUS.SUBMITTED && !isManager()) {
+        state.error = 'فاکتور نهایی‌شده فقط برای مدیر قابل مشاهده و ویرایش است.';
+        render(); break;
+      }
+      state.draft = draftFromInvoice(inv);
+      state.editingOfflineId = null;
+      state.editingOfflineSubmit = false;
+      go('cashier');
+      break;
+    }
+
+    case 'delete-invoice': {
+      const found = state.invoiceService?.findInvoice(id);
+      if (!found) break;
+      const label = found.inv.number ? `فاکتور #${fmt(found.inv.number)}` : 'این پیش فاکتور';
+      if (!confirm(`آیا از حذف ${label} مطمئن هستید؟\nپس از حذف، از گزارش‌ها و آمار کارکرد کسر می‌شود.`)) break;
+      const ok = await runInvoiceOp(
+        () => state.invoiceService.deleteInvoice({ id }, actor()),
+        'فاکتور با موفقیت حذف شد.'
+      );
+      if (ok) state.filter = 'all';
+      render();
+      break;
+    }
+
+    case 'filter':
+      state.filter = el.dataset.value;
+      render();
+      break;
+
+    case 'refresh': {
+      state.busy = true; state.error = ''; render();
+      try {
+        const { data } = await state.store.read();
+        if (data) state.data = data;
+        await state.invoiceService.loadCurrent();
+        if (isManager() && state.invoiceService.archivesLoaded) {
+          state.invoiceService.resetArchives();
+          await state.invoiceService.ensureArchives();
+        }
+        state.toast = 'داده‌ها به‌روزرسانی شد.';
+      } catch (err) {
+        state.error = 'به‌روزرسانی ناموفق بود: ' + err.message;
+      } finally {
+        state.busy = false; render();
+      }
+      break;
+    }
+
+    case 'open-type': go('cartype', { typeId: id }); break;
+    case 'open-tariff': go('tariff', { typeId: id }); break;
+
+    case 'remove-type':
+      if (confirm('این گروه و همه خودروهای آن حذف شود؟')) {
+        await runOp(d => { d.carTypes = (d.carTypes || []).filter(t => t.id !== id); return d; }, 'حذف گروه خودرو');
+      }
+      render();
+      break;
+
+    case 'move-type': {
+      const dir = Number(el.dataset.dir);
+      await runOp(d => {
+        const arr = d.carTypes || [];
+        const i = arr.findIndex(t => t.id === id), j = i + dir;
+        if (i < 0 || j < 0 || j >= arr.length) return d;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+        return d;
+      }, 'جابجایی گروه خودرو');
+      render();
+      break;
+    }
+
+    case 'remove-car': {
+      const typeId = el.dataset.type;
+      if (confirm('این خودرو حذف شود؟')) {
+        await runOp(d => {
+          const t = (d.carTypes || []).find(x => x.id === typeId);
+          if (t) t.cars = (t.cars || []).filter(c => c.id !== id);
+          return d;
+        }, 'حذف خودرو');
+      }
+      render();
+      break;
+    }
+
+    case 'move-car': {
+      const typeId = el.dataset.type, dir = Number(el.dataset.dir);
+      await runOp(d => {
+        const t = (d.carTypes || []).find(x => x.id === typeId);
+        if (!t) return d;
+        const arr = t.cars || [];
+        const i = arr.findIndex(c => c.id === id), j = i + dir;
+        if (i < 0 || j < 0 || j >= arr.length) return d;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+        return d;
+      }, 'جابجایی خودرو');
+      render();
+      break;
+    }
+
+    case 'remove-worker':
+      if (confirm('این کارگر حذف شود؟')) {
+        await runOp(d => { d.workers = (d.workers || []).filter(w => w.id !== id); return d; }, 'حذف کارگر');
+      }
+      render();
+      break;
+
+    case 'add-extra':
+      state.draft.extras.push({ desc: '', amount: 0 });
+      render();
+      break;
+
+    case 'remove-extra':
+      state.draft.extras.splice(Number(el.dataset.i), 1);
+      render();
+      break;
+
+    /* ---------- reports: mode + worker selection ---------- */
+    case 'report-mode': {
+      const r = state.report;
+      if (!r) break;
+      const newMode = el.dataset.mode;
+      if (r.mode === newMode) break;
+      r.mode = newMode;
+      r.result = null;
+      state.error = '';
+      if (newMode === 'day') {
+        const t = tehranJalali();
+        r.day = { jy: t.jy, jm: t.jm, jd: t.jd };
+        computeReportFromState();
+      }
+      render();
+      break;
+    }
+
+    case 'report-today': {
+      const r = state.report;
+      if (!r) break;
+      const t = tehranJalali();
+      r.day = { jy: t.jy, jm: t.jm, jd: t.jd };
+      computeReportFromState();
+      render();
+      break;
+    }
+
+    case 'select-all-workers': {
+      const r = state.report;
+      if (!r) break;
+      r.workerIds = (state.data.workers || []).map(w => w.id);
+      computeReportFromState();
+      render();
+      break;
+    }
+
+    case 'deselect-all-workers': {
+      const r = state.report;
+      if (!r) break;
+      r.workerIds = [];
+      computeReportFromState();
+      render();
+      break;
+    }
+
+    /* ---------- worker report expand ---------- */
+    case 'toggle-worker-expand': {
+      const w = state.workerReport;
+      if (!w) break;
+      const key = el.dataset.key;
+      w.expanded = w.expanded || {};
+      w.expanded[key] = !w.expanded[key];
+      render();
+      break;
+    }
+
+    /* ---------- offline actions ---------- */
+    case 'offline-submit': {
+      const r = await offlineSubmitItem(id);
+      if (r.ok) state.toast = 'فاکتور آفلاین با موفقیت ارسال شد.';
+      else state.error = r.error || 'ارسال ناموفق بود.';
+      render();
+      break;
+    }
+
+    case 'offline-submit-all':
+      await offlineSubmitAll();
+      break;
+
+    case 'offline-delete':
+      if (!confirm('این مورد آفلاین حذف شود؟')) break;
+      offlineRemove(id);
+      state.toast = 'مورد آفلاین حذف شد.';
+      render();
+      break;
+
+    case 'offline-edit': {
+      const item = offlineList().find(x => x.localId === id);
+      if (!item) break;
+      state.draft = {
+        id: null,
+        idempotencyKey: item.payload.idempotencyKey || uuid(),
+        status: STATUS.DRAFT,
+        number: null,
+        customer: item.payload.customer || '',
+        carTypeId: item.payload.carTypeId || '',
+        carId: item.payload.carId || '',
+        workerId: item.payload.workerId || '',
+        services: {
+          wash: !!(item.payload.services && item.payload.services.wash),
+          vacuum: !!(item.payload.services && item.payload.services.vacuum),
+          wax: !!(item.payload.services && item.payload.services.wax),
+        },
+        extras: (item.payload.extras || []).map(x => ({ desc: x.desc || '', amount: Number(x.amount || 0) })),
+        tip: Number(item.payload.tip || 0),
+        discount: Number(item.payload.discount || 0),
+      };
+      state.editingOfflineId = item.localId;
+      state.editingOfflineSubmit = !!item.submit;
+      go('cashier');
+      break;
+    }
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.draft) {
+    setDraft(t.dataset.draft, t.type === 'checkbox' ? t.checked : t.value);
+    refreshTotal();
+  }
+  if (t.dataset.extra && state.draft) {
+    const i = Number(t.dataset.i), f = t.dataset.extra;
+    if (!state.draft.extras[i]) return;
+    state.draft.extras[i][f] = f === 'amount' ? Number(t.value || 0) : t.value;
+    refreshTotal();
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const t = e.target;
+
+  if (t.dataset.jalali) {
+    const target = state.route.name === 'worker-report' ? state.workerReport : state.report;
+    if (!target) return;
+    const which = t.dataset.jalali;
+    const part  = t.dataset.part;
+    if (!target[which] || typeof target[which] !== 'object' || !('jy' in target[which])) return;
+    target[which][part] = Number(t.value);
+    const max = jalaaliMonthLength(target[which].jy, target[which].jm);
+    if (target[which].jd > max) target[which].jd = max;
+    target.result = null;
+    state.error = '';
+    if (state.route.name === 'reports' && target.mode === 'day' && which === 'day') {
+      computeReportFromState();
+    }
+    render();
+    return;
+  }
+
+  if (!t.dataset.draft || !state.draft) return;
+  setDraft(t.dataset.draft, t.type === 'checkbox' ? t.checked : t.value);
+  if (t.dataset.rerender !== undefined) {
+    if (t.dataset.draft === 'carTypeId') state.draft.carId = '';
+    render();
+  } else {
+    refreshTotal();
+  }
+});
+
+/* ================= forms ================= */
+document.addEventListener('submit', async (e) => {
+  const form = e.target.closest('form[data-form]');
+  if (!form) return;
+  e.preventDefault();
+  if (state.busy) return;
+
+  const kind = form.dataset.form;
+  const fd = new FormData(form);
+  const id = form.dataset.id;
+
+  try {
+    /* ---- login ---- */
+    if (kind === 'login') {
+      state.busy = true; state.error = ''; render();
+      try {
+        await doLogin(fd.get('username'), fd.get('password'));
+      } finally {
+        state.busy = false; render();
+      }
+      return;
+    }
+
+    /* ---- cars / tariffs / workers ---- */
+    if (kind === 'add-type') {
+      const name = String(fd.get('name') || '').trim();
+      if (!name) throw new GateError('name', 'نام گروه را وارد کنید.');
+      const res = await runOp(d => {
+        d.carTypes = d.carTypes || [];
+        d.carTypes.push({ id: uid('ct'), name, prices: { wash: 0, vacuum: 0, wax: 0 }, cars: [] });
+        return d;
+      }, 'افزودن گروه خودرو');
+      if (res) render();
+      return;
+    }
+
+    if (kind === 'add-car') {
+      const name = String(fd.get('name') || '').trim();
+      if (!name) throw new GateError('name', 'نام خودرو را وارد کنید.');
+      const res = await runOp(d => {
+        const t = (d.carTypes || []).find(x => x.id === id);
+        if (!t) throw new GateError('not_found', 'گروه یافت نشد.');
+        t.cars = t.cars || [];
+        t.cars.push({ id: uid('car'), name });
+        return d;
+      }, 'افزودن خودرو');
+      if (res) render();
+      return;
+    }
+
+    if (kind === 'tariff') {
+      const wash = Number(fd.get('wash') || 0);
+      const vacuum = Number(fd.get('vacuum') || 0);
+      const wax = Number(fd.get('wax') || 0);
+      const res = await runOp(d => {
+        const t = (d.carTypes || []).find(x => x.id === id);
+        if (!t) throw new GateError('not_found', 'گروه یافت نشد.');
+        t.prices = { wash, vacuum, wax };
+        return d;
+      }, 'تنظیم تعرفه‌ها');
+      if (res) render();
+      return;
+    }
+
+    if (kind === 'add-worker') {
+      const name = String(fd.get('name') || '').trim();
+      if (!name) throw new GateError('name', 'نام کارگر را وارد کنید.');
+      const res = await runOp(d => {
+        d.workers = d.workers || [];
+        d.workers.push({ id: uid('w'), name });
+        return d;
+      }, 'افزودن کارگر');
+      if (res) render();
+      return;
+    }
+
+    if (kind === 'rename-worker') {
+      const name = String(fd.get('name') || '').trim();
+      if (!name) throw new GateError('name', 'نام کارگر را وارد کنید.');
+      const res = await runOp(d => {
+        const w = (d.workers || []).find(x => x.id === id);
+        if (w) w.name = name;
+        return d;
+      }, 'ویرایش نام کارگر');
+      if (res) render();
+      return;
+    }
+
+    /* ---- reports ---- */
+    if (kind === 'report') {
+      const r = state.report;
+      if (!r) return;
+      const workerIds = [...form.querySelectorAll('input[name="worker"]:checked')].map(i => i.value);
+      r.workerIds = workerIds;
+      computeReportFromState();
+      render();
+      return;
+    }
+
+    /* ---- invoice: draft / final / manager edit ---- */
+    if (kind === 'invoice') {
+      const d = state.draft;
+      const editingFinal = d.status === STATUS.SUBMITTED;
+      const mode = (e.submitter && e.submitter.dataset.submit)
+        || (editingFinal ? 'edit' : 'draft');
+
+      const payload = {
+        id: d.id || null,
+        idempotencyKey: d.idempotencyKey,
+        customer: d.customer,
+        carTypeId: d.carTypeId,
+        carId: d.carId,
+        workerId: d.workerId,
+        services: { ...d.services },
+        extras: d.extras.map(x => ({ desc: x.desc, amount: x.amount })),
+        tip: d.tip,
+        discount: d.discount,
+      };
+
+      if (mode === 'edit') {
+        const before = state.invoiceService.findInvoice(d.id)?.inv;
+        const beforeTotal = before ? Number(before.total || 0) : 0;
+        const afterTotal = previewTotal(d);
+        if (!confirm(
+          `تأیید ویرایش فاکتور${d.number ? ' #' + fmt(d.number) : ''}\n` +
+          `مبلغ قبلی: ${fmt(beforeTotal)} تومان\nمبلغ جدید: ${fmt(afterTotal)} تومان\n\n` +
+          `با تأیید، تغییرات ذخیره و گزارش‌ها و جمع‌ها به‌روزرسانی می‌شوند. ادامه می‌دهید؟`
+        )) return;
+      } else if (mode === 'final') {
+        if (!confirm('پس از ثبت نهایی، فاکتور قابل ویرایش توسط صندوق‌دار نخواهد بود. ادامه می‌دهید؟'))
+          return;
+      }
+
+      const submit = mode === 'final';
+      state.busy = true; state.error = ''; render();
+      try {
+        const res = await state.invoiceService.saveInvoice(payload, actor(), { submit });
+        const inv = res?.invoice;
+        if (inv && Number.isInteger(inv.number)) {
+          const curMeta = Number(state.data.meta?.lastInvoiceNumber || 0);
+          if (inv.number > curMeta) {
+            state.data.meta = state.data.meta || {};
+            state.data.meta.lastInvoiceNumber = inv.number;
+          }
+        }
+        if (state.editingOfflineId) {
+          offlineRemove(state.editingOfflineId);
+          state.editingOfflineId = null;
+          state.editingOfflineSubmit = false;
+        }
+        state.toast = mode === 'edit'
+          ? 'تغییرات فاکتور با موفقیت ذخیره شد.'
+          : (submit && inv?.number
+              ? `فاکتور نهایی #${fmt(inv.number)} با موفقیت ثبت شد.`
+              : 'پیش فاکتور ذخیره شد.');
+        state.draft = newDraft();
+        state.busy = false;
+        go(mode === 'edit' ? 'invoices' : (isManager() ? 'invoices' : 'cashierhome'));
+      } catch (err) {
+        state.busy = false;
+        if (err instanceof GateError) {
+          state.error = err.message;
+          render();
+        } else if (isNetworkError(err)) {
+          try {
+            upsertOfflineItem(payload, submit, state.editingOfflineId);
+            state.editingOfflineId = null;
+            state.editingOfflineSubmit = false;
+            state.toast = submit
+              ? 'اتصال برقرار نیست؛ فاکتور به صورت آفلاین ذخیره شد. از بخش «آفلاین» قابل ارسال است.'
+              : 'اتصال برقرار نیست؛ پیش‌فاکتور به صورت آفلاین ذخیره شد. از بخش «آفلاین» قابل ارسال است.';
+            state.draft = newDraft();
+            go('offline');
+          } catch (storeErr) {
+            state.error = 'ذخیره آفلاین ناموفق بود: ' + (storeErr?.message || 'خطای نامشخص');
+            render();
+          }
+        } else {
+          state.error = 'ذخیره‌سازی ناموفق بود: ' + (err?.message || 'خطای نامشخص');
+          render();
+        }
+      }
+      return;
+    }
+  } catch (err) {
+    state.error = err && err.message ? err.message : String(err);
+    render();
+  }
+});
+
+/* ================= boot ================= */
+render();
