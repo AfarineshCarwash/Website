@@ -566,17 +566,34 @@ textarea {
 }
 
 /* =====================================================================
-   22) Offline badge + worker report expansion
+   22) Offline queue & nested worker invoices
    ===================================================================== */
-.badge.offline { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
-
-.worker-invoices {
-  margin-top: .5rem;
+.badge.offline {
+  background: #e0e7ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
 }
-.worker-invoices table {
+
+.check.master {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: .25rem;
+  padding-bottom: .55rem;
+}
+
+.worker-invoices-row > td {
+  padding: .5rem .75rem;
+  background: var(--surface-2);
+}
+
+.nested-table {
   font-size: .8rem;
 }
-.worker-invoices-row > td {
-  background: var(--surface-2);
-  padding: .5rem .75rem;
+
+.nested-table th,
+.nested-table td {
+  padding: .45rem .55rem;
+}
+
+.nested-table tbody tr:hover {
+  background: var(--surface);
 }
