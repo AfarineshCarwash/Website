@@ -16614,14 +16614,14 @@
     {
       "id": "inv_my0grwjb0bj7jr",
       "idempotencyKey": "e6665129-cc69-4c42-82cf-ea35206010fb",
-      "status": "submitted",
+      "status": "void",
       "number": 1518,
       "createdAt": "2026-12-23T18:26:25.270Z",
       "createdBy": "user",
       "submittedAt": "2026-12-23T18:26:25.270Z",
       "submittedBy": "user",
-      "deletedAt": null,
-      "deletedBy": null,
+      "deletedAt": "2026-12-23T18:27:35.815Z",
+      "deletedBy": "999",
       "customer": "تست۳",
       "carTypeId": "ct_mwq7h1v6abrv",
       "carTypeName": "موتور سیکلت",
@@ -16644,8 +16644,8 @@
       "discount": 0,
       "subtotal": 300,
       "total": 310,
-      "updatedAt": "2026-12-23T18:26:25.270Z",
-      "updatedBy": "user"
+      "updatedAt": "2026-12-23T18:27:35.815Z",
+      "updatedBy": "999"
     }
   ]
 }
