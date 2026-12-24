@@ -17195,12 +17195,12 @@
     {
       "id": "inv_my1ab280ip4epz",
       "idempotencyKey": "983c6ae4-8470-4a71-9d13-c6a63a41e33e",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1536,
       "createdAt": "2026-12-24T08:13:07.968Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-24T09:05:16.726Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -17221,11 +17221,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
       "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2026-12-24T08:13:07.968Z",
+      "total": 900,
+      "updatedAt": "2026-12-24T09:05:16.726Z",
       "updatedBy": "11"
     },
     {
