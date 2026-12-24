@@ -17789,8 +17789,8 @@
       "carTypeName": "نیم شاسی",
       "carId": "car_mww5qdwws1qz",
       "carName": "X55",
-      "workerId": "w_mwpd3p7l4dge",
-      "workerName": "حسین",
+      "workerId": "w_2",
+      "workerName": "علی",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -17806,7 +17806,7 @@
       "discount": 0,
       "subtotal": 950,
       "total": 950,
-      "updatedAt": "2026-12-24T09:15:11.418Z",
+      "updatedAt": "2026-12-24T09:25:41.656Z",
       "updatedBy": "11"
     }
   ]
