@@ -17375,12 +17375,12 @@
     {
       "id": "inv_my1akw43swcbbq",
       "idempotencyKey": "dea00878-c7cf-4476-953f-6097106f50a1",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1545,
       "createdAt": "2026-12-24T08:20:46.611Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-24T09:41:19.223Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -17401,11 +17401,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 100,
       "discount": 0,
       "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2026-12-24T08:20:46.611Z",
+      "total": 900,
+      "updatedAt": "2026-12-24T09:41:19.223Z",
       "updatedBy": "11"
     },
     {
