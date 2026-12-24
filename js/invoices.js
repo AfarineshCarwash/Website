@@ -11,6 +11,25 @@ const ARCHIVE_RE = /^(archive-[a-z0-9]+|invoices-\d{4}-\d{2})\.json$/;
 const serializedBytes = obj =>
   new TextEncoder().encode(JSON.stringify(obj, null, 2) + '\n').length;
 
+/* ---------- Tehran date helpers (must match app.js's isoDate) ---------- */
+const TEHRAN_TZ = 'Asia/Tehran';
+
+/** YYYY-MM-DD in Tehran time for a timestamp / Date. Empty string if invalid. */
+function tehranISODate(v) {
+  const d = v instanceof Date ? v : new Date(v);
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TEHRAN_TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(d);
+  const get = t => parts.find(p => p.type === t)?.value;
+  const y = get('year'), m = get('month'), day = get('day');
+  if (!y || !m || !day) return '';
+  return `${y}-${m}-${day}`;
+}
+
+/** Display-date source — same precedence as app.js's invDate(). */
+const invDate = inv => inv?.submittedAt ?? inv?.createdAt;
+
 export class InvoiceService {
   constructor(store, getData) {
     this.store = store;
@@ -81,7 +100,7 @@ export class InvoiceService {
   }
 
   /* ---------------- mutations ---------------- */
-    async saveInvoice(payload, actor, { submit = false } = {}) {
+  async saveInvoice(payload, actor, { submit = false } = {}) {
     if (submit) await this._syncCounterFromCurrent();
 
     /* ---------- resolve the target file ---------- */
@@ -193,10 +212,16 @@ export class InvoiceService {
   async _maybeRotateBySize() {
     if (serializedBytes({ invoices: this.current }) < ARCHIVE_SIZE_BYTES) return null;
 
-    /* drafts must never be archived — the cashier can only read current.json */
-    const keep    = this.current.filter(i => i.status === STATUS.DRAFT);
-    const archive = this.current.filter(i => i.status !== STATUS.DRAFT);
-    if (archive.length === 0) return null;                   // pathological: only drafts, skip
+    /* Rule: current.json keeps drafts AND today's invoices, so the cashier's
+       "پیش‌فاکتورها" tile and the "گزارش کار روز" stay accurate. Only invoices
+       that are BOTH finalized (non-draft) AND strictly before today's Tehran
+       date are eligible to be rotated into an archive file. */
+    const today = tehranISODate(new Date());
+    const isToday = inv => tehranISODate(invDate(inv)) === today;
+
+    const keep    = this.current.filter(i => i.status === STATUS.DRAFT || isToday(i));
+    const archive = this.current.filter(i => i.status !== STATUS.DRAFT && !isToday(i));
+    if (archive.length === 0) return null;                   // nothing eligible (all drafts or all today)
 
     /* deterministic filename for idempotent retries */
     const ids  = archive.map(i => i.id).sort().join('|');
@@ -223,7 +248,7 @@ export class InvoiceService {
       );
     }
 
-    /* phase 2 — remove archived invoices from current.json (keep drafts) */
+    /* phase 2 — remove archived invoices from current.json (keep drafts + today) */
     const archivedIds = new Set(archive.map(i => i.id));
     await this.store.update((file) => {
       const invs = Array.isArray(file.invoices) ? file.invoices : [];
@@ -231,14 +256,14 @@ export class InvoiceService {
       return file;
     }, 'چرخش آرشیو فاکتورها', CURRENT_PATH);
 
-    /* in-memory mirror */
+    /* in-memory mirror — keep is what remains after phase 2 */
     this.current = keep;
     this.archives.set(filename, [...existing.invoices, ...toAdd]);
     if (this.archiveFiles && !this.archiveFiles.includes(filename)) {
       this.archiveFiles.push(filename);
       this.archiveFiles.sort();
     }
-    return { archived: archive.length, path: archivePath };
+    return { archived: archive.length, path: archivePath, kept: keep.length };
   }
 
   /* ---------------- internals ---------------- */
