@@ -16830,12 +16830,12 @@
     {
       "id": "inv_my15umt20f0we6",
       "idempotencyKey": "f61f0fa4-608f-4079-a594-418fb0305600",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1523,
       "createdAt": "2026-12-24T06:08:23.029Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-24T06:52:02.310Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -16860,7 +16860,7 @@
       "discount": 0,
       "subtotal": 600,
       "total": 600,
-      "updatedAt": "2026-12-24T06:08:23.029Z",
+      "updatedAt": "2026-12-24T06:52:02.310Z",
       "updatedBy": "11"
     },
     {
