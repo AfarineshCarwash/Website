@@ -18510,10 +18510,10 @@
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
-      "carTypeId": "ct_mwpczss625om",
-      "carTypeName": "نیم شاسی",
-      "carId": "car_mww5qdwws1qz",
-      "carName": "X55",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdohqzpwoz",
+      "carName": "ال 90",
       "workerId": "w_mxyajx690krf",
       "workerName": "دانیال",
       "services": {
@@ -18522,16 +18522,16 @@
         "wax": false
       },
       "prices": {
-        "wash": 750,
-        "vacuum": 200,
+        "wash": 470,
+        "vacuum": 180,
         "wax": 450
       },
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 950,
-      "total": 950,
-      "updatedAt": "2026-12-24T10:54:01.815Z",
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-24T11:04:43.641Z",
       "updatedBy": "11"
     },
     {
