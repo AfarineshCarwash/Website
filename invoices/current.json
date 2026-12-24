@@ -17479,6 +17479,42 @@
       "total": 650,
       "updatedAt": "2026-12-24T08:33:15.487Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my1ber8gdzef1y",
+      "idempotencyKey": "4895d086-9c20-43ce-b995-8807a0ef4944",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-24T08:43:59.966Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwq7mwqe8jij",
+      "carName": "وانت پراید",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 470,
+      "total": 470,
+      "updatedAt": "2026-12-24T08:43:59.966Z",
+      "updatedBy": "11"
     }
   ]
 }
