@@ -17952,6 +17952,47 @@
       "total": 650,
       "updatedAt": "2026-12-24T09:43:00.827Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my1dqfuijozshj",
+      "idempotencyKey": "36b37a44-8b69-4eb0-a9dc-29485bbb71c7",
+      "status": "submitted",
+      "number": 1547,
+      "createdAt": "2026-12-24T09:49:04.314Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-24T09:49:04.314Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_mwpe52foicf9",
+      "carName": "KMC",
+      "workerId": "w_1",
+      "workerName": "پیمان",
+      "services": {
+        "wash": false,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "آب خالی",
+          "amount": 300
+        }
+      ],
+      "tip": 100,
+      "discount": 0,
+      "subtotal": 550,
+      "total": 650,
+      "updatedAt": "2026-12-24T09:49:04.314Z",
+      "updatedBy": "11"
     }
   ]
 }
