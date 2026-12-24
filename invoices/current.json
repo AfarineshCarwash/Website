@@ -17776,12 +17776,12 @@
     {
       "id": "inv_my1civ97skc35k",
       "idempotencyKey": "b8f02817-60b6-468e-9aa6-843a2600a736",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1556,
       "createdAt": "2026-12-24T09:15:11.418Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-24T10:37:06.592Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -17806,7 +17806,7 @@
       "discount": 0,
       "subtotal": 950,
       "total": 950,
-      "updatedAt": "2026-12-24T09:25:41.656Z",
+      "updatedAt": "2026-12-24T10:37:06.592Z",
       "updatedBy": "11"
     },
     {
