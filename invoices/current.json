@@ -18353,6 +18353,42 @@
       "total": 650,
       "updatedAt": "2026-12-24T10:34:28.384Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my1fft98l20a5j",
+      "idempotencyKey": "26a2a339-d68c-4f98-8f72-e8166d757a33",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-24T10:36:47.706Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mww5qdwws1qz",
+      "carName": "X55",
+      "workerId": "w_mwpd2z6ykeq1",
+      "workerName": "علیرضا",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 750,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 750,
+      "total": 750,
+      "updatedAt": "2026-12-24T10:36:47.706Z",
+      "updatedBy": "11"
     }
   ]
 }
