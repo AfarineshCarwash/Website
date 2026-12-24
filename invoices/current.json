@@ -17920,12 +17920,12 @@
     {
       "id": "inv_my1dindo7mume0",
       "idempotencyKey": "15abbc07-281f-4995-a080-99b421a1e578",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1555,
       "createdAt": "2026-12-24T09:43:00.827Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-24T10:33:31.491Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -17946,11 +17946,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 50,
       "discount": 0,
       "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-24T09:43:00.827Z",
+      "total": 700,
+      "updatedAt": "2026-12-24T10:33:31.491Z",
       "updatedBy": "11"
     },
     {
