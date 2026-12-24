@@ -18686,12 +18686,12 @@
     {
       "id": "inv_my1gm67pys4kre",
       "idempotencyKey": "0c7db99d-ac7b-4efe-81ef-61867269c731",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1574,
       "createdAt": "2026-12-24T11:09:44.052Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-24T12:01:33.790Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -18712,11 +18712,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 150,
       "discount": 0,
       "subtotal": 850,
-      "total": 850,
-      "updatedAt": "2026-12-24T11:09:44.052Z",
+      "total": 1000,
+      "updatedAt": "2026-12-24T12:01:33.790Z",
       "updatedBy": "11"
     },
     {
