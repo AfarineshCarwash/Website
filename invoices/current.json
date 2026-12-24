@@ -18866,12 +18866,12 @@
     {
       "id": "inv_my1hqmp3pmak4k",
       "idempotencyKey": "96e5582d-a00f-4871-8de8-1bd3b886c862",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1584,
       "createdAt": "2026-12-24T11:41:11.652Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-24T12:53:02.106Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -18891,17 +18891,12 @@
         "vacuum": 250,
         "wax": 450
       },
-      "extras": [
-        {
-          "desc": "شامپو نانو",
-          "amount": 900
-        }
-      ],
-      "tip": 0,
+      "extras": [],
+      "tip": 300,
       "discount": 0,
-      "subtotal": 2000,
-      "total": 2000,
-      "updatedAt": "2026-12-24T11:41:11.652Z",
+      "subtotal": 1100,
+      "total": 1400,
+      "updatedAt": "2026-12-24T12:53:02.106Z",
       "updatedBy": "11"
     },
     {
