@@ -579,12 +579,12 @@
     {
       "id": "inv_my2nrfdu6bo010",
       "idempotencyKey": "453b242d-ae59-49f3-a0c9-87d8c1da3e4a",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1623,
       "createdAt": "2026-12-25T07:17:32.703Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T07:39:40.390Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -607,14 +607,14 @@
       "extras": [
         {
           "desc": "موتور شویی",
-          "amount": 0
+          "amount": 1100
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 0,
-      "total": 0,
-      "updatedAt": "2026-12-25T07:17:32.703Z",
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-25T07:39:40.390Z",
       "updatedBy": "11"
     }
   ]
