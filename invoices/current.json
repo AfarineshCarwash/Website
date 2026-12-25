@@ -872,12 +872,12 @@
     {
       "id": "inv_my2peykj12zbls",
       "idempotencyKey": "27fd7b71-c456-4f08-9b5f-02d74afd06ca",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1631,
       "createdAt": "2026-12-25T08:03:50.273Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T08:46:11.161Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -902,7 +902,7 @@
       "discount": 0,
       "subtotal": 950,
       "total": 950,
-      "updatedAt": "2026-12-25T08:03:50.273Z",
+      "updatedAt": "2026-12-25T08:46:11.161Z",
       "updatedBy": "11"
     },
     {
