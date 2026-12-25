@@ -534,7 +534,14 @@
       "1405-10": {
         "wage": 0,
         "absentDays": [],
-        "payments": []
+        "payments": [
+          {
+            "id": "pay_my3f2wo4wxuud5",
+            "day": 4,
+            "amount": 200,
+            "note": "شارژ"
+          }
+        ]
       }
     }
   }
