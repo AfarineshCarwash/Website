@@ -2008,12 +2008,12 @@
     {
       "id": "inv_my2wdhqlavnwgt",
       "idempotencyKey": "4069e1ad-c781-43e0-8447-808221b2d414",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1665,
       "createdAt": "2026-12-25T11:18:39.116Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T12:10:38.398Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -2038,7 +2038,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-25T11:18:39.116Z",
+      "updatedAt": "2026-12-25T12:10:38.398Z",
       "updatedBy": "11"
     },
     {
