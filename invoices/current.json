@@ -764,12 +764,12 @@
     {
       "id": "inv_my2pb9ebm6q0qm",
       "idempotencyKey": "52f0e69f-03b1-4971-90c8-263f5f1c1dce",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1637,
       "createdAt": "2026-12-25T08:00:57.681Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T09:27:43.286Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -780,8 +780,8 @@
       "workerId": "w_mxyajx690krf",
       "workerName": "دانیال",
       "services": {
-        "wash": true,
-        "vacuum": true,
+        "wash": false,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -789,12 +789,17 @@
         "vacuum": 200,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "مهران عمه",
+          "amount": 0
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2026-12-25T08:00:57.681Z",
+      "subtotal": 0,
+      "total": 0,
+      "updatedAt": "2026-12-25T09:27:43.286Z",
       "updatedBy": "11"
     },
     {
