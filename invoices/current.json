@@ -1958,6 +1958,47 @@
       "total": 600,
       "updatedAt": "2026-12-25T11:04:39.312Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my2w59zopiqml5",
+      "idempotencyKey": "749ac8e2-c7b2-47ff-a081-32df28ee9ca0",
+      "status": "submitted",
+      "number": 1655,
+      "createdAt": "2026-12-25T11:12:15.827Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-25T11:12:15.827Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdnmpz783o",
+      "carName": "پژو 207",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "حاج امام قلی",
+          "amount": 0
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 0,
+      "total": 0,
+      "updatedAt": "2026-12-25T11:12:15.827Z",
+      "updatedBy": "11"
     }
   ]
 }
