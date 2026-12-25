@@ -836,12 +836,12 @@
     {
       "id": "inv_my2pchks909nji",
       "idempotencyKey": "43e7ea51-ea08-4858-a165-4bb83541d55f",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1632,
       "createdAt": "2026-12-25T08:01:54.939Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T08:48:53.510Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -866,7 +866,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-25T08:01:54.939Z",
+      "updatedAt": "2026-12-25T08:48:53.510Z",
       "updatedBy": "11"
     },
     {
