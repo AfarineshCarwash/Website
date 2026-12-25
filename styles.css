@@ -597,3 +597,99 @@ textarea {
 .nested-table tbody tr:hover {
   background: var(--surface);
 }
+
+/* =====================================================================
+   23) Accountant — worker ledger & payroll
+   ===================================================================== */
+.neg { color: var(--danger); }
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  direction: rtl;
+  margin: var(--space-3) 0;
+}
+.cal-head {
+  text-align: center;
+  font-size: .72rem;
+  color: var(--text-3);
+  padding: .25rem 0;
+}
+.cal-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: .25rem .15rem;
+  font: inherit;
+  font-size: .8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.cal-cell:hover:not(.future):not(.cal-empty) { border-color: var(--brand); }
+.cal-cell:focus-visible { outline: none; box-shadow: var(--focus); }
+.cal-cell.present { background: var(--success-soft); border-color: #bbf7d0; color: #166534; }
+.cal-cell.absent  { background: var(--danger-soft);  border-color: #fecaca; color: #991b1b; }
+.cal-cell.future  { background: var(--surface-2); color: var(--text-3); cursor: not-allowed; }
+.cal-cell.selected { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand) inset; }
+.cal-cell.cal-empty { visibility: hidden; }
+
+.cal-day { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pay-badge {
+  font-size: .62rem;
+  padding: 0 .3rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, .12);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+}
+.day-panel h3 { margin-bottom: var(--space-2); display: flex; align-items: center; gap: .5rem; }
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: .35rem 0;
+}
+.payment-row form { flex: 1 1 auto; min-width: 0; }
+
+.payment-sum {
+  margin-top: var(--space-3);
+  padding: .5rem .75rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  border: 1px solid #dbeafe;
+  font-size: .9rem;
+  text-align: center;
+}
+.payment-sum strong { color: var(--brand); font-variant-numeric: tabular-nums; }
+
+.ratio-badge {
+  display: inline-block;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+.ratio-badge.low  { background: var(--danger-soft);  color: #991b1b; border-color: #fecaca; }
+.ratio-badge.mid  { background: var(--warning-soft); color: #92400e; border-color: #fde68a; }
+.ratio-badge.high { background: var(--success-soft); color: #166534; border-color: #bbf7d0; }
