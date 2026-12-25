@@ -575,6 +575,47 @@
       "total": 550,
       "updatedAt": "2026-12-25T07:14:14.173Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my2nrfdu6bo010",
+      "idempotencyKey": "453b242d-ae59-49f3-a0c9-87d8c1da3e4a",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-25T07:17:32.703Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_my2njy3o0662",
+      "carName": "نیسان رونیز",
+      "workerId": "w_mwpd44frbs5n",
+      "workerName": "محمد",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "موتور شویی",
+          "amount": 0
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 0,
+      "total": 0,
+      "updatedAt": "2026-12-25T07:17:32.703Z",
+      "updatedBy": "11"
     }
   ]
 }
