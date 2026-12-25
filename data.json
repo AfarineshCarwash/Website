@@ -533,9 +533,7 @@
     "w_1": {
       "1405-10": {
         "wage": 0,
-        "absentDays": [
-          1
-        ],
+        "absentDays": [],
         "payments": []
       }
     }
