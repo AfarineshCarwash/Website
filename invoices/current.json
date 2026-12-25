@@ -2260,12 +2260,12 @@
     {
       "id": "inv_my2xvuxxkszn9y",
       "idempotencyKey": "2ba0f8fa-61d6-4fb9-b089-f0a0a3159a20",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1688,
       "createdAt": "2026-12-25T12:00:55.653Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T14:10:18.976Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -2285,12 +2285,17 @@
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
+      "extras": [
+        {
+          "desc": "بستن روکش",
+          "amount": 900
+        }
+      ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-25T12:00:55.653Z",
+      "subtotal": 1550,
+      "total": 1550,
+      "updatedAt": "2026-12-25T14:10:18.976Z",
       "updatedBy": "11"
     },
     {
