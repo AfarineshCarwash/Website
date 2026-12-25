@@ -534,14 +534,7 @@
       "1405-10": {
         "wage": 0,
         "absentDays": [],
-        "payments": [
-          {
-            "id": "pay_my3ez39fvdbku0",
-            "day": 1,
-            "amount": 20,
-            "note": "چیز"
-          }
-        ]
+        "payments": []
       }
     }
   }
