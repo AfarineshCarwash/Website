@@ -80,7 +80,7 @@ const state = {
 
 const isManager    = () => state.user && state.user.role === ROLES.MANAGER;
 const isAccountant = () => state.user && state.user.role === ROLES.ACCOUNTANT;
-const homeRoute    = () => (isManager() ? 'manager' : (isAccountant() ? 'accountant' : 'cashierhome'));
+const homeRoute = () => ((isManager() || isAccountant()) ? 'manager' : 'cashierhome');
 const roleLabel    = () => (isManager() ? 'مدیر' : (isAccountant() ? 'حسابدار' : 'صندوق‌دار'));
 const actor = () => ({ username: state.user.username, role: state.user.role });
 
@@ -90,16 +90,19 @@ const ROLE_ROUTES = {
     'manager', 'cars', 'cartype', 'tariffs', 'tariff', 'workers',
     'reports', 'invoices', 'cashier', 'worker-report', 'offline',
   ],
-  [ROLES.ACCOUNTANT]: ['accountant', 'worker-ledger'],
+  [ROLES.ACCOUNTANT]: [
+    // all manager routes +
+    'manager', 'cars', 'cartype', 'tariffs', 'tariff', 'workers',
+    'reports', 'invoices', 'cashier', 'worker-report', 'offline',
+    // + accountant-specific routes
+    'accountant', 'worker-ledger',
+  ],
   [ROLES.CASHIER]: ['cashierhome', 'invoices', 'daily', 'cashier', 'offline'],
 };
 
 function isRouteAllowed(name) {
   if (!state.user) return false;
-  const role = state.user.role;
-  if (role === ROLES.ACCOUNTANT)
-    return can(role, 'ledger.view') && ROLE_ROUTES[ROLES.ACCOUNTANT].includes(name);
-  const list = ROLE_ROUTES[role];
+  const list = ROLE_ROUTES[state.user.role];
   return Array.isArray(list) && list.includes(name);
 }
 
@@ -167,9 +170,9 @@ async function doLogin(username, password) {
   /* archives are lazy-loaded on first manager view that needs them */
 
   state.draft = newDraft();
-  state.route = { name: homeRoute() };
-  if (user.role === ROLES.MANAGER) {
-    state.workerReport = defaultWorkerReport();
+  state.route = { name: homeRoute() };                   // manager for accountant
+  if (user.role === ROLES.MANAGER || user.role === ROLES.ACCOUNTANT) {
+    state.workerReport = defaultWorkerReport();          // shared view
   }
   if (user.role === ROLES.ACCOUNTANT) {
     const t = tehranJalali();
@@ -679,7 +682,8 @@ function viewLogin() {
 /* ================= views: manager ================= */
 function viewManagerHome() {
   const off = offlineCount();
-  return layout('منوی مدیر', `
+  const title = isAccountant() ? 'منوی حسابدار' : 'منوی مدیر';
+  return layout(title, `
     <div class="grid">
       <button class="tile" type="button" data-action="go" data-route="cars">مدیریت خودروها</button>
       <button class="tile" type="button" data-action="go" data-route="tariffs">تنظیم تعرفه‌ها</button>
@@ -689,6 +693,9 @@ function viewManagerHome() {
       <button class="tile" type="button" data-action="go" data-route="worker-report">گزارش کارگران</button>
       <button class="tile" type="button" data-action="go" data-route="offline">آفلاین${off ? ` (${fmt(off)})` : ''}</button>
       <button class="tile" type="button" data-action="new-invoice">ثبت فاکتور</button>
+      ${isAccountant()
+        ? `<button class="tile" type="button" data-action="go" data-route="accountant">دفتر کارگران (حسابداری)</button>`
+        : ''}
     </div>`);
 }
 
@@ -946,7 +953,7 @@ function viewInvoices() {
       '<div class="card empty"><span class="spinner"></span>در حال بارگذاری آرشیو…</div>',
       homeRoute());
   }
-  const manager = isManager();
+  const manager = isManager() || isAccountant();     // ← change
   const filter = manager ? (state.filter || 'all') : STATUS.DRAFT;
   const all = state.invoiceService ? state.invoiceService.allInvoices() : [];
   const visible = manager ? all : all.filter(i => i.status === STATUS.DRAFT);
@@ -1404,7 +1411,7 @@ function viewAccountantLedger() {
           </tr>
         </tfoot>
       </table>
-    </div>`);
+    </div>`, 'manager');
 }
 
 function viewWorkerLedger(workerId) {
@@ -1743,12 +1750,16 @@ function viewForRoute() {
   }
   const r = state.route;
 
+  /* Accountant: accountant views first, then fall through to manager views */
   if (isAccountant()) {
-    if (r.name === 'worker-ledger' && r.workerId) return viewWorkerLedger(r.workerId);
-    return viewAccountantLedger();
+    if (r.name === 'accountant') return viewAccountantLedger();
+    if (r.name === 'worker-ledger')
+      return r.workerId ? viewWorkerLedger(r.workerId) : viewAccountantLedger();
+    /* fall through */
   }
 
-  if (!isManager()) {
+  /* Cashier-only routing */
+  if (!isManager() && !isAccountant()) {
     if (r.name === 'invoices') return viewInvoices();
     if (r.name === 'daily') return viewDaily();
     if (r.name === 'cashier') return viewCashier();
@@ -1756,6 +1767,7 @@ function viewForRoute() {
     return viewCashierHome();
   }
 
+  /* Manager + Accountant shared views */
   switch (r.name) {
     case 'cars': return viewCars();
     case 'cartype': return viewCarType(r.typeId);
@@ -1804,11 +1816,14 @@ async function go(name, extra = {}) {
   }
 
   state.route = { name, ...extra };
+  if (name === 'accountant') state.ledgerSelectedDay = null;
   state.error = '';
 
+  const managerRoutes    = ['invoices', 'reports', 'worker-report'];
+  const accountantRoutes = ['accountant', 'worker-ledger'];
   const needsArchives = state.invoiceService && !state.invoiceService.archivesLoaded && (
-    (isManager() && ['invoices', 'reports', 'worker-report'].includes(name)) ||
-    (isAccountant() && ['accountant', 'worker-ledger'].includes(name))
+    ((isManager() || isAccountant()) && managerRoutes.includes(name)) ||
+    (isAccountant() && accountantRoutes.includes(name))
   );
 
   if (needsArchives) {
@@ -2206,8 +2221,7 @@ document.addEventListener('submit', async (e) => {
       } finally {
         state.busy = false;
       }
-      if (isAccountant()) await go('accountant');
-      else render();
+      render();          // doLogin already set state.route = homeRoute()
       return;
     }
 
