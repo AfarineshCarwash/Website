@@ -1674,12 +1674,12 @@
     {
       "id": "inv_my2ucidrynuehq",
       "idempotencyKey": "3aee72ff-f122-42a5-ae34-7eeddc9ce723",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1654,
       "createdAt": "2026-12-25T10:21:54.061Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T11:08:56.199Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -1704,7 +1704,7 @@
       "discount": 0,
       "subtotal": 800,
       "total": 800,
-      "updatedAt": "2026-12-25T10:21:54.061Z",
+      "updatedAt": "2026-12-25T11:08:56.199Z",
       "updatedBy": "11"
     },
     {
