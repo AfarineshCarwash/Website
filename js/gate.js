@@ -1,7 +1,9 @@
 /* js/gate.js — قواعد کسب‌وکار و اعتبارسنجی مشترک (مرورگر + GitHub Actions) */
 
+import { jalaaliMonthLength, toJalaali } from './jalali.js';
+
 export const SERVICE_NAMES = { wash: 'روشویی', vacuum: 'جارو', wax: 'واکس داشبورد' };
-export const ROLES = { MANAGER: 'manager', CASHIER: 'cashier' };
+export const ROLES = { MANAGER: 'manager', CASHIER: 'cashier', ACCOUNTANT: 'accountant' };
 export const STATUS = { DRAFT: 'draft', SUBMITTED: 'submitted', VOID: 'void' };
 
 export class GateError extends Error {
@@ -14,6 +16,13 @@ const PERMS = {
   'invoice.submit': [ROLES.CASHIER, ROLES.MANAGER],
   'invoice.edit':   [ROLES.MANAGER],
   'invoice.delete': [ROLES.MANAGER],
+
+  'ledger.view':     [ROLES.ACCOUNTANT],
+  'ledger.edit':     [ROLES.ACCOUNTANT],
+  'worker.wage.set': [ROLES.ACCOUNTANT],
+  'payment.add':     [ROLES.ACCOUNTANT],
+  'payment.edit':    [ROLES.ACCOUNTANT],
+  'payment.delete':  [ROLES.ACCOUNTANT],
 };
 
 export function can(role, action) {
@@ -190,4 +199,266 @@ export function deleteInvoice(data, payload = {}, actor) {
   inv.updatedAt = now;
   inv.updatedBy = actor.username;
   return { data, invoice: inv };
+}
+
+/* =====================================================================
+   ACCOUNTANT — worker ledger & payroll
+   ===================================================================== */
+
+/* Iran has no DST since 2022 → fixed +03:30, same rule as js/app.js */
+const TEHRAN_OFFSET_MS = 3.5 * 60 * 60 * 1000;
+
+/** Jalali parts of `date` as seen in Tehran (works in browser + Node). */
+export function tehranJalaliAt(date = new Date()) {
+  const d = date instanceof Date ? date : new Date(date);
+  const t = new Date(d.getTime() + TEHRAN_OFFSET_MS);
+  return toJalaali(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
+}
+
+/** `1403-05` */
+export function jalaliMonthKey(jy, jm) {
+  return `${jy}-${String(jm).padStart(2, '0')}`;
+}
+
+export function parseJalaliMonthKey(monthKey) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monthKey ?? ''));
+  if (!m) throw new GateError('month', 'ماه انتخاب‌شده معتبر نیست.');
+  const jy = Number(m[1]), jm = Number(m[2]);
+  if (!Number.isInteger(jy) || jm < 1 || jm > 12)
+    throw new GateError('month', 'ماه انتخاب‌شده معتبر نیست.');
+  return { jy, jm };
+}
+
+/** Read-only accessor — never creates a record. */
+export function getMonthRecord(data, workerId, monthKey) {
+  const wl = (data && data.workerLedger) || {};
+  const rec = wl[workerId] && wl[workerId][monthKey];
+  return rec && typeof rec === 'object' ? rec : null;
+}
+
+/**
+ * Pure month computation. No writes, no side effects.
+ * @param {object} args.worker      worker object ({ id, name, dailyWage })
+ * @param {object|null} args.monthRecord  ledger record or null
+ * @param {string} args.monthKey    '1403-05'
+ * @param {Array}  args.invoices    all invoices (current + archives)
+ * @param {object} args.today       Tehran Jalali { jy, jm, jd }
+ */
+export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, today } = {}) {
+  const { jy, jm } = parseJalaliMonthKey(monthKey);
+  const lastDay = jalaaliMonthLength(jy, jm);
+  const now = today && Number.isInteger(today.jy) ? today : tehranJalaliAt();
+
+  const isFuture = now.jy < jy || (now.jy === jy && now.jm < jm);
+  const isCurrent = now.jy === jy && now.jm === jm;
+  const isPast = now.jy > jy || (now.jy === jy && now.jm > jm);
+  const maxCountDay = isFuture ? 0 : (isPast ? lastDay : Math.min(now.jd, lastDay));
+
+  const rec = monthRecord && typeof monthRecord === 'object' ? monthRecord : null;
+  const snapshotWage =
+    rec && rec.wage != null && rec.wage !== '' && Number.isFinite(Number(rec.wage))
+      ? Number(rec.wage) : null;
+  const defaultWage = Number(worker && worker.dailyWage != null ? worker.dailyWage : 0);
+  const dailyWage = snapshotWage != null ? snapshotWage : defaultWage;
+
+  /* absences: valid only for 1..lastDay (month length changes clamp them) */
+  const absentDays = [...new Set(
+    ((rec && rec.absentDays) || [])
+      .map(Number)
+      .filter(d => Number.isInteger(d) && d >= 1 && d <= lastDay)
+  )].sort((a, b) => a - b);
+  const absentSet = new Set(absentDays);
+
+  /* days worked: only days that have already happened and are not absent */
+  let daysWorked = 0;
+  for (let d = 1; d <= maxCountDay; d++) if (!absentSet.has(d)) daysWorked++;
+
+  const monthlySalary = dailyWage * daysWorked;
+
+  const payments = ((rec && rec.payments) || [])
+    .map(p => ({
+      id: String((p && p.id) || ''),
+      day: Number(p && p.day),
+      amount: Number((p && p.amount) || 0),
+      note: String((p && p.note) || ''),
+    }))
+    .filter(p => Number.isInteger(p.day) && p.day >= 1 && p.day <= lastDay);
+
+  const paid = payments.reduce((s, p) => s + p.amount, 0);
+  const balance = monthlySalary - paid;
+
+  /* revenue: Σ submitted invoice total for this worker, in this Jalali month (Tehran) */
+  let revenue = 0, tips = 0, invoiceCount = 0;
+  const wid = worker && worker.id;
+  for (const inv of invoices || []) {
+    if (!inv || inv.status !== STATUS.SUBMITTED) continue;
+    if (!wid || inv.workerId !== wid) continue;
+    const when = inv.submittedAt || inv.createdAt;
+    if (!when) continue;
+    const j = tehranJalaliAt(when);
+    if (j.jy !== jy || j.jm !== jm) continue;
+    revenue += Number(inv.total || 0);
+    tips += Number(inv.tip || 0);
+    invoiceCount += 1;
+  }
+
+  const shopRevenue = revenue - tips;
+  const revenuePerDay = daysWorked > 0 ? shopRevenue / daysWorked : null;
+  const wageRatio = monthlySalary > 0 ? shopRevenue / monthlySalary : null;
+
+  return {
+    monthKey, jy, jm,
+    dailyWage, lastDay, maxCountDay,
+    daysWorked, absentDays, monthlySalary, paid, balance,
+    revenue, tips, shopRevenue, invoiceCount,
+    revenuePerDay, wageRatio,
+    payments,
+    isFuture, isCurrent, isPast,
+    snapshotWage,
+    hasRecord: !!rec,
+  };
+}
+
+/* ---------- ledger mutators (each enforces permissions + validation) ---------- */
+function requireWorker(data, workerId) {
+  const worker = (data.workers || []).find(w => w.id === workerId);
+  if (!worker) throw new GateError('worker', 'کارگر یافت نشد.');
+  return worker;
+}
+
+function ledgerMonthContext(monthKey) {
+  const { jy, jm } = parseJalaliMonthKey(monthKey);
+  const lastDay = jalaaliMonthLength(jy, jm);
+  const now = tehranJalaliAt();
+  const isFuture = now.jy < jy || (now.jy === jy && now.jm < jm);
+  const isCurrent = now.jy === jy && now.jm === jm;
+  const maxCountDay = isFuture ? 0 : (isCurrent ? Math.min(now.jd, lastDay) : lastDay);
+  return { jy, jm, lastDay, isFuture, isCurrent, maxCountDay };
+}
+
+/** Lazy creation of the month record; also clamps stale absences. */
+function ensureWorkerMonth(data, worker, monthKey, ctx) {
+  if (!data.workerLedger || typeof data.workerLedger !== 'object') data.workerLedger = {};
+  const wl = data.workerLedger;
+  if (!wl[worker.id] || typeof wl[worker.id] !== 'object') wl[worker.id] = {};
+  const months = wl[worker.id];
+  if (!months[monthKey] || typeof months[monthKey] !== 'object') {
+    months[monthKey] = {
+      wage: Number(worker.dailyWage || 0),
+      absentDays: [],
+      payments: [],
+    };
+  }
+  const rec = months[monthKey];
+  if (!Array.isArray(rec.absentDays)) rec.absentDays = [];
+  if (!Array.isArray(rec.payments)) rec.payments = [];
+  if (rec.wage == null || rec.wage === '') rec.wage = Number(worker.dailyWage || 0);
+
+  /* month length changes clamp invalid absentDays */
+  rec.absentDays = [...new Set(
+    rec.absentDays
+      .map(Number)
+      .filter(d => Number.isInteger(d) && d >= 1 && d <= ctx.lastDay)
+  )].sort((a, b) => a - b);
+
+  return rec;
+}
+
+function requirePaymentDay(day, ctx) {
+  const d = Number(day);
+  if (!Number.isInteger(d) || d < 1 || d > ctx.lastDay)
+    throw new GateError('day', 'روز پرداخت معتبر نیست.');
+  if (ctx.isFuture || d > ctx.maxCountDay)
+    throw new GateError('future', 'ثبت پرداخت برای روزهای آینده امکان‌پذیر نیست.');
+  return d;
+}
+
+function requireNote(note) {
+  const s = String(note ?? '').trim().slice(0, 200);
+  if (!s) throw new GateError('note', 'شرح پرداخت را وارد کنید.');
+  return s;
+}
+
+export function setWorkerWage(data, payload = {}, actor) {
+  assertCan(actor, 'worker.wage.set', 'تغییر دستمزد فقط توسط حسابدار امکان‌پذیر است.');
+  const worker = requireWorker(data, payload.workerId);
+  const wage = requireInt(payload.dailyWage, 'دستمزد روزانه');
+  const monthKey = String(payload.monthKey || '');
+  const ctx = ledgerMonthContext(monthKey);
+  if (ctx.isFuture) throw new GateError('future', 'دستمزد ماه‌های آینده قابل ویرایش نیست.');
+
+  const rec = ensureWorkerMonth(data, worker, monthKey, ctx);
+  rec.wage = wage;                 // snapshot into the viewed month
+  worker.dailyWage = wage;         // default for future months
+  return { data, workerId: worker.id, monthKey, wage };
+}
+
+export function toggleAbsence(data, payload = {}, actor) {
+  assertCan(actor, 'ledger.edit', 'ویرایش دفتر کارگر فقط توسط حسابدار امکان‌پذیر است.');
+  const worker = requireWorker(data, payload.workerId);
+  const monthKey = String(payload.monthKey || '');
+  const ctx = ledgerMonthContext(monthKey);
+  if (ctx.isFuture) throw new GateError('future', 'ماه‌های آینده قابل ویرایش نیستند.');
+
+  const day = Number(payload.day);
+  if (!Number.isInteger(day) || day < 1 || day > ctx.lastDay)
+    throw new GateError('day', 'روز انتخاب‌شده معتبر نیست.');
+  if (day > ctx.maxCountDay)
+    throw new GateError('future', 'روزهای آینده قابل ویرایش نیستند.');
+
+  const rec = ensureWorkerMonth(data, worker, monthKey, ctx);
+  const set = new Set(rec.absentDays);
+  if (set.has(day)) set.delete(day); else set.add(day);
+  rec.absentDays = [...set].sort((a, b) => a - b);
+
+  return { data, workerId: worker.id, monthKey, day, absentDays: rec.absentDays };
+}
+
+export function addPayment(data, payload = {}, actor) {
+  assertCan(actor, 'payment.add', 'ثبت پرداخت فقط توسط حسابدار امکان‌پذیر است.');
+  const worker = requireWorker(data, payload.workerId);
+  const monthKey = String(payload.monthKey || '');
+  const ctx = ledgerMonthContext(monthKey);
+  const day = requirePaymentDay(payload.day, ctx);
+  const amount = requireInt(payload.amount, 'مبلغ پرداخت');
+  const note = requireNote(payload.note);
+
+  const rec = ensureWorkerMonth(data, worker, monthKey, ctx);
+  let id = payload.id ? String(payload.id) : '';
+  if (!id || rec.payments.some(p => p.id === id))
+    id = `pay_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+  const payment = { id, day, amount, note };
+  rec.payments.push(payment);
+  return { data, workerId: worker.id, monthKey, payment };
+}
+
+export function updatePayment(data, payload = {}, actor) {
+  assertCan(actor, 'payment.edit', 'ویرایش پرداخت فقط توسط حسابدار امکان‌پذیر است.');
+  const worker = requireWorker(data, payload.workerId);
+  const monthKey = String(payload.monthKey || '');
+  const ctx = ledgerMonthContext(monthKey);
+  const rec = ensureWorkerMonth(data, worker, monthKey, ctx);
+
+  const payment = rec.payments.find(p => p.id === payload.paymentId);
+  if (!payment) throw new GateError('not_found', 'پرداخت یافت نشد.');
+
+  if (payload.amount !== undefined) payment.amount = requireInt(payload.amount, 'مبلغ پرداخت');
+  if (payload.note !== undefined) payment.note = requireNote(payload.note);
+  if (payload.day !== undefined) payment.day = requirePaymentDay(payload.day, ctx);
+
+  return { data, workerId: worker.id, monthKey, payment: { ...payment } };
+}
+
+export function deletePayment(data, payload = {}, actor) {
+  assertCan(actor, 'payment.delete', 'حذف پرداخت فقط توسط حسابدار امکان‌پذیر است.');
+  const worker = requireWorker(data, payload.workerId);
+  const monthKey = String(payload.monthKey || '');
+  const ctx = ledgerMonthContext(monthKey);
+  const rec = ensureWorkerMonth(data, worker, monthKey, ctx);
+
+  const idx = rec.payments.findIndex(p => p.id === payload.paymentId);
+  if (idx < 0) throw new GateError('not_found', 'پرداخت یافت نشد.');
+  const [removed] = rec.payments.splice(idx, 1);
+  return { data, workerId: worker.id, monthKey, payment: removed };
 }
