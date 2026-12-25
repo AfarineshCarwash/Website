@@ -8,17 +8,17 @@
     {
       "username": "999",
       "role": "manager",
-      "passHash": "83cf8b609de60036a8277bd0e96135751bbc07eb234256d4b65b893360651bf2"
+      "passHash": "6afdaf5df5b6b982601b043d3c49d6ed6d3383b41e5c99c9fb62c09ee670a1d6"
     },
     {
       "username": "11",
       "role": "cashier",
-      "passHash": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      "passHash": "5761f207fb5e05187d6a6e928cafc51189bdcb6c0c9b1a97d37eb974c5794a10"
     },
     {
       "username": "8888",
       "role": "accountant",
-      "passHash": "2926a2731f4b312c08982cacf8061eb14bf65c1a87cc5d70e864e079c6220731"
+      "passHash": "55a8cac06bd81c66be148a7fa4a0878921e31f42875f45d4db747e53395c5a33"
     }
   ],
   "carTypes": [
