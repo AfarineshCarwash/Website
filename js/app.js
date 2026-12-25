@@ -1738,7 +1738,16 @@ function viewCashier() {
 
 /* ================= router ================= */
 function viewForRoute() {
+  if (state.user && !isRouteAllowed(state.route.name)) {
+    state.route = { name: homeRoute() };
+  }
   const r = state.route;
+
+  if (isAccountant()) {
+    if (r.name === 'worker-ledger' && r.workerId) return viewWorkerLedger(r.workerId);
+    return viewAccountantLedger();
+  }
+
   if (!isManager()) {
     if (r.name === 'invoices') return viewInvoices();
     if (r.name === 'daily') return viewDaily();
@@ -1746,6 +1755,7 @@ function viewForRoute() {
     if (r.name === 'offline') return viewOffline();
     return viewCashierHome();
   }
+
   switch (r.name) {
     case 'cars': return viewCars();
     case 'cartype': return viewCarType(r.typeId);
