@@ -481,7 +481,8 @@
     },
     {
       "id": "w_2",
-      "name": "علی"
+      "name": "علی",
+      "dailyWage": 1500
     },
     {
       "id": "w_mwpc2fuqi2sj",
@@ -533,6 +534,13 @@
     "w_1": {
       "1405-10": {
         "wage": 0,
+        "absentDays": [],
+        "payments": []
+      }
+    },
+    "w_2": {
+      "1405-10": {
+        "wage": 1500,
         "absentDays": [],
         "payments": []
       }
