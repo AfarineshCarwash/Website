@@ -528,5 +528,21 @@
       "name": "دانیال"
     }
   ],
-  "invoices": []
+  "invoices": [],
+  "workerLedger": {
+    "w_1": {
+      "1405-10": {
+        "wage": 0,
+        "absentDays": [],
+        "payments": [
+          {
+            "id": "pay_my3eyvx12sdjdg",
+            "day": 1,
+            "amount": 200,
+            "note": "فلان"
+          }
+        ]
+      }
+    }
+  }
 }
