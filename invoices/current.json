@@ -620,12 +620,12 @@
     {
       "id": "inv_my2osquc024pef",
       "idempotencyKey": "4d06014c-1559-4dbf-8a97-3ebf5f609304",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1625,
       "createdAt": "2026-12-25T07:46:33.825Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T08:11:33.773Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -650,7 +650,7 @@
       "discount": 0,
       "subtotal": 850,
       "total": 850,
-      "updatedAt": "2026-12-25T07:46:33.825Z",
+      "updatedAt": "2026-12-25T08:11:33.773Z",
       "updatedBy": "11"
     },
     {
