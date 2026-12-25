@@ -536,12 +536,6 @@
         "absentDays": [],
         "payments": [
           {
-            "id": "pay_my3eyvx12sdjdg",
-            "day": 1,
-            "amount": 200,
-            "note": "فلان"
-          },
-          {
             "id": "pay_my3ez39fvdbku0",
             "day": 1,
             "amount": 20,
