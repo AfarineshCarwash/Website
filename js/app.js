@@ -6,6 +6,8 @@ import {
 } from './jalali.js';
 import {
   GateError, computeTotal, SERVICE_NAMES, STATUS, ROLES,
+  can, computeWorkerMonth, getMonthRecord, jalaliMonthKey,
+  setWorkerWage, toggleAbsence, addPayment, updatePayment, deletePayment,
 } from './gate.js';
 
 /* ================= helpers ================= */
@@ -71,12 +73,35 @@ const state = {
   busy: false, loadingArchives: false,
   error: '', toast: '',
   lastOpError: null,
-  saveOffline: false,          // ← new
+  saveOffline: false,
+  ledgerMonth: null,
+  ledgerSelectedDay: null,
 };
 
-const isManager = () => state.user && state.user.role === ROLES.MANAGER;
-const homeRoute = () => (isManager() ? 'manager' : 'cashierhome');
+const isManager    = () => state.user && state.user.role === ROLES.MANAGER;
+const isAccountant = () => state.user && state.user.role === ROLES.ACCOUNTANT;
+const homeRoute    = () => (isManager() ? 'manager' : (isAccountant() ? 'accountant' : 'cashierhome'));
+const roleLabel    = () => (isManager() ? 'مدیر' : (isAccountant() ? 'حسابدار' : 'صندوق‌دار'));
 const actor = () => ({ username: state.user.username, role: state.user.role });
+
+/* route guards — enforced on top of gate.js permissions */
+const ROLE_ROUTES = {
+  [ROLES.MANAGER]: [
+    'manager', 'cars', 'cartype', 'tariffs', 'tariff', 'workers',
+    'reports', 'invoices', 'cashier', 'worker-report', 'offline',
+  ],
+  [ROLES.ACCOUNTANT]: ['accountant', 'worker-ledger'],
+  [ROLES.CASHIER]: ['cashierhome', 'invoices', 'daily', 'cashier', 'offline'],
+};
+
+function isRouteAllowed(name) {
+  if (!state.user) return false;
+  const role = state.user.role;
+  if (role === ROLES.ACCOUNTANT)
+    return can(role, 'ledger.view') && ROLE_ROUTES[ROLES.ACCOUNTANT].includes(name);
+  const list = ROLE_ROUTES[role];
+  return Array.isArray(list) && list.includes(name);
+}
 
 function newDraft() {
   /* Feature 5: new draft defaults to offline save when there is no connection */
@@ -142,9 +167,14 @@ async function doLogin(username, password) {
   /* archives are lazy-loaded on first manager view that needs them */
 
   state.draft = newDraft();
-  state.route = { name: user.role === ROLES.MANAGER ? 'manager' : 'cashierhome' };
+  state.route = { name: homeRoute() };
   if (user.role === ROLES.MANAGER) {
     state.workerReport = defaultWorkerReport();
+  }
+  if (user.role === ROLES.ACCOUNTANT) {
+    const t = tehranJalali();
+    state.ledgerMonth = { jy: t.jy, jm: t.jm };
+    state.ledgerSelectedDay = null;
   }
   state.error = '';
   state.lastOpError = null;
@@ -200,6 +230,16 @@ async function runOp(op, commitMessage, successMessage) {
     state.busy = false;
     render();
   }
+}
+
+/* Accountant ledger writes are online-only for MVP (offline invoice queue untouched) */
+function ledgerWrite(op, successMessage) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    state.error = 'اتصال اینترنت برقرار نیست.';
+    render();
+    return Promise.resolve(null);
+  }
+  return runOp(op, successMessage);
 }
 
 /* ================= totals ================= */
@@ -608,7 +648,7 @@ function layout(title, body, back) {
   <header class="topbar">
     <span class="brand">کارواش آفرینش</span>
     <span class="spacer"></span>
-    <span class="who">${esc(state.user.username)} · ${isManager() ? 'مدیر' : 'صندوق‌دار'}</span>
+    <span class="who">${esc(state.user.username)} · ${roleLabel()}</span>
     <button class="btn ghost" type="button" data-action="logout" ${state.busy ? 'disabled' : ''}>خروج</button>
   </header>
   <div class="content">
@@ -1214,6 +1254,337 @@ function viewOffline() {
     homeRoute());
 }
 
+/* ================= views: accountant ================= */
+const WEEKDAYS_FA = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+const monthLabel = (jy, jm) => `${JALALI_MONTHS[jm - 1] || ''} ${jy}`;
+const fmtRatio = n => Number(n).toLocaleString('fa-IR', { maximumFractionDigits: 2 });
+
+function currentLedgerMonth() {
+  if (!state.ledgerMonth) {
+    const t = tehranJalali();
+    state.ledgerMonth = { jy: t.jy, jm: t.jm };
+  }
+  return state.ledgerMonth;
+}
+
+function makeLedgerMonthPicker(val, disabled = false) {
+  const d = disabled ? 'disabled' : '';
+  const cy = tehranJalali().jy;
+  let years = '';
+  for (let y = cy - 3; y <= cy + 1; y++)
+    years += `<option value="${y}" ${val.jy === y ? 'selected' : ''}>${y}</option>`;
+  const months = JALALI_MONTHS.map((name, i) =>
+    `<option value="${i + 1}" ${val.jm === i + 1 ? 'selected' : ''}>${name}</option>`).join('');
+  return `<div class="jalali-picker">
+    <select data-ledger-month="jm" ${d}>${months}</select>
+    <select data-ledger-month="jy" ${d}>${years}</select>
+  </div>`;
+}
+
+function ratioCell(ratio) {
+  if (ratio == null || !Number.isFinite(ratio)) return '<span class="muted">—</span>';
+  const cls = ratio < 1 ? 'low' : (ratio >= 2 ? 'high' : 'mid');
+  return `<span class="ratio-badge ${cls}">${fmtRatio(ratio)}</span>`;
+}
+
+function ledgerRows(monthKey, invoices, today) {
+  const data = state.data || {};
+  const workers = data.workers || [];
+  const known = new Set(workers.map(w => w.id));
+  const orphanIds = Object.keys(data.workerLedger || {}).filter(id => !known.has(id));
+
+  const entries = [
+    ...workers.map(w => ({ worker: w, deleted: false })),
+    ...orphanIds.map(id => ({
+      worker: { id, name: 'کارگر حذف‌شده', dailyWage: 0 },
+      deleted: true,
+    })),
+  ];
+
+  return entries.map(({ worker, deleted }) => {
+    const rec = getMonthRecord(data, worker.id, monthKey);
+    const m = computeWorkerMonth({ worker, monthRecord: rec, monthKey, invoices, today });
+    return { worker, deleted, m };
+  });
+}
+
+function viewAccountantLedger() {
+  if (state.loadingArchives) {
+    return layout('دفتر کارگران',
+      '<div class="card empty"><span class="spinner"></span>در حال بارگذاری آرشیو…</div>');
+  }
+
+  const month = currentLedgerMonth();
+  const monthKey = jalaliMonthKey(month.jy, month.jm);
+  const today = tehranJalali();
+  const invoices = state.invoiceService ? state.invoiceService.allInvoices() : [];
+  const rows = ledgerRows(monthKey, invoices, today);
+  const busy = state.busy ? 'disabled' : '';
+
+  const toolbar = `
+    <div class="toolbar">
+      <span class="muted">ماه:</span>
+      ${makeLedgerMonthPicker(month, !!busy)}
+      <span class="grow"></span>
+      <span class="muted">${monthLabel(month.jy, month.jm)}</span>
+      <button class="btn" type="button" data-action="refresh" ${busy}>به‌روزرسانی</button>
+    </div>`;
+
+  if (!rows.length) {
+    return layout('دفتر کارگران', `${toolbar}<div class="card empty">کارگری ثبت نشده است.</div>`);
+  }
+
+  const bodyRows = rows.map(({ worker, deleted, m }) => `
+    <tr>
+      <td>
+        ${deleted
+          ? `<span class="muted">${esc(worker.name)}</span>`
+          : `<button class="link" type="button" data-action="open-worker-ledger" data-id="${esc(worker.id)}">${esc(worker.name)}</button>`}
+      </td>
+      <td>${fmt(m.dailyWage)}</td>
+      <td>${fmt(m.daysWorked)}${m.absentDays.length ? ` <span class="muted">(${fmt(m.absentDays.length)} غیبت)</span>` : ''}</td>
+      <td>${fmt(m.monthlySalary)}</td>
+      <td>${fmt(m.paid)}</td>
+      <td>${m.balance < 0 ? `<strong class="neg">${fmt(m.balance)}</strong>` : fmt(m.balance)}</td>
+      <td>${fmt(m.revenue)}</td>
+      <td>${fmt(m.tips)}</td>
+      <td>${fmt(m.invoiceCount)}</td>
+      <td>${m.revenuePerDay == null ? '<span class="muted">—</span>' : fmtRatio(m.revenuePerDay)}</td>
+      <td>${ratioCell(m.wageRatio)}</td>
+    </tr>`).join('');
+
+  const totals = rows.reduce((acc, { m }) => {
+    acc.daysWorked += m.daysWorked;
+    acc.monthlySalary += m.monthlySalary;
+    acc.paid += m.paid;
+    acc.balance += m.balance;
+    acc.revenue += m.revenue;
+    acc.tips += m.tips;
+    acc.invoiceCount += m.invoiceCount;
+    acc.shopRevenue += m.shopRevenue;
+    return acc;
+  }, {
+    daysWorked: 0, monthlySalary: 0, paid: 0, balance: 0,
+    revenue: 0, tips: 0, invoiceCount: 0, shopRevenue: 0,
+  });
+
+  return layout('دفتر کارگران', `
+    ${toolbar}
+    <div class="table-wrap">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>نام کارگر</th>
+            <th>دستمزد روزانه</th>
+            <th>روزهای کار</th>
+            <th>دستمزد ماه</th>
+            <th>پرداختی</th>
+            <th>مانده</th>
+            <th>درآمد کارگر</th>
+            <th>جمع انعام</th>
+            <th>تعداد فاکتور</th>
+            <th>درآمد روزانه</th>
+            <th>نسبت درآمد/دستمزد</th>
+          </tr>
+        </thead>
+        <tbody>${bodyRows}</tbody>
+        <tfoot>
+          <tr>
+            <td>جمع کل</td>
+            <td>—</td>
+            <td>${fmt(totals.daysWorked)}</td>
+            <td>${fmt(totals.monthlySalary)}</td>
+            <td>${fmt(totals.paid)}</td>
+            <td class="${totals.balance < 0 ? 'neg' : ''}">${fmt(totals.balance)}</td>
+            <td>${fmt(totals.revenue)}</td>
+            <td>${fmt(totals.tips)}</td>
+            <td>${fmt(totals.invoiceCount)}</td>
+            <td>—</td>
+            <td>${ratioCell(totals.monthlySalary > 0 ? totals.shopRevenue / totals.monthlySalary : null)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>`);
+}
+
+function viewWorkerLedger(workerId) {
+  if (state.loadingArchives) {
+    return layout('دفتر کارگر',
+      '<div class="card empty"><span class="spinner"></span>در حال بارگذاری آرشیو…</div>',
+      'accountant');
+  }
+
+  const data = state.data || {};
+  const workers = data.workers || [];
+  const worker = workers.find(w => w.id === workerId) || null;
+  const ledger = (data.workerLedger || {})[workerId] || {};
+  const deleted = !worker;
+
+  if (deleted && !Object.keys(ledger).length) {
+    return layout('دفتر کارگر', '<div class="card empty">کارگر یافت نشد.</div>', 'accountant');
+  }
+
+  const month = currentLedgerMonth();
+  const monthKey = jalaliMonthKey(month.jy, month.jm);
+  const today = tehranJalali();
+  const invoices = state.invoiceService ? state.invoiceService.allInvoices() : [];
+  const rec = ledger[monthKey] || null;
+
+  const w = worker || { id: workerId, name: 'کارگر حذف‌شده', dailyWage: 0 };
+  const m = computeWorkerMonth({ worker: w, monthRecord: rec, monthKey, invoices, today });
+
+  const busy = state.busy ? 'disabled' : '';
+  const canEdit = !deleted;
+  const displayName = deleted ? 'کارگر حذف‌شده' : worker.name;
+
+  /* ---- wage form ---- */
+  const snapshotDiffers = rec && rec.wage != null && Number(rec.wage) !== Number(worker?.dailyWage || 0);
+
+  const wageForm = canEdit ? `
+    <form class="card" data-form="set-wage">
+      <label class="field">دستمزد روزانه (تومان)
+        <input type="number" min="0" step="1" name="dailyWage"
+               value="${Number(worker.dailyWage || 0)}" ${busy}>
+      </label>
+      ${snapshotDiffers
+        ? `<p class="muted">دستمزد ثبت‌شده برای این ماه (${fmt(rec.wage)}) با دستمزد روزانه فعلی کارگر (${fmt(worker.dailyWage)}) متفاوت است. تغییر دستمزد، مقدار این ماه را نیز به‌روزرسانی می‌کند.</p>`
+        : `<p class="muted">تغییر دستمزد روزانه، مقدار این ماه را نیز به‌روزرسانی می‌کند.</p>`}
+      <button class="btn primary block" type="submit" ${busy}>ذخیره دستمزد</button>
+    </form>` : `<div class="banner">این کارگر حذف شده است؛ اطلاعات فقط برای مشاهده نمایش داده می‌شود.</div>`;
+
+  /* ---- calendar ---- */
+  const gFirst = toGregorian(m.jy, m.jm, 1);
+  const firstDow = new Date(Date.UTC(gFirst.gy, gFirst.gm - 1, gFirst.gd)).getUTCDay();
+  const offset = (firstDow + 1) % 7;   // Saturday = 0
+
+  const payByDay = new Map();
+  for (const p of m.payments)
+    payByDay.set(p.day, (payByDay.get(p.day) || 0) + p.amount);
+
+  const absentSet = new Set(m.absentDays);
+  let cells = '';
+  for (let k = 0; k < offset; k++) cells += '<span class="cal-cell cal-empty" aria-hidden="true"></span>';
+
+  for (let day = 1; day <= m.lastDay; day++) {
+    const future = day > m.maxCountDay;
+    const absent = absentSet.has(day);
+    const selected = state.ledgerSelectedDay === day;
+    const pay = payByDay.get(day) || 0;
+    const cls = [
+      'cal-cell',
+      future ? 'future' : (absent ? 'absent' : 'present'),
+      selected ? 'selected' : '',
+    ].join(' ');
+    const badge = pay > 0 ? `<span class="pay-badge">${fmt(pay)}</span>` : '';
+
+    if (future) {
+      cells += `<span class="${cls}" aria-disabled="true">
+        <span class="cal-day">${fmt(day)}</span>${badge}</span>`;
+    } else {
+      cells += `<button type="button" class="${cls}"
+        data-action="select-ledger-day" data-day="${day}"
+        aria-pressed="${selected}">
+        <span class="cal-day">${fmt(day)}</span>${badge}</button>`;
+    }
+  }
+
+  /* ---- day panel ---- */
+  const sel = state.ledgerSelectedDay;
+  let dayPanel = '';
+  if (sel && sel >= 1 && sel <= m.maxCountDay) {
+    const dayPayments = m.payments.filter(p => p.day === sel);
+    const daySum = dayPayments.reduce((s, p) => s + p.amount, 0);
+    const isAbsent = absentSet.has(sel);
+
+    const payRows = dayPayments.length ? dayPayments.map(p => `
+      <li class="payment-row">
+        <form class="inline" data-form="update-payment" data-id="${esc(p.id)}">
+          <input type="number" name="amount" min="0" step="1" value="${p.amount}"
+                 aria-label="مبلغ" ${canEdit && !busy ? '' : 'disabled'}>
+          <input name="note" value="${esc(p.note)}" required placeholder="شرح"
+                 aria-label="شرح" ${canEdit && !busy ? '' : 'disabled'}>
+          ${canEdit ? `<button class="btn" type="submit" ${busy}>ذخیره</button>` : ''}
+        </form>
+        ${canEdit ? `<button class="btn danger" type="button" data-action="delete-payment"
+              data-id="${esc(p.id)}" ${busy}>حذف</button>` : ''}
+      </li>`).join('')
+      : '<li class="empty">پرداختی برای این روز ثبت نشده است.</li>';
+
+    dayPanel = `
+      <div class="day-panel">
+        <h3>روز ${fmt(sel)}
+          ${isAbsent
+            ? '<span class="badge void">غایب</span>'
+            : '<span class="badge submitted">حاضر</span>'}
+        </h3>
+        ${canEdit ? `<button class="btn" type="button" data-action="toggle-absence"
+              data-day="${sel}" ${busy}>${isAbsent ? 'ثبت حضور' : 'ثبت غیبت'}</button>` : ''}
+
+        <ul class="list" style="margin-top: var(--space-3)">${payRows}</ul>
+
+        ${canEdit ? `
+        <form class="inline" data-form="add-payment" data-day="${sel}">
+          <input type="number" name="amount" min="0" step="1"
+                 placeholder="مبلغ (تومان)" required ${busy}>
+          <input name="note" placeholder="شرح (الزامی)" required ${busy}>
+          <button class="btn primary" type="submit" ${busy}>افزودن پرداخت</button>
+        </form>` : ''}
+
+        <div class="payment-sum">جمع پرداختی این روز: <strong>${fmt(daySum)}</strong> تومان</div>
+      </div>`;
+  } else {
+    dayPanel = '<p class="muted">برای مشاهده جزئیات روز، یک روز را انتخاب کنید.</p>';
+  }
+
+  /* ---- month summary ---- */
+  const ratioWarn = (m.wageRatio != null && m.wageRatio < 1)
+    ? `<div class="alert error">نسبت درآمد به دستمزد کمتر از ۱ است؛ این ماه برای کارواش زیان‌ده است.</div>`
+    : (m.wageRatio != null && m.wageRatio >= 2
+        ? `<div class="banner">نسبت درآمد به دستمزد ۲ یا بیشتر است؛ عملکرد خوب است.</div>`
+        : '');
+
+  const summary = `
+    <div class="card">
+      <h3>خلاصه ماه ${monthLabel(m.jy, m.jm)}</h3>
+      <div class="stats">
+        <div class="stat"><span class="num">${fmt(m.dailyWage)}</span><span>دستمزد روزانه</span></div>
+        <div class="stat"><span class="num">${fmt(m.daysWorked)}</span><span>روزهای کار</span></div>
+        <div class="stat"><span class="num">${fmt(m.absentDays.length)}</span><span>روزهای غیبت</span></div>
+        <div class="stat"><span class="num">${fmt(m.monthlySalary)}</span><span>دستمزد ماه</span></div>
+        <div class="stat"><span class="num">${fmt(m.paid)}</span><span>پرداختی</span></div>
+        <div class="stat"><span class="num ${m.balance < 0 ? 'neg' : ''}">${fmt(m.balance)}</span><span>مانده</span></div>
+        <div class="stat"><span class="num">${fmt(m.revenue)}</span><span>درآمد کارگر</span></div>
+        <div class="stat"><span class="num">${fmt(m.tips)}</span><span>جمع انعام</span></div>
+        <div class="stat"><span class="num">${fmt(m.invoiceCount)}</span><span>تعداد فاکتور</span></div>
+        <div class="stat"><span class="num">${m.revenuePerDay == null ? '—' : fmtRatio(m.revenuePerDay)}</span><span>درآمد روزانه</span></div>
+        <div class="stat"><span class="num">${ratioCell(m.wageRatio)}</span><span>نسبت درآمد/دستمزد</span></div>
+      </div>
+      ${ratioWarn}
+    </div>`;
+
+  return layout(displayName, `
+    <div class="toolbar">
+      <span class="muted">ماه:</span>
+      ${makeLedgerMonthPicker(month, !!busy)}
+      <span class="grow"></span>
+      <span class="muted">${monthLabel(month.jy, month.jm)}</span>
+      <button class="btn" type="button" data-action="refresh" ${busy}>به‌روزرسانی</button>
+    </div>
+
+    ${wageForm}
+
+    <div class="card">
+      <h3>تقویم ماه</h3>
+      <div class="calendar">
+        ${WEEKDAYS_FA.map(wd => `<span class="cal-head">${wd}</span>`).join('')}
+        ${cells}
+      </div>
+      ${dayPanel}
+    </div>
+
+    ${summary}`, 'accountant');
+}
+
 /* ================= views: cashier ================= */
 function viewCashierHome() {
   const drafts = state.invoiceService
@@ -1415,12 +1786,21 @@ function render() {
 }
 
 async function go(name, extra = {}) {
+  if (state.user && !isRouteAllowed(name)) {
+    state.error = 'شما اجازه دسترسی به این بخش را ندارید.';
+    state.route = { name: homeRoute() };
+    render();
+    return;
+  }
+
   state.route = { name, ...extra };
   state.error = '';
-  const needsArchives = ['invoices', 'reports', 'worker-report'].includes(name)
-    && isManager()
-    && state.invoiceService
-    && !state.invoiceService.archivesLoaded;
+
+  const needsArchives = state.invoiceService && !state.invoiceService.archivesLoaded && (
+    (isManager() && ['invoices', 'reports', 'worker-report'].includes(name)) ||
+    (isAccountant() && ['accountant', 'worker-ledger'].includes(name))
+  );
+
   if (needsArchives) {
     state.loadingArchives = true;
     render();
@@ -1428,6 +1808,7 @@ async function go(name, extra = {}) {
     catch (e) { console.warn('Archive load failed:', e); }
     finally { state.loadingArchives = false; }
   }
+
   render();
 
   if (name === 'worker-report' && state.workerReport
@@ -1456,6 +1837,8 @@ document.addEventListener('click', async (e) => {
       state.user = state.store = state.data = state.draft = state.report = null;
       state.invoiceService = null;
       state.workerReport = null;
+      state.ledgerMonth = null;
+      state.ledgerSelectedDay = null;
       state.error = state.toast = ''; state.filter = 'all'; state.busy = false;
       state.lastOpError = null;
       state.saveOffline = false;            // ← new
@@ -1590,7 +1973,7 @@ document.addEventListener('click', async (e) => {
         const { data } = await state.store.read();
         if (data) state.data = data;
         await state.invoiceService.loadCurrent();
-        if (isManager() && state.invoiceService.archivesLoaded) {
+        if ((isManager() || isAccountant()) && state.invoiceService.archivesLoaded) {
           state.invoiceService.resetArchives();
           await state.invoiceService.ensureArchives();
         }
@@ -1670,6 +2053,44 @@ document.addEventListener('click', async (e) => {
       state.draft.extras.splice(Number(el.dataset.i), 1);
       render();
       break;
+
+    case 'open-worker-ledger':
+      state.ledgerSelectedDay = null;
+      go('worker-ledger', { workerId: id });
+      break;
+
+    case 'select-ledger-day': {
+      const day = Number(el.dataset.day);
+      state.ledgerSelectedDay = state.ledgerSelectedDay === day ? null : day;
+      render();
+      break;
+    }
+
+    case 'toggle-absence': {
+      const workerId = state.route.workerId;
+      const month = currentLedgerMonth();
+      const monthKey = jalaliMonthKey(month.jy, month.jm);
+      const day = Number(el.dataset.day);
+      await ledgerWrite(
+        d => toggleAbsence(d, { workerId, monthKey, day }, actor()),
+        'وضعیت حضور ثبت شد.'
+      );
+      render();
+      break;
+    }
+
+    case 'delete-payment': {
+      const workerId = state.route.workerId;
+      const month = currentLedgerMonth();
+      const monthKey = jalaliMonthKey(month.jy, month.jm);
+      if (!confirm('این پرداخت حذف شود؟')) break;
+      await ledgerWrite(
+        d => deletePayment(d, { workerId, monthKey, paymentId: id }, actor()),
+        'پرداخت حذف شد.'
+      );
+      render();
+      break;
+    }
   }
 });
 
@@ -1693,6 +2114,16 @@ document.addEventListener('change', (e) => {
   /* Feature 5: manual offline toggle */
   if (t.dataset.saveOffline !== undefined) {
     state.saveOffline = !!t.checked;
+    render();
+    return;
+  }
+
+  /* Accountant ledger — month/year picker */
+  if (t.dataset.ledgerMonth) {
+    const month = currentLedgerMonth();
+    month[t.dataset.ledgerMonth] = Number(t.value);
+    state.ledgerSelectedDay = null;
+    state.error = '';
     render();
     return;
   }
@@ -1763,8 +2194,10 @@ document.addEventListener('submit', async (e) => {
       try {
         await doLogin(fd.get('username'), fd.get('password'));
       } finally {
-        state.busy = false; render();
+        state.busy = false;
       }
+      if (isAccountant()) await go('accountant');
+      else render();
       return;
     }
 
@@ -1955,6 +2388,48 @@ document.addEventListener('submit', async (e) => {
           go('offline');
         }
       }
+      return;
+    }
+    /* ---- accountant ledger forms ---- */
+    if (kind === 'set-wage') {
+      const workerId = state.route.workerId;
+      const month = currentLedgerMonth();
+      const monthKey = jalaliMonthKey(month.jy, month.jm);
+      const dailyWage = Number(fd.get('dailyWage') || 0);
+      await ledgerWrite(
+        d => setWorkerWage(d, { workerId, monthKey, dailyWage }, actor()),
+        'دستمزد روزانه ذخیره شد.'
+      );
+      render();
+      return;
+    }
+
+    if (kind === 'add-payment') {
+      const workerId = state.route.workerId;
+      const month = currentLedgerMonth();
+      const monthKey = jalaliMonthKey(month.jy, month.jm);
+      const day = Number(form.dataset.day);
+      const amount = Number(fd.get('amount') || 0);
+      const note = String(fd.get('note') || '');
+      await ledgerWrite(
+        d => addPayment(d, { workerId, monthKey, day, amount, note }, actor()),
+        'پرداخت ثبت شد.'
+      );
+      render();
+      return;
+    }
+
+    if (kind === 'update-payment') {
+      const workerId = state.route.workerId;
+      const month = currentLedgerMonth();
+      const monthKey = jalaliMonthKey(month.jy, month.jm);
+      const amount = Number(fd.get('amount') || 0);
+      const note = String(fd.get('note') || '');
+      await ledgerWrite(
+        d => updatePayment(d, { workerId, monthKey, paymentId: id, amount, note }, actor()),
+        'پرداخت به‌روزرسانی شد.'
+      );
+      render();
       return;
     }
   } catch (err) {
