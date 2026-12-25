@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Icon Generator — کارواش آفرینش</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #0f172a; }
+    h1 { font-size: 1.4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; text-align: center; }
+    .card img { width: 100%; max-width: 180px; height: auto; background: #f5f5f5; border-radius: 8px; display: block; margin: .5rem auto; }
+    .card .meta { font-size: .8rem; color: #475569; margin-bottom: .5rem; }
+    .card button { margin-top: .5rem; padding: .5rem 1rem; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    .card button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h1>Icon Generator</h1>
+  <p>Open this file in a browser. Click each button to download the PNG. Put all files into the <code>icons/</code> folder next to <code>index.html</code>.</p>
+  <div id="grid" class="grid"></div>
+
+  <script>
+    const SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#2563eb"/>
+      <path d="M256 128c-58 72-112 128-112 184a112 112 0 0 0 224 0c0-56-54-112-112-184z" fill="#ffffff"/>
+      <path d="M190 344Q212 328 234 344T278 344T322 344" stroke="#2563eb" stroke-width="18" stroke-linecap="round" fill="none"/>
+    </svg>`;
+
+    // Square corners + solid background — iOS applies its own rounding and dislikes transparency.
+    const SVG_APPLE = SVG.replace('rx="112"', 'rx="0"');
+
+    const TARGETS = [
+      { name: 'favicon-16.png',          size: 16,  svg: SVG,       note: 'browser tab (small)' },
+      { name: 'favicon-32.png',          size: 32,  svg: SVG,       note: 'browser tab' },
+      { name: 'apple-touch-icon.png',    size: 180, svg: SVG_APPLE, note: 'iOS home screen' },
+      { name: 'icon-192.png',            size: 192, svg: SVG,       note: 'Android / manifest' },
+      { name: 'icon-512.png',            size: 512, svg: SVG,       note: 'Android / manifest / splash' },
+      { name: 'icon-maskable-192.png',   size: 192, svg: SVG,       note: 'Android maskable' },
+      { name: 'icon-maskable-512.png',   size: 512, svg: SVG,       note: 'Android maskable' },
+    ];
+
+    function render(svgStr, size) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml' }));
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = c.height = size;
+          const ctx = c.getContext('2d');
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          c.toBlob(b => resolve(b), 'image/png');
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    const grid = document.getElementById('grid');
+    (async () => {
+      for (const t of TARGETS) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="meta">${t.name} · ${t.size}×${t.size} · ${t.note}</div>
+          <img alt="${t.name}">
+          <button type="button">Download PNG</button>`;
+        grid.appendChild(card);
+
+        const blob = await render(t.svg, t.size);
+        const url = URL.createObjectURL(blob);
+        card.querySelector('img').src = url;
+        card.querySelector('button').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.href = url; a.download = t.name; a.click();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
