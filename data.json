@@ -486,7 +486,8 @@
     },
     {
       "id": "w_mwpc2fuqi2sj",
-      "name": "جمشید"
+      "name": "جمشید",
+      "dailyWage": 1000
     },
     {
       "id": "w_mwpd1exs7fk5",
@@ -541,6 +542,13 @@
     "w_2": {
       "1405-10": {
         "wage": 1500,
+        "absentDays": [],
+        "payments": []
+      }
+    },
+    "w_mwpc2fuqi2sj": {
+      "1405-10": {
+        "wage": 1000,
         "absentDays": [],
         "payments": []
       }
