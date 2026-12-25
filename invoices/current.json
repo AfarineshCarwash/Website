@@ -1922,6 +1922,42 @@
       "total": 800,
       "updatedAt": "2026-12-25T11:04:16.019Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my2vvhqo9h0gkc",
+      "idempotencyKey": "dbd871d0-ebdb-4d82-a4f3-ac850cb28a72",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-25T11:04:39.312Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdvrgdols1",
+      "carName": "ام جی",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-25T11:04:39.312Z",
+      "updatedBy": "11"
     }
   ]
 }
