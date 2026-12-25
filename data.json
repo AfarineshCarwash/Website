@@ -549,7 +549,9 @@
     "w_mwpc2fuqi2sj": {
       "1405-10": {
         "wage": 1000,
-        "absentDays": [],
+        "absentDays": [
+          1
+        ],
         "payments": []
       }
     }
