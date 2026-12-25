@@ -1571,12 +1571,12 @@
     {
       "id": "inv_my2tbnivnpygy4",
       "idempotencyKey": "f97e123d-9334-41a1-b981-ba05ffb04ede",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1666,
       "createdAt": "2026-12-25T09:53:14.455Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T12:13:14.456Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -1601,7 +1601,7 @@
       "discount": 0,
       "subtotal": 1100,
       "total": 1100,
-      "updatedAt": "2026-12-25T09:53:14.455Z",
+      "updatedAt": "2026-12-25T12:13:14.456Z",
       "updatedBy": "11"
     },
     {
