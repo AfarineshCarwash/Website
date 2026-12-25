@@ -2472,6 +2472,42 @@
       "total": 470,
       "updatedAt": "2026-12-25T12:32:02.079Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my2z5eo5f6bdzw",
+      "idempotencyKey": "5055c9e6-1000-404b-8ced-3ee6cbb1bc5c",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-25T12:36:20.738Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mx8qzzbqdd6o",
+      "carName": "MVM 315",
+      "workerId": "w_mwpd3p7l4dge",
+      "workerName": "حسین",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-25T12:36:20.738Z",
+      "updatedBy": "11"
     }
   ]
 }
