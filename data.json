@@ -573,7 +573,8 @@
         "wage": 0,
         "absentDays": [
           1,
-          2
+          2,
+          3
         ],
         "payments": []
       }
