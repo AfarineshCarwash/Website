@@ -12,10 +12,10 @@ export class GateError extends Error {
 
 /* ---------- permissions matrix (the single source of truth) ---------- */
 const PERMS = {
-  'invoice.save':   [ROLES.CASHIER, ROLES.MANAGER],
-  'invoice.submit': [ROLES.CASHIER, ROLES.MANAGER],
-  'invoice.edit':   [ROLES.MANAGER],
-  'invoice.delete': [ROLES.MANAGER],
+  'invoice.save':   [ROLES.CASHIER, ROLES.MANAGER, ROLES.ACCOUNTANT],
+  'invoice.submit': [ROLES.CASHIER, ROLES.MANAGER, ROLES.ACCOUNTANT],
+  'invoice.edit':   [ROLES.MANAGER, ROLES.ACCOUNTANT],
+  'invoice.delete': [ROLES.MANAGER, ROLES.ACCOUNTANT],
 
   'ledger.view':     [ROLES.ACCOUNTANT],
   'ledger.edit':     [ROLES.ACCOUNTANT],
