@@ -567,6 +567,15 @@
           }
         ]
       }
+    },
+    "w_mxyajx690krf": {
+      "1405-10": {
+        "wage": 0,
+        "absentDays": [
+          1
+        ],
+        "payments": []
+      }
     }
   }
 }
