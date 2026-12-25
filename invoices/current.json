@@ -2733,12 +2733,12 @@
     {
       "id": "inv_my30jhkmif2sie",
       "idempotencyKey": "01c4d60c-635f-40a9-ba27-b41b32546ea2",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1691,
       "createdAt": "2026-12-25T13:15:17.302Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T14:38:53.215Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -2751,7 +2751,7 @@
       "services": {
         "wash": true,
         "vacuum": true,
-        "wax": false
+        "wax": true
       },
       "prices": {
         "wash": 600,
@@ -2759,11 +2759,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 250,
       "discount": 0,
-      "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2026-12-25T13:15:17.302Z",
+      "subtotal": 1250,
+      "total": 1500,
+      "updatedAt": "2026-12-25T14:38:53.215Z",
       "updatedBy": "11"
     },
     {
