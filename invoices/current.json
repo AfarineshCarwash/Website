@@ -2201,8 +2201,8 @@
       "carTypeName": "تیپ 2",
       "carId": "car_mwpa7v7ekvka",
       "carName": "پژو 206",
-      "workerId": "w_mxyajx690krf",
-      "workerName": "دانیال",
+      "workerId": "w_mwpd3jcgubkb",
+      "workerName": "نائب",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -2218,7 +2218,7 @@
       "discount": 0,
       "subtotal": 650,
       "total": 650,
-      "updatedAt": "2026-12-25T11:43:20.482Z",
+      "updatedAt": "2026-12-25T11:46:36.452Z",
       "updatedBy": "11"
     }
   ]
