@@ -1422,12 +1422,12 @@
     {
       "id": "inv_my2sivuijinmlv",
       "idempotencyKey": "a35d1220-d157-4159-811a-9255930e8659",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1643,
       "createdAt": "2026-12-25T09:30:52.216Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-25T09:57:26.362Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -1439,7 +1439,7 @@
       "workerName": "محمد",
       "services": {
         "wash": true,
-        "vacuum": false,
+        "vacuum": true,
         "wax": false
       },
       "prices": {
@@ -1448,11 +1448,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 150,
       "discount": 0,
-      "subtotal": 470,
-      "total": 470,
-      "updatedAt": "2026-12-25T09:30:52.216Z",
+      "subtotal": 650,
+      "total": 800,
+      "updatedAt": "2026-12-25T09:57:26.362Z",
       "updatedBy": "11"
     },
     {
