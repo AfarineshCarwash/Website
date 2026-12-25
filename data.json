@@ -527,7 +527,8 @@
     },
     {
       "id": "w_mxyajx690krf",
-      "name": "دانیال"
+      "name": "دانیال",
+      "dailyWage": 700
     }
   ],
   "invoices": [],
@@ -570,7 +571,7 @@
     },
     "w_mxyajx690krf": {
       "1405-10": {
-        "wage": 0,
+        "wage": 700,
         "absentDays": [
           1,
           2,
