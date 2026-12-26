@@ -1,0 +1,585 @@
+{
+  "meta": {
+    "version": 1,
+    "lastInvoiceNumber": 1747,
+    "currency": "IRT"
+  },
+  "users": [
+    {
+      "username": "999",
+      "role": "manager",
+      "passHash": "6afdaf5df5b6b982601b043d3c49d6ed6d3383b41e5c99c9fb62c09ee670a1d6"
+    },
+    {
+      "username": "11",
+      "role": "cashier",
+      "passHash": "5761f207fb5e05187d6a6e928cafc51189bdcb6c0c9b1a97d37eb974c5794a10"
+    },
+    {
+      "username": "8888",
+      "role": "accountant",
+      "passHash": "55a8cac06bd81c66be148a7fa4a0878921e31f42875f45d4db747e53395c5a33"
+    }
+  ],
+  "carTypes": [
+    {
+      "id": "ct_mwpa41tm32s2",
+      "name": "تیپ 1",
+      "prices": {
+        "wash": 450,
+        "vacuum": 150,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwpa74iy78eq",
+          "name": "پراید"
+        },
+        {
+          "id": "car_mwpdn22pv95p",
+          "name": "ماتیز"
+        }
+      ]
+    },
+    {
+      "id": "ct_mwpa4cpot6y6",
+      "name": "تیپ 2",
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwpa7v7ekvka",
+          "name": "پژو 206"
+        },
+        {
+          "id": "car_mwpdnmpz783o",
+          "name": "پژو 207"
+        },
+        {
+          "id": "car_mwpa84vn1ns4",
+          "name": "سمند"
+        },
+        {
+          "id": "car_mwpa7znn546j",
+          "name": "رانا"
+        },
+        {
+          "id": "car_mwpdo42ypj2k",
+          "name": "پژو 405"
+        },
+        {
+          "id": "car_mwpdohqzpwoz",
+          "name": "ال 90"
+        },
+        {
+          "id": "car_mwpdoyi6llt3",
+          "name": "پارس"
+        },
+        {
+          "id": "car_mwpdp87xuvj5",
+          "name": "کوییک"
+        },
+        {
+          "id": "car_mwpdpdzlca7l",
+          "name": "تیبا"
+        },
+        {
+          "id": "car_mwpdpinekymq",
+          "name": "ساینا"
+        },
+        {
+          "id": "car_mwpdpn2m69rg",
+          "name": "اطلس"
+        },
+        {
+          "id": "car_mwpecdma91e9",
+          "name": "ریو"
+        },
+        {
+          "id": "car_mwq7mwqe8jij",
+          "name": "وانت پراید"
+        },
+        {
+          "id": "car_mwq7nkfhf0sb",
+          "name": "پیکان وانت"
+        },
+        {
+          "id": "car_mwq7ntnh36f4",
+          "name": "پیکان"
+        }
+      ]
+    },
+    {
+      "id": "ct_mwpa4gbemyqr",
+      "name": "تیپ 3",
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwpa8rt5imi0",
+          "name": "دنا"
+        },
+        {
+          "id": "car_mwpdr1yj4a8q",
+          "name": "تارا"
+        },
+        {
+          "id": "car_mwpdr6y6gscf",
+          "name": "شاهین"
+        },
+        {
+          "id": "car_mwq7oc3ift1y",
+          "name": "وانت آریسان"
+        },
+        {
+          "id": "car_mx1i413v01oc",
+          "name": "مزدا ۲"
+        },
+        {
+          "id": "car_mxgaeepif6lg",
+          "name": "وانت مزدا"
+        }
+      ]
+    },
+    {
+      "id": "ct_mwpcz6kwv3iu",
+      "name": "تیپ 3 پلاس",
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwpdrlbdhsjh",
+          "name": "زانتیا"
+        },
+        {
+          "id": "car_mwpdrtuj578k",
+          "name": "ماکسیما"
+        },
+        {
+          "id": "car_mwpds2dsy163",
+          "name": "آریزو"
+        },
+        {
+          "id": "car_mwpds6t1m70e",
+          "name": "مگان"
+        },
+        {
+          "id": "car_mwpdsbgvsvyl",
+          "name": "ساندرو"
+        },
+        {
+          "id": "car_mwpdsowhuc9m",
+          "name": "آزرا"
+        },
+        {
+          "id": "car_mwpdst600u6m",
+          "name": "سراتو"
+        },
+        {
+          "id": "car_mwpdubouqvde",
+          "name": "تالیسمان"
+        },
+        {
+          "id": "car_mwpdvm2ujjq8",
+          "name": "سوناتا"
+        },
+        {
+          "id": "car_mwpdvrgdols1",
+          "name": "ام جی"
+        },
+        {
+          "id": "car_mwpdw3akm4n5",
+          "name": "النترا"
+        },
+        {
+          "id": "car_mwpdwkdbemxn",
+          "name": "مزدا 3"
+        },
+        {
+          "id": "car_mwpdwqgoqtxy",
+          "name": "کمری"
+        },
+        {
+          "id": "car_mwpdzzg7kqkw",
+          "name": "لیفان"
+        },
+        {
+          "id": "car_mwq6ok7elf5s",
+          "name": "جک"
+        },
+        {
+          "id": "car_mwuexbku15ij",
+          "name": "اپتیما"
+        },
+        {
+          "id": "car_mww5q4rklips",
+          "name": "H30 کراس"
+        },
+        {
+          "id": "car_mwyoxygkwenu",
+          "name": "برلیانس"
+        },
+        {
+          "id": "car_mx8qzzbqdd6o",
+          "name": "MVM 315"
+        }
+      ]
+    },
+    {
+      "id": "ct_mwpe92u5fxt8",
+      "name": "تیپ 4",
+      "prices": {
+        "wash": 650,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwpe9lwrg8mc",
+          "name": "BMW"
+        },
+        {
+          "id": "car_mwpe9vv1tl6m",
+          "name": "BENZ"
+        },
+        {
+          "id": "car_mwpeb5uqsb4g",
+          "name": "آئودی"
+        },
+        {
+          "id": "car_mwpebgfo7vgi",
+          "name": "پورشه"
+        },
+        {
+          "id": "car_mwpec25y9afb",
+          "name": "سدان لوکس"
+        },
+        {
+          "id": "car_mwq7lj532cq1",
+          "name": "جنسیس"
+        },
+        {
+          "id": "car_mwqi4qvlxeuw",
+          "name": "x22"
+        },
+        {
+          "id": "car_mwyt8b5jnw3l",
+          "name": "ری را"
+        }
+      ]
+    },
+    {
+      "id": "ct_mwpczss625om",
+      "name": "نیم شاسی",
+      "prices": {
+        "wash": 750,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwpdxi02mw8u",
+          "name": "x33"
+        },
+        {
+          "id": "car_mwpdxqe1ugej",
+          "name": "لیفان x50"
+        },
+        {
+          "id": "car_mwpdxxeknore",
+          "name": "لیفان x60"
+        },
+        {
+          "id": "car_mwpdyjh1ktxx",
+          "name": "جک s3"
+        },
+        {
+          "id": "car_mwpdysp1vmlk",
+          "name": "رنو کپچر"
+        },
+        {
+          "id": "car_mww5qdwws1qz",
+          "name": "X55"
+        },
+        {
+          "id": "car_mxa520ygk5dl",
+          "name": "نیسان وانت"
+        }
+      ]
+    },
+    {
+      "id": "ct_shasi",
+      "name": "شاسی‌بلند",
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_santafe",
+          "name": "سانتافه"
+        },
+        {
+          "id": "car_mwpdzd3c8pde",
+          "name": "تیگو"
+        },
+        {
+          "id": "car_mwpe0ely2c36",
+          "name": "لاماری"
+        },
+        {
+          "id": "car_mwpe0m1b2h3n",
+          "name": "فیدلیتی"
+        },
+        {
+          "id": "car_mwpe0slddxyf",
+          "name": "دیگنیتی"
+        },
+        {
+          "id": "car_mwpe15r1m3yb",
+          "name": "سوزوکی"
+        },
+        {
+          "id": "car_mwpe1czku3v2",
+          "name": "هایما"
+        },
+        {
+          "id": "car_mwpe1isfcar6",
+          "name": "لوکانو"
+        },
+        {
+          "id": "car_mwpe2m8yo5wr",
+          "name": "تویوتا رافور"
+        },
+        {
+          "id": "car_mwpe2sqf45tx",
+          "name": "اسپورتیج"
+        },
+        {
+          "id": "car_mwpe3db0389x",
+          "name": "پرادو دو در"
+        },
+        {
+          "id": "car_mwpe3joc6901",
+          "name": "پاترول"
+        },
+        {
+          "id": "car_mwpe4562z34f",
+          "name": "توسان"
+        },
+        {
+          "id": "car_mwpe4iokyuur",
+          "name": "جک S5"
+        },
+        {
+          "id": "car_mwpe52foicf9",
+          "name": "KMC"
+        },
+        {
+          "id": "car_mwpe57qbxfuq",
+          "name": "فوتون"
+        },
+        {
+          "id": "car_mwpe5jhvhpfl",
+          "name": "وانت دو کابین"
+        },
+        {
+          "id": "car_mwrfdx6fh2yg",
+          "name": "لکسوس NX"
+        },
+        {
+          "id": "car_mwt2oq16po4i",
+          "name": "فونیکس FX"
+        },
+        {
+          "id": "car_mxosne6zkfep",
+          "name": "تویوتا هایلوکس"
+        },
+        {
+          "id": "car_mxu6vl6l9pr2",
+          "name": "چانگان"
+        },
+        {
+          "id": "car_my2njy3o0662",
+          "name": "نیسان رونیز"
+        }
+      ]
+    },
+    {
+      "id": "ct_mwpd005tq1o1",
+      "name": "فول شاسی",
+      "prices": {
+        "wash": 950,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwpe5vg060cz",
+          "name": "لندکروز"
+        },
+        {
+          "id": "car_mwpe663xfd6q",
+          "name": "پرادو چهار درب"
+        },
+        {
+          "id": "car_mwpe6k34ey1a",
+          "name": "نیسان ترا"
+        },
+        {
+          "id": "car_mwpe6ochybdj",
+          "name": "تانک"
+        },
+        {
+          "id": "car_mwpe6w8zzh7n",
+          "name": "لکسوس"
+        },
+        {
+          "id": "car_mwpe7jcmnwgz",
+          "name": "رنجرور"
+        },
+        {
+          "id": "car_mwpe7t4fow4g",
+          "name": "بنز شاسی"
+        },
+        {
+          "id": "car_mwpe89jw69x5",
+          "name": "BMW شاسی"
+        }
+      ]
+    },
+    {
+      "id": "ct_mwq7h1v6abrv",
+      "name": "موتور سیکلت",
+      "prices": {
+        "wash": 300,
+        "vacuum": 0,
+        "wax": 450
+      },
+      "cars": [
+        {
+          "id": "car_mwq7hcai6duk",
+          "name": "موتور سیکلت"
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "w_1",
+      "name": "پیمان"
+    },
+    {
+      "id": "w_2",
+      "name": "علی",
+      "dailyWage": 1500
+    },
+    {
+      "id": "w_mwpc2fuqi2sj",
+      "name": "جمشید",
+      "dailyWage": 1000
+    },
+    {
+      "id": "w_mwpd1exs7fk5",
+      "name": "مجتبی"
+    },
+    {
+      "id": "w_mwpd2mmq44k6",
+      "name": "بهرام"
+    },
+    {
+      "id": "w_mwpd2z6ykeq1",
+      "name": "علیرضا"
+    },
+    {
+      "id": "w_mwpd3jcgubkb",
+      "name": "نائب"
+    },
+    {
+      "id": "w_mwpd3p7l4dge",
+      "name": "حسین"
+    },
+    {
+      "id": "w_mwpd3v9wheg9",
+      "name": "فرید"
+    },
+    {
+      "id": "w_mwpd44frbs5n",
+      "name": "محمد"
+    },
+    {
+      "id": "w_mwpd55w0ruho",
+      "name": "عادل"
+    },
+    {
+      "id": "w_mwpdasvoj6qw",
+      "name": "اسد"
+    },
+    {
+      "id": "w_mxyajx690krf",
+      "name": "دانیال",
+      "dailyWage": 700
+    }
+  ],
+  "invoices": [],
+  "workerLedger": {
+    "w_1": {
+      "1405-10": {
+        "wage": 0,
+        "absentDays": [],
+        "payments": []
+      }
+    },
+    "w_2": {
+      "1405-10": {
+        "wage": 1500,
+        "absentDays": [],
+        "payments": []
+      }
+    },
+    "w_mwpc2fuqi2sj": {
+      "1405-10": {
+        "wage": 1000,
+        "absentDays": [
+          1
+        ],
+        "payments": [
+          {
+            "id": "pay_my3fgv1g2j6ng8",
+            "day": 1,
+            "amount": 25000,
+            "note": "واریزی"
+          },
+          {
+            "id": "pay_my3fhk2buaxpcq",
+            "day": 4,
+            "amount": 5500,
+            "note": "واریزی"
+          }
+        ]
+      }
+    },
+    "w_mxyajx690krf": {
+      "1405-10": {
+        "wage": 700,
+        "absentDays": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "payments": []
+      }
+    }
+  }
+}
