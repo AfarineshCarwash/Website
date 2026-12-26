@@ -4631,6 +4631,42 @@
       "total": 650,
       "updatedAt": "2026-12-26T12:34:53.077Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my4ejq8wk4mp3c",
+      "idempotencyKey": "356f5682-f82f-4431-ac62-c3c839bab816",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-26T12:35:09.344Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwq6ok7elf5s",
+      "carName": "جک",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2026-12-26T12:35:09.344Z",
+      "updatedBy": "11"
     }
   ]
 }
