@@ -4131,12 +4131,12 @@
     {
       "id": "inv_my46hy1pycetl4",
       "idempotencyKey": "a0e9b469-20ea-4339-87b5-6fc84da022c3",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1717,
       "createdAt": "2026-12-26T08:49:49.213Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-26T09:17:04.891Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -4157,11 +4157,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 50,
       "discount": 0,
       "subtotal": 470,
-      "total": 470,
-      "updatedAt": "2026-12-26T08:49:49.213Z",
+      "total": 520,
+      "updatedAt": "2026-12-26T09:17:04.891Z",
       "updatedBy": "11"
     },
     {
