@@ -4008,12 +4008,12 @@
     {
       "id": "inv_my45bojc3umhkz",
       "idempotencyKey": "c1fac4df-ee24-4d12-9f67-ab1b5b824098",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1708,
       "createdAt": "2026-12-26T08:16:57.334Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-26T08:18:34.648Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -4024,8 +4024,8 @@
       "workerId": "w_mwpd2mmq44k6",
       "workerName": "بهرام",
       "services": {
-        "wash": true,
-        "vacuum": true,
+        "wash": false,
+        "vacuum": false,
         "wax": false
       },
       "prices": {
@@ -4033,12 +4033,17 @@
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "نظافت داخل",
+          "amount": 250
+        }
+      ],
+      "tip": 50,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-26T08:16:57.334Z",
+      "subtotal": 250,
+      "total": 300,
+      "updatedAt": "2026-12-26T08:18:34.648Z",
       "updatedBy": "11"
     },
     {
