@@ -3427,12 +3427,12 @@
     {
       "id": "inv_my423bwrrnljfy",
       "idempotencyKey": "844264ad-90f8-41b9-9195-3e9d47c211d8",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1705,
       "createdAt": "2026-12-26T06:46:28.874Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-26T08:02:40.247Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -3445,7 +3445,7 @@
       "services": {
         "wash": true,
         "vacuum": true,
-        "wax": false
+        "wax": true
       },
       "prices": {
         "wash": 470,
@@ -3455,9 +3455,9 @@
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-26T06:46:28.874Z",
+      "subtotal": 1100,
+      "total": 1100,
+      "updatedAt": "2026-12-26T08:02:40.247Z",
       "updatedBy": "11"
     },
     {
