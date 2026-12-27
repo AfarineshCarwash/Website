@@ -5231,14 +5231,14 @@
     {
       "id": "inv_my5k28zdsyncdv",
       "idempotencyKey": "d53ecd1b-0f32-49c5-a5e0-033692fd9253",
-      "status": "draft",
+      "status": "void",
       "number": null,
       "createdAt": "2026-12-27T07:57:17.687Z",
       "createdBy": "11",
       "submittedAt": null,
       "submittedBy": null,
-      "deletedAt": null,
-      "deletedBy": null,
+      "deletedAt": "2026-12-27T07:58:07.077Z",
+      "deletedBy": "999",
       "customer": "تست۲",
       "carTypeId": "ct_mwq7h1v6abrv",
       "carTypeName": "موتور سیکلت",
@@ -5261,8 +5261,8 @@
       "discount": 0,
       "subtotal": 300,
       "total": 300,
-      "updatedAt": "2026-12-27T07:57:17.687Z",
-      "updatedBy": "11"
+      "updatedAt": "2026-12-27T07:58:07.077Z",
+      "updatedBy": "999"
     }
   ]
 }
