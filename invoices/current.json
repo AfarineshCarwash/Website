@@ -6881,12 +6881,12 @@
     {
       "id": "inv_my5st4581l14g2",
       "idempotencyKey": "50507920-5e03-4703-9a5d-901cb55a563a",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1789,
       "createdAt": "2026-12-27T12:02:08.060Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-27T12:39:30.569Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -6906,12 +6906,17 @@
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "بخار",
+          "amount": 450
+        }
+      ],
+      "tip": 150,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2026-12-27T12:02:08.060Z",
+      "subtotal": 1100,
+      "total": 1250,
+      "updatedAt": "2026-12-27T12:39:30.569Z",
       "updatedBy": "11"
     },
     {
