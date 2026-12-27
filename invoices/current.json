@@ -5371,6 +5371,47 @@
       "total": 700,
       "updatedAt": "2026-12-27T08:56:33.155Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my5m6wjn44w716",
+      "idempotencyKey": "48534cfc-0629-41be-b6cd-949f393b0979",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-27T08:56:54.082Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwpdo42ypj2k",
+      "carName": "پژو 405",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "موتورشویی",
+          "amount": 0
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 650,
+      "total": 650,
+      "updatedAt": "2026-12-27T08:56:54.082Z",
+      "updatedBy": "11"
     }
   ]
 }
