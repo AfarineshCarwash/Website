@@ -6074,12 +6074,12 @@
     {
       "id": "inv_my5nfttxxzf5ip",
       "idempotencyKey": "56cc74f5-ac5d-4f40-9bf7-ceab31a8e9f3",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1769,
       "createdAt": "2026-12-27T09:31:50.085Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-27T10:05:35.014Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -6104,7 +6104,7 @@
       "discount": 0,
       "subtotal": 470,
       "total": 470,
-      "updatedAt": "2026-12-27T09:31:50.085Z",
+      "updatedAt": "2026-12-27T10:05:35.014Z",
       "updatedBy": "11"
     },
     {
