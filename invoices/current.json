@@ -3,14 +3,14 @@
     {
       "id": "inv_mxyc0hm23yaiy7",
       "idempotencyKey": "da025c16-1694-4525-a74e-28d2877e4c93",
-      "status": "draft",
+      "status": "void",
       "number": null,
       "createdAt": "2026-12-22T06:37:35.402Z",
       "createdBy": "11",
       "submittedAt": null,
       "submittedBy": null,
-      "deletedAt": null,
-      "deletedBy": null,
+      "deletedAt": "2026-12-27T16:25:16.235Z",
+      "deletedBy": "999",
       "customer": "",
       "carTypeId": "ct_shasi",
       "carTypeName": "شاسی‌بلند",
@@ -33,8 +33,8 @@
       "discount": 0,
       "subtotal": 850,
       "total": 850,
-      "updatedAt": "2026-12-22T06:37:35.402Z",
-      "updatedBy": "11"
+      "updatedAt": "2026-12-27T16:25:16.235Z",
+      "updatedBy": "999"
     },
     {
       "id": "inv_my2k7x23r3tnxb",
