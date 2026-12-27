@@ -6917,12 +6917,12 @@
     {
       "id": "inv_my5sxmxsvtonen",
       "idempotencyKey": "bd3a013d-5a91-4730-ac24-46165bbb651b",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1788,
       "createdAt": "2026-12-27T12:05:39.039Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-27T12:38:58.194Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -6947,7 +6947,7 @@
       "discount": 0,
       "subtotal": 850,
       "total": 850,
-      "updatedAt": "2026-12-27T12:05:39.039Z",
+      "updatedAt": "2026-12-27T12:38:58.194Z",
       "updatedBy": "11"
     },
     {
