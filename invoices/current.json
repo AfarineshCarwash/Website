@@ -8233,12 +8233,12 @@
     {
       "id": "inv_my7bcie12tp64t",
       "idempotencyKey": "728c1e79-b9b2-4b71-9cc6-34ed39c089fd",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1829,
       "createdAt": "2026-12-28T13:28:52.248Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-28T13:58:24.284Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -8263,7 +8263,7 @@
       "discount": 0,
       "subtotal": 1100,
       "total": 1100,
-      "updatedAt": "2026-12-28T13:28:52.248Z",
+      "updatedAt": "2026-12-28T13:58:24.284Z",
       "updatedBy": "11"
     },
     {
