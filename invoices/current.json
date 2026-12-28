@@ -7494,6 +7494,42 @@
       "total": 600,
       "updatedAt": "2026-12-28T10:55:48.572Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my75yemuw0wll7",
+      "idempotencyKey": "18b49450-616e-4571-a6ce-16cf6cde5478",
+      "status": "submitted",
+      "number": 1810,
+      "createdAt": "2026-12-28T10:57:56.117Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-28T10:57:56.117Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpd005tq1o1",
+      "carTypeName": "فول شاسی",
+      "carId": "car_mwpe5vg060cz",
+      "carName": "لندکروز",
+      "workerId": "w_mwpdasvoj6qw",
+      "workerName": "اسد",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 950,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 100,
+      "discount": 0,
+      "subtotal": 950,
+      "total": 1050,
+      "updatedAt": "2026-12-28T10:57:56.117Z",
+      "updatedBy": "11"
     }
   ]
 }
