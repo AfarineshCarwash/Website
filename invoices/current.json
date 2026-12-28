@@ -7566,6 +7566,47 @@
       "total": 800,
       "updatedAt": "2026-12-28T10:58:33.875Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my760b4irgw2l4",
+      "idempotencyKey": "7ae78d01-b9b7-48e6-9599-aea87e87b6b2",
+      "status": "submitted",
+      "number": 1812,
+      "createdAt": "2026-12-28T10:59:24.874Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-28T10:59:24.874Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa41tm32s2",
+      "carTypeName": "تیپ 1",
+      "carId": "car_mwpa74iy78eq",
+      "carName": "پراید",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 450,
+        "vacuum": 150,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "بحساب بهرام",
+          "amount": 0
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 0,
+      "total": 0,
+      "updatedAt": "2026-12-28T10:59:24.874Z",
+      "updatedBy": "11"
     }
   ]
 }
