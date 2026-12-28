@@ -8147,6 +8147,42 @@
       "total": 650,
       "updatedAt": "2026-12-28T12:35:06.397Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my79frr48vu1ju",
+      "idempotencyKey": "ccd9b7ec-1bbb-4c7f-9e39-b142c6e81fe0",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2026-12-28T12:35:25.119Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdsowhuc9m",
+      "carName": "آزرا",
+      "workerId": "w_mwpd2mmq44k6",
+      "workerName": "بهرام",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 600,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 600,
+      "total": 600,
+      "updatedAt": "2026-12-28T12:35:25.119Z",
+      "updatedBy": "11"
     }
   ]
 }
