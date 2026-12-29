@@ -553,14 +553,7 @@
         "absentDays": [
           1
         ],
-        "payments": [
-          {
-            "id": "pay_my3fhk2buaxpcq",
-            "day": 4,
-            "amount": 5500,
-            "note": "واریزی"
-          }
-        ]
+        "payments": []
       }
     },
     "w_mxyajx690krf": {
