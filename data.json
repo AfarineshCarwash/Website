@@ -512,7 +512,8 @@
     },
     {
       "id": "w_mwpd3p7l4dge",
-      "name": "حسین"
+      "name": "حسین",
+      "dailyWage": 900
     },
     {
       "id": "w_mwpd3v9wheg9",
@@ -629,6 +630,13 @@
       }
     },
     "w_mwpd3jcgubkb": {
+      "1405-10": {
+        "wage": 900,
+        "absentDays": [],
+        "payments": []
+      }
+    },
+    "w_mwpd3p7l4dge": {
       "1405-10": {
         "wage": 900,
         "absentDays": [],
