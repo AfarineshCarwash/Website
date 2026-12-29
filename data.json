@@ -517,7 +517,8 @@
     },
     {
       "id": "w_mwpd3v9wheg9",
-      "name": "فرید"
+      "name": "فرید",
+      "dailyWage": 900
     },
     {
       "id": "w_mwpd44frbs5n",
@@ -580,7 +581,7 @@
     },
     "w_mwpd3v9wheg9": {
       "1405-10": {
-        "wage": 0,
+        "wage": 900,
         "absentDays": [
           1,
           2
