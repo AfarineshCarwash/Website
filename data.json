@@ -532,7 +532,8 @@
     },
     {
       "id": "w_mwpdasvoj6qw",
-      "name": "اسد"
+      "name": "اسد",
+      "dailyWage": 1000
     },
     {
       "id": "w_mxyajx690krf",
@@ -611,7 +612,7 @@
     },
     "w_mwpdasvoj6qw": {
       "1405-10": {
-        "wage": 0,
+        "wage": 1000,
         "absentDays": [
           6
         ],
