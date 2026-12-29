@@ -8861,6 +8861,47 @@
       "total": 1300,
       "updatedAt": "2026-12-29T12:59:17.147Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my8pqnszjsbel7",
+      "idempotencyKey": "a6aba05a-4dd0-46ea-81e8-d34f2a43f0ed",
+      "status": "submitted",
+      "number": 1845,
+      "createdAt": "2026-12-29T12:59:33.250Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-29T12:59:33.250Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4cpot6y6",
+      "carTypeName": "تیپ 2",
+      "carId": "car_mwq7nkfhf0sb",
+      "carName": "پیکان وانت",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 470,
+        "vacuum": 180,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "نظافت داخل",
+          "amount": 250
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 250,
+      "total": 250,
+      "updatedAt": "2026-12-29T12:59:33.250Z",
+      "updatedBy": "11"
     }
   ]
 }
