@@ -599,6 +599,15 @@
         ],
         "payments": []
       }
+    },
+    "w_mwpdasvoj6qw": {
+      "1405-10": {
+        "wage": 0,
+        "absentDays": [
+          6
+        ],
+        "payments": []
+      }
     }
   }
 }
