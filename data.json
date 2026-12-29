@@ -502,7 +502,8 @@
     },
     {
       "id": "w_mwpd2z6ykeq1",
-      "name": "علیرضا"
+      "name": "علیرضا",
+      "dailyWage": 900
     },
     {
       "id": "w_mwpd3jcgubkb",
@@ -615,6 +616,13 @@
     "w_mwpd2mmq44k6": {
       "1405-10": {
         "wage": 1000,
+        "absentDays": [],
+        "payments": []
+      }
+    },
+    "w_mwpd2z6ykeq1": {
+      "1405-10": {
+        "wage": 900,
         "absentDays": [],
         "payments": []
       }
