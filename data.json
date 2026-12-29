@@ -492,7 +492,8 @@
     },
     {
       "id": "w_mwpd1exs7fk5",
-      "name": "مجتبی"
+      "name": "مجتبی",
+      "dailyWage": 1170
     },
     {
       "id": "w_mwpd2mmq44k6",
@@ -585,7 +586,7 @@
     },
     "w_mwpd1exs7fk5": {
       "1405-10": {
-        "wage": 0,
+        "wage": 1170,
         "absentDays": [
           1
         ],
