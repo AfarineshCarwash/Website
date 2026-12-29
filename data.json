@@ -497,7 +497,8 @@
     },
     {
       "id": "w_mwpd2mmq44k6",
-      "name": "بهرام"
+      "name": "بهرام",
+      "dailyWage": 1000
     },
     {
       "id": "w_mwpd2z6ykeq1",
@@ -608,6 +609,13 @@
         "absentDays": [
           6
         ],
+        "payments": []
+      }
+    },
+    "w_mwpd2mmq44k6": {
+      "1405-10": {
+        "wage": 1000,
+        "absentDays": [],
         "payments": []
       }
     }
