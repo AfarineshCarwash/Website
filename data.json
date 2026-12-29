@@ -507,7 +507,8 @@
     },
     {
       "id": "w_mwpd3jcgubkb",
-      "name": "نائب"
+      "name": "نائب",
+      "dailyWage": 900
     },
     {
       "id": "w_mwpd3p7l4dge",
@@ -621,6 +622,13 @@
       }
     },
     "w_mwpd2z6ykeq1": {
+      "1405-10": {
+        "wage": 900,
+        "absentDays": [],
+        "payments": []
+      }
+    },
+    "w_mwpd3jcgubkb": {
       "1405-10": {
         "wage": 900,
         "absentDays": [],
