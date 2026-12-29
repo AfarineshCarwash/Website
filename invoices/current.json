@@ -8752,12 +8752,12 @@
     {
       "id": "inv_my8pb87t9r3caz",
       "idempotencyKey": "7629a7c0-9b9b-426e-a01e-c5867df0417b",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1846,
       "createdAt": "2026-12-29T12:47:33.209Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2026-12-29T13:58:20.916Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -8780,14 +8780,14 @@
       "extras": [
         {
           "desc": "موتورشویی",
-          "amount": 0
+          "amount": 800
         }
       ],
       "tip": 0,
       "discount": 0,
-      "subtotal": 600,
-      "total": 600,
-      "updatedAt": "2026-12-29T12:47:33.209Z",
+      "subtotal": 1400,
+      "total": 1400,
+      "updatedAt": "2026-12-29T13:58:20.916Z",
       "updatedBy": "11"
     },
     {
