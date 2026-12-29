@@ -590,6 +590,15 @@
         ],
         "payments": []
       }
+    },
+    "w_mwpd44frbs5n": {
+      "1405-10": {
+        "wage": 0,
+        "absentDays": [
+          6
+        ],
+        "payments": []
+      }
     }
   }
 }
