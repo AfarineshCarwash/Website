@@ -522,7 +522,8 @@
     },
     {
       "id": "w_mwpd44frbs5n",
-      "name": "محمد"
+      "name": "محمد",
+      "dailyWage": 900
     },
     {
       "id": "w_mwpd55w0ruho",
@@ -600,7 +601,7 @@
     },
     "w_mwpd44frbs5n": {
       "1405-10": {
-        "wage": 0,
+        "wage": 900,
         "absentDays": [
           6
         ],
