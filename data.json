@@ -477,7 +477,8 @@
   "workers": [
     {
       "id": "w_1",
-      "name": "پیمان"
+      "name": "پیمان",
+      "dailyWage": 1500
     },
     {
       "id": "w_2",
@@ -535,7 +536,7 @@
   "workerLedger": {
     "w_1": {
       "1405-10": {
-        "wage": 0,
+        "wage": 1500,
         "absentDays": [],
         "payments": []
       }
