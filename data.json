@@ -623,7 +623,14 @@
         "absentDays": [
           6
         ],
-        "payments": []
+        "payments": [
+          {
+            "id": "pay_myac3va9jh9xru",
+            "day": 9,
+            "amount": 1000,
+            "note": "واریزی"
+          }
+        ]
       }
     },
     "w_mwpd2mmq44k6": {
