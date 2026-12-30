@@ -9308,6 +9308,47 @@
       "total": 800,
       "updatedAt": "2026-12-30T09:31:34.902Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_my9xrx32hulwrd",
+      "idempotencyKey": "148d6556-cec4-4b48-82eb-e3e0065b45b9",
+      "status": "submitted",
+      "number": 1858,
+      "createdAt": "2026-12-30T09:32:15.037Z",
+      "createdBy": "11",
+      "submittedAt": "2026-12-30T09:32:15.037Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpa4gbemyqr",
+      "carTypeName": "تیپ 3",
+      "carId": "car_mwpa8rt5imi0",
+      "carName": "دنا",
+      "workerId": "w_2",
+      "workerName": "علی",
+      "services": {
+        "wash": true,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 550,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "موتور شویی",
+          "amount": 1200
+        }
+      ],
+      "tip": 100,
+      "discount": 0,
+      "subtotal": 1750,
+      "total": 1850,
+      "updatedAt": "2026-12-30T09:32:15.037Z",
+      "updatedBy": "11"
     }
   ]
 }
