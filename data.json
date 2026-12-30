@@ -665,7 +665,14 @@
       "1405-10": {
         "wage": 900,
         "absentDays": [],
-        "payments": []
+        "payments": [
+          {
+            "id": "pay_my9ze7iumtiowe",
+            "day": 9,
+            "amount": 60,
+            "note": "شارژ"
+          }
+        ]
       }
     }
   }
