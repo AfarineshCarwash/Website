@@ -623,7 +623,15 @@
           1,
           2
         ],
-        "payments": []
+        "payments": [
+          {
+            "id": "pay_mybzo5s5wc585q",
+            "day": 9,
+            "amount": 1000,
+            "note": "واریزی",
+            "createdAt": "2026-12-31T20:00:51.269Z"
+          }
+        ]
       },
       "1405-09": {
         "wage": 900,
