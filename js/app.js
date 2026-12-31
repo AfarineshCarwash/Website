@@ -6,7 +6,7 @@ import {
 } from './jalali.js';
 import {
   GateError, computeTotal, SERVICE_NAMES, STATUS, ROLES,
-  can, computeWorkerMonth, getMonthRecord, jalaliMonthKey,
+  can, computeWorkerMonth, computeWorkerMonthWithCarry, getMonthRecord, jalaliMonthKey,
   setWorkerWage, toggleAbsence, addPayment, updatePayment, deletePayment,
 } from './gate.js';
 
@@ -1309,8 +1309,7 @@ function ledgerRows(monthKey, invoices, today) {
   ];
 
   return entries.map(({ worker, deleted }) => {
-    const rec = getMonthRecord(data, worker.id, monthKey);
-    const m = computeWorkerMonth({ worker, monthRecord: rec, monthKey, invoices, today });
+    const m = computeWorkerMonthWithCarry({ worker, monthKey, data, invoices, today });
     return { worker, deleted, m };
   });
 }
@@ -1352,6 +1351,7 @@ function viewAccountantLedger() {
       <td>${fmt(m.daysWorked)}${m.absentDays.length ? ` <span class="muted">(${fmt(m.absentDays.length)} غیبت)</span>` : ''}</td>
       <td>${fmt(m.monthlySalary)}</td>
       <td>${fmt(m.paid)}</td>
+      <td>${fmt(m.openingBalance)}</td>
       <td>${m.balance < 0 ? `<strong class="neg">${fmt(m.balance)}</strong>` : fmt(m.balance)}</td>
       <td>${fmt(m.revenue)}</td>
       <td>${fmt(m.tips)}</td>
@@ -1364,6 +1364,7 @@ function viewAccountantLedger() {
     acc.daysWorked += m.daysWorked;
     acc.monthlySalary += m.monthlySalary;
     acc.paid += m.paid;
+    acc.opening += m.openingBalance;
     acc.balance += m.balance;
     acc.revenue += m.revenue;
     acc.tips += m.tips;
@@ -1371,7 +1372,7 @@ function viewAccountantLedger() {
     acc.shopRevenue += m.shopRevenue;
     return acc;
   }, {
-    daysWorked: 0, monthlySalary: 0, paid: 0, balance: 0,
+    daysWorked: 0, monthlySalary: 0, paid: 0, opening: 0, balance: 0,
     revenue: 0, tips: 0, invoiceCount: 0, shopRevenue: 0,
   });
 
@@ -1386,6 +1387,7 @@ function viewAccountantLedger() {
             <th>روزهای کار</th>
             <th>دستمزد ماه</th>
             <th>پرداختی</th>
+            <th>مانده از قبل</th>
             <th>مانده</th>
             <th>درآمد کارگر</th>
             <th>جمع انعام</th>
@@ -1402,6 +1404,7 @@ function viewAccountantLedger() {
             <td>${fmt(totals.daysWorked)}</td>
             <td>${fmt(totals.monthlySalary)}</td>
             <td>${fmt(totals.paid)}</td>
+            <td>${fmt(totals.opening)}</td>
             <td class="${totals.balance < 0 ? 'neg' : ''}">${fmt(totals.balance)}</td>
             <td>${fmt(totals.revenue)}</td>
             <td>${fmt(totals.tips)}</td>
@@ -1438,7 +1441,7 @@ function viewWorkerLedger(workerId) {
   const rec = ledger[monthKey] || null;
 
   const w = worker || { id: workerId, name: 'کارگر حذف‌شده', dailyWage: 0 };
-  const m = computeWorkerMonth({ worker: w, monthRecord: rec, monthKey, invoices, today });
+  const m = computeWorkerMonthWithCarry({ worker: w, monthKey, data, invoices, today });
 
   const busy = state.busy ? 'disabled' : '';
   const canEdit = !deleted;
@@ -1559,6 +1562,7 @@ function viewWorkerLedger(workerId) {
         <div class="stat"><span class="num">${fmt(m.absentDays.length)}</span><span>روزهای غیبت</span></div>
         <div class="stat"><span class="num">${fmt(m.monthlySalary)}</span><span>دستمزد ماه</span></div>
         <div class="stat"><span class="num">${fmt(m.paid)}</span><span>پرداختی</span></div>
+        <div class="stat"><span class="num">${fmt(m.openingBalance)}</span><span>مانده از ماه قبل</span></div>
         <div class="stat"><span class="num ${m.balance < 0 ? 'neg' : ''}">${fmt(m.balance)}</span><span>مانده</span></div>
         <div class="stat"><span class="num">${fmt(m.revenue)}</span><span>درآمد کارگر</span></div>
         <div class="stat"><span class="num">${fmt(m.tips)}</span><span>جمع انعام</span></div>
