@@ -281,6 +281,7 @@ export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, to
       day: Number(p && p.day),
       amount: Number((p && p.amount) || 0),
       note: String((p && p.note) || ''),
+      createdAt: p && p.createdAt ? String(p.createdAt) : null,
     }))
     .filter(p => Number.isInteger(p.day) && p.day >= 1 && p.day <= lastDay);
 
@@ -428,7 +429,7 @@ export function addPayment(data, payload = {}, actor) {
   if (!id || rec.payments.some(p => p.id === id))
     id = `pay_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
-  const payment = { id, day, amount, note };
+  const payment = { id, day, amount, note, createdAt: new Date().toISOString() };
   rec.payments.push(payment);
   return { data, workerId: worker.id, monthKey, payment };
 }
