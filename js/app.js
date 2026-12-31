@@ -1569,6 +1569,59 @@ function viewWorkerLedger(workerId) {
       ${ratioWarn}
     </div>`;
 
+  /* ---- payment history (read-only) ---- */
+  const sortedPayments = [...m.payments].sort((a, b) => {
+    if (a.day !== b.day) return a.day - b.day;
+    const at = a.createdAt ? new Date(a.createdAt).getTime() : null;
+    const bt = b.createdAt ? new Date(b.createdAt).getTime() : null;
+    if (at != null && bt != null) return at - bt;
+    return 0;                       // stable: preserves insertion order
+  });
+  const paymentsTotal = m.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+  const paymentHistory = m.payments.length === 0
+    ? `<div class="card empty">در این ماه پرداختی ثبت نشده است.</div>`
+    : `<div class="card">
+        <h3>تاریخچه پرداخت‌های ماه</h3>
+        <div class="table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>تاریخ</th>
+                <th>ساعت</th>
+                <th>شرح</th>
+                <th>مبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sortedPayments.map((p, i) => {
+                const hasTs = !!p.createdAt;
+                const dateCell = hasTs
+                  ? faDate(p.createdAt)
+                  : `${esc(monthLabel(m.jy, m.jm))}، روز ${fmt(p.day)}`;
+                const timeCell = hasTs
+                  ? faTime(p.createdAt)
+                  : '<span class="muted">—</span>';
+                return `<tr>
+                  <td>${fmt(i + 1)}</td>
+                  <td>${dateCell}</td>
+                  <td>${timeCell}</td>
+                  <td>${esc(p.note)}</td>
+                  <td>${fmt(p.amount)} <span class="muted">تومان</span></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">جمع کل: <strong>${fmt(paymentsTotal)}</strong> تومان
+                  <span class="muted">(${fmt(m.payments.length)} پرداخت)</span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>`;
+  
   return layout(displayName, `
     <div class="toolbar">
       <span class="muted">ماه:</span>
@@ -1577,6 +1630,8 @@ function viewWorkerLedger(workerId) {
       <span class="muted">${monthLabel(month.jy, month.jm)}</span>
       <button class="btn" type="button" data-action="refresh" ${busy}>به‌روزرسانی</button>
     </div>
+
+    ${paymentHistory}
 
     ${wageForm}
 
