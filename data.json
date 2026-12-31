@@ -548,6 +548,13 @@
         "wage": 1500,
         "absentDays": [],
         "payments": []
+      },
+      "1405-09": {
+        "wage": 1500,
+        "absentDays": [
+          1
+        ],
+        "payments": []
       }
     },
     "w_2": {
