@@ -946,7 +946,7 @@ function invoiceRow(inv, manager) {
 
 function viewInvoices() {
   if (state.loadingArchives) {
-    const manager = isManager();
+    const manager = isManager() || isAccountant();
     const title = manager ? 'فاکتورها و پیش‌فاکتورها' : 'پیش‌فاکتورها';
     return layout(
       title,
@@ -2021,7 +2021,7 @@ document.addEventListener('click', async (e) => {
       if (!found) { state.error = 'فاکتور یافت نشد.'; render(); break; }
       const inv = found.inv;
       if (inv.status === STATUS.VOID) { state.error = 'این فاکتور حذف شده و قابل ویرایش نیست.'; render(); break; }
-      if (inv.status === STATUS.SUBMITTED && !isManager()) {
+      if (inv.status === STATUS.SUBMITTED && !isManager() && !isAccountant()) {
         state.error = 'فاکتور نهایی‌شده فقط برای مدیر قابل مشاهده و ویرایش است.';
         render(); break;
       }
@@ -2460,7 +2460,7 @@ document.addEventListener('submit', async (e) => {
         /* if this draft came from the offline queue, the queued copy is now redundant */
         removeOfflineRecordByKey(d.idempotencyKey);
         state.draft = newDraft();
-        go(isManager() ? 'invoices' : 'cashierhome');
+        go((isManager() || isAccountant()) ? 'invoices' : 'cashierhome');
       } else if (isNetworkError(state.lastOpError)) {
         if (confirm('اتصال اینترنت برقرار نیست. فاکتور به‌صورت آفلاین ذخیره شود؟')) {
           saveOfflineDraft(d, submit ? 'final' : 'draft');
