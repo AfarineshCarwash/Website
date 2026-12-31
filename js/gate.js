@@ -229,6 +229,14 @@ export function parseJalaliMonthKey(monthKey) {
   return { jy, jm };
 }
 
+/** Shift a Jalali month key by `delta` months (negative = past). */
+export function shiftJalaliMonth(jy, jm, delta) {
+  const total = jy * 12 + (jm - 1) + delta;
+  const ny = Math.floor(total / 12);
+  const nm = ((total % 12) + 12) % 12 + 1;
+  return { jy: ny, jm: nm };
+}
+
 /** Read-only accessor — never creates a record. */
 export function getMonthRecord(data, workerId, monthKey) {
   const wl = (data && data.workerLedger) || {};
@@ -243,8 +251,11 @@ export function getMonthRecord(data, workerId, monthKey) {
  * @param {string} args.monthKey    '1403-05'
  * @param {Array}  args.invoices    all invoices (current + archives)
  * @param {object} args.today       Tehran Jalali { jy, jm, jd }
+ * @param {number} [args.openingBalance=0]  carried-over balance from prior months
  */
-export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, today } = {}) {
+export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, today, openingBalance = 0 } = {}) {
+  const opening = Number.isFinite(Number(openingBalance)) ? Number(openingBalance) : 0;
+
   const { jy, jm } = parseJalaliMonthKey(monthKey);
   const lastDay = jalaaliMonthLength(jy, jm);
   const now = today && Number.isInteger(today.jy) ? today : tehranJalaliAt();
@@ -269,9 +280,12 @@ export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, to
   )].sort((a, b) => a - b);
   const absentSet = new Set(absentDays);
 
-  /* days worked: only days that have already happened and are not absent */
+  /* days worked: 0 when the month has no ledger record (untracked month);
+     otherwise only days that have already happened and are not absent */
   let daysWorked = 0;
-  for (let d = 1; d <= maxCountDay; d++) if (!absentSet.has(d)) daysWorked++;
+  if (rec) {
+    for (let d = 1; d <= maxCountDay; d++) if (!absentSet.has(d)) daysWorked++;
+  }
 
   const monthlySalary = dailyWage * daysWorked;
 
@@ -286,7 +300,7 @@ export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, to
     .filter(p => Number.isInteger(p.day) && p.day >= 1 && p.day <= lastDay);
 
   const paid = payments.reduce((s, p) => s + p.amount, 0);
-  const balance = monthlySalary - paid;
+  const balance = opening + monthlySalary - paid;
 
   /* revenue: Σ submitted invoice total for this worker, in this Jalali month (Tehran) */
   let revenue = 0, tips = 0, invoiceCount = 0;
@@ -311,6 +325,8 @@ export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, to
     monthKey, jy, jm,
     dailyWage, lastDay, maxCountDay,
     daysWorked, absentDays, monthlySalary, paid, balance,
+    openingBalance: opening,
+    closingBalance: balance,
     revenue, tips, shopRevenue, invoiceCount,
     revenuePerDay, wageRatio,
     payments,
@@ -318,6 +334,75 @@ export function computeWorkerMonth({ worker, monthRecord, monthKey, invoices, to
     snapshotWage,
     hasRecord: !!rec,
   };
+}
+
+/**
+ * Compute a worker's month INCLUDING the carried-over balance from all
+ * earlier tracked months. Read-only: never writes to data.
+ *
+ * A month is "tracked" for this worker if EITHER:
+ *   - data.workerLedger[workerId][monthKey] is a non-null object, OR
+ *   - there is at least one STATUS.SUBMITTED invoice for the worker
+ *     whose Tehran Jalali month equals monthKey.
+ *
+ * The walk starts at the earliest tracked month and steps forward one
+ * month at a time, feeding each month's closingBalance into the next
+ * month's openingBalance, until the requested monthKey.
+ */
+export function computeWorkerMonthWithCarry({ worker, monthKey, data, invoices, today } = {}) {
+  const target = parseJalaliMonthKey(monthKey);
+  const wid = worker && worker.id;
+
+  const tracked = new Set();
+  const ledgerMonths = (data && data.workerLedger && wid && data.workerLedger[wid]) || {};
+  for (const k of Object.keys(ledgerMonths)) {
+    const r = ledgerMonths[k];
+    if (r && typeof r === 'object') tracked.add(k);
+  }
+  for (const inv of invoices || []) {
+    if (!inv || inv.status !== STATUS.SUBMITTED) continue;
+    if (!wid || inv.workerId !== wid) continue;
+    const when = inv.submittedAt || inv.createdAt;
+    if (!when) continue;
+    const j = tehranJalaliAt(when);
+    tracked.add(jalaliMonthKey(j.jy, j.jm));
+  }
+
+  let earliest = null;
+  for (const k of tracked) {
+    try {
+      const p = parseJalaliMonthKey(k);
+      if (!earliest ||
+          p.jy < earliest.jy ||
+          (p.jy === earliest.jy && p.jm < earliest.jm)) earliest = p;
+    } catch { /* ignore malformed keys */ }
+  }
+
+  /* No tracked month at/before the target → opening balance is 0 */
+  if (!earliest ||
+      earliest.jy > target.jy ||
+      (earliest.jy === target.jy && earliest.jm > target.jm)) {
+    const rec = getMonthRecord(data, wid, monthKey);
+    return computeWorkerMonth({
+      worker, monthRecord: rec, monthKey, invoices, today, openingBalance: 0,
+    });
+  }
+
+  let cur = { ...earliest };
+  let carry = 0;
+  let result = null;
+  const GUARD = 240;                 // safety cap; 20 years of months
+  for (let i = 0; i < GUARD; i++) {
+    const mk = jalaliMonthKey(cur.jy, cur.jm);
+    const rec = getMonthRecord(data, wid, mk);
+    result = computeWorkerMonth({
+      worker, monthRecord: rec, monthKey: mk, invoices, today, openingBalance: carry,
+    });
+    carry = result.closingBalance;
+    if (cur.jy === target.jy && cur.jm === target.jm) break;
+    cur = shiftJalaliMonth(cur.jy, cur.jm, 1);
+  }
+  return result;
 }
 
 /* ---------- ledger mutators (each enforces permissions + validation) ---------- */
