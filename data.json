@@ -551,9 +551,7 @@
       },
       "1405-09": {
         "wage": 1500,
-        "absentDays": [
-          1
-        ],
+        "absentDays": [],
         "payments": []
       }
     },
