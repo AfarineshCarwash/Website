@@ -567,6 +567,13 @@
             "note": "شارژ"
           }
         ]
+      },
+      "1405-09": {
+        "wage": 1500,
+        "absentDays": [
+          1
+        ],
+        "payments": []
       }
     },
     "w_mwpc2fuqi2sj": {
