@@ -659,7 +659,15 @@
         "absentDays": [
           6
         ],
-        "payments": []
+        "payments": [
+          {
+            "id": "pay_mybzougaebx1k2",
+            "day": 9,
+            "amount": 1000,
+            "note": "واریزی",
+            "createdAt": "2026-12-31T20:01:23.242Z"
+          }
+        ]
       },
       "1405-09": {
         "wage": 900,
