@@ -9579,12 +9579,12 @@
     {
       "id": "inv_mycqqvaz5x1gnr",
       "idempotencyKey": "23d7c663-21d4-4866-8a7f-8cf99a7ff627",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1865,
       "createdAt": "2027-01-01T08:38:47.291Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2027-01-01T09:37:52.657Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -9604,12 +9604,17 @@
         "vacuum": 180,
         "wax": 450
       },
-      "extras": [],
-      "tip": 0,
+      "extras": [
+        {
+          "desc": "ابر نانو",
+          "amount": 300
+        }
+      ],
+      "tip": 100,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2027-01-01T08:38:47.291Z",
+      "subtotal": 950,
+      "total": 1050,
+      "updatedAt": "2027-01-01T09:37:52.657Z",
       "updatedBy": "11"
     }
   ]
