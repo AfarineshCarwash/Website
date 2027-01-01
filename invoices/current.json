@@ -9882,12 +9882,12 @@
     {
       "id": "inv_mycvsrpcewpdir",
       "idempotencyKey": "1ab33d51-aa7d-42aa-a04f-eb484f22747a",
-      "status": "draft",
-      "number": null,
+      "status": "submitted",
+      "number": 1873,
       "createdAt": "2027-01-01T11:00:14.015Z",
       "createdBy": "11",
-      "submittedAt": null,
-      "submittedBy": null,
+      "submittedAt": "2027-01-01T11:36:35.188Z",
+      "submittedBy": "11",
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
@@ -9908,11 +9908,11 @@
         "wax": 450
       },
       "extras": [],
-      "tip": 0,
+      "tip": 200,
       "discount": 0,
       "subtotal": 800,
-      "total": 800,
-      "updatedAt": "2027-01-01T11:05:34.355Z",
+      "total": 1000,
+      "updatedAt": "2027-01-01T11:36:35.188Z",
       "updatedBy": "11"
     },
     {
