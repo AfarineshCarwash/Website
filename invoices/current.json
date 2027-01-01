@@ -9891,10 +9891,10 @@
       "deletedAt": null,
       "deletedBy": null,
       "customer": "",
-      "carTypeId": "ct_mwpa4cpot6y6",
-      "carTypeName": "تیپ 2",
-      "carId": "car_mwpdnmpz783o",
-      "carName": "پژو 207",
+      "carTypeId": "ct_mwpcz6kwv3iu",
+      "carTypeName": "تیپ 3 پلاس",
+      "carId": "car_mwpdrtuj578k",
+      "carName": "ماکسیما",
       "workerId": "w_mwpc2fuqi2sj",
       "workerName": "جمشید",
       "services": {
@@ -9903,16 +9903,16 @@
         "wax": false
       },
       "prices": {
-        "wash": 470,
-        "vacuum": 180,
+        "wash": 600,
+        "vacuum": 200,
         "wax": 450
       },
       "extras": [],
       "tip": 0,
       "discount": 0,
-      "subtotal": 650,
-      "total": 650,
-      "updatedAt": "2027-01-01T11:00:14.015Z",
+      "subtotal": 800,
+      "total": 800,
+      "updatedAt": "2027-01-01T11:05:34.355Z",
       "updatedBy": "11"
     }
   ]
