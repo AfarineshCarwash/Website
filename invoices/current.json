@@ -10634,6 +10634,42 @@
       "total": 850,
       "updatedAt": "2027-01-01T13:23:33.539Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_myd0xs9g14gomz",
+      "idempotencyKey": "569c0e2c-fb90-443b-a70d-e62cf05301f9",
+      "status": "draft",
+      "number": null,
+      "createdAt": "2027-01-01T13:24:06.099Z",
+      "createdBy": "11",
+      "submittedAt": null,
+      "submittedBy": null,
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_mwpczss625om",
+      "carTypeName": "نیم شاسی",
+      "carId": "car_mww5qdwws1qz",
+      "carName": "X55",
+      "workerId": "w_mwpc2fuqi2sj",
+      "workerName": "جمشید",
+      "services": {
+        "wash": true,
+        "vacuum": true,
+        "wax": false
+      },
+      "prices": {
+        "wash": 750,
+        "vacuum": 200,
+        "wax": 450
+      },
+      "extras": [],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 950,
+      "total": 950,
+      "updatedAt": "2027-01-01T13:24:06.099Z",
+      "updatedBy": "11"
     }
   ]
 }
