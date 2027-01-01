@@ -712,7 +712,15 @@
       "1405-09": {
         "wage": 900,
         "absentDays": [],
-        "payments": []
+        "payments": [
+          {
+            "id": "pay_myd01wc4iwmdg5",
+            "day": 30,
+            "amount": 24860,
+            "note": "قبل",
+            "createdAt": "2027-01-01T12:59:18.388Z"
+          }
+        ]
       }
     },
     "w_mwpdasvoj6qw": {
