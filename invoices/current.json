@@ -9592,8 +9592,8 @@
       "carTypeName": "تیپ 2",
       "carId": "car_mwpdp87xuvj5",
       "carName": "کوییک",
-      "workerId": "w_2",
-      "workerName": "علی",
+      "workerId": "w_mwpd3jcgubkb",
+      "workerName": "نائب",
       "services": {
         "wash": true,
         "vacuum": true,
@@ -9614,8 +9614,8 @@
       "discount": 0,
       "subtotal": 950,
       "total": 1050,
-      "updatedAt": "2027-01-01T09:37:52.657Z",
-      "updatedBy": "11"
+      "updatedAt": "2027-01-01T10:45:35.603Z",
+      "updatedBy": "8888"
     },
     {
       "id": "inv_mycsvemer0vt9d",
