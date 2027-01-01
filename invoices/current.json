@@ -9657,6 +9657,47 @@
       "total": 300,
       "updatedAt": "2027-01-01T09:38:18.181Z",
       "updatedBy": "11"
+    },
+    {
+      "id": "inv_myctqyoobz9q9f",
+      "idempotencyKey": "686e0307-46fe-49e8-938a-dc6812fb2eaf",
+      "status": "submitted",
+      "number": 1867,
+      "createdAt": "2027-01-01T10:02:50.514Z",
+      "createdBy": "11",
+      "submittedAt": "2027-01-01T10:02:50.514Z",
+      "submittedBy": "11",
+      "deletedAt": null,
+      "deletedBy": null,
+      "customer": "",
+      "carTypeId": "ct_shasi",
+      "carTypeName": "شاسی‌بلند",
+      "carId": "car_my2njy3o0662",
+      "carName": "نیسان رونیز",
+      "workerId": "w_mwpd1exs7fk5",
+      "workerName": "مجتبی",
+      "services": {
+        "wash": false,
+        "vacuum": false,
+        "wax": false
+      },
+      "prices": {
+        "wash": 850,
+        "vacuum": 250,
+        "wax": 450
+      },
+      "extras": [
+        {
+          "desc": "صفر شویی",
+          "amount": 2500
+        }
+      ],
+      "tip": 0,
+      "discount": 0,
+      "subtotal": 2500,
+      "total": 2500,
+      "updatedAt": "2027-01-01T10:02:50.514Z",
+      "updatedBy": "11"
     }
   ]
 }
